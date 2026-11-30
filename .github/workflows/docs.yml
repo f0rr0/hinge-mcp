@@ -7,7 +7,7 @@ on:
       - ".github/workflows/docs.yml"
       - "docs/**"
       - "scripts/build-docs.sh"
-      - "packages/hinge/openapi/**"
+      - "packages/hinge-sdk/openapi/**"
   workflow_dispatch:
 
 permissions:

@@ -5,12 +5,15 @@
     "": {
       "name": "hinge-workspace",
     },
-    "apps/hinge-mcp-ts": {
-      "name": "@f0rr0/hinge-mcp",
+    "apps/hinge-mcp": {
+      "name": "hinge-mcp",
       "version": "0.1.0",
+      "bin": {
+        "hinge-mcp": "./src/cli.ts",
+      },
       "dependencies": {
-        "@f0rr0/hinge": "workspace:*",
         "@modelcontextprotocol/sdk": "1.32.2",
+        "hinge-sdk": "workspace:*",
         "zod": "4.6.7",
       },
       "devDependencies": {
@@ -19,8 +22,8 @@
         "typescript": "6.0.3",
       },
     },
-    "packages/hinge": {
-      "name": "@f0rr0/hinge",
+    "packages/hinge-sdk": {
+      "name": "hinge-sdk",
       "version": "0.1.0",
       "dependencies": {
         "@bufbuild/protobuf": "2.17.0",
@@ -88,10 +91,6 @@
     "@bufbuild/protoc-gen-es": ["@bufbuild/protoc-gen-es@2.17.0", "", { "dependencies": { "@bufbuild/protobuf": "2.17.0", "@bufbuild/protoplugin": "2.17.0" }, "bin": { "protoc-gen-es": "bin/protoc-gen-es" } }, "sha512-Uk8Hx145z76lDOEPhWChy53jtKITUnqG0vASuOiRybbZbBbx4oho9JDqt8QZsHemeTCNl6q4yy4Qpc2iV5outQ=="],
 
     "@bufbuild/protoplugin": ["@bufbuild/protoplugin@2.17.0", "", { "dependencies": { "@bufbuild/protobuf": "2.17.0", "@typescript/vfs": "^1.6.2", "typescript": "5.4.5" } }, "sha512-4ExU8AGygKkwIx3U8D5kyBOn9rcCM1qnj4wCP95RbP1CRe73QvVGHQ/lOp6IQiyvQMh9BGrYGht+ZDa8gwC2fg=="],
-
-    "@f0rr0/hinge": ["@f0rr0/hinge@workspace:packages/hinge"],
-
-    "@f0rr0/hinge-mcp": ["@f0rr0/hinge-mcp@workspace:apps/hinge-mcp-ts"],
 
     "@grpc/grpc-js": ["@grpc/grpc-js@1.14.7", "", { "dependencies": { "@grpc/proto-loader": "^0.8.0", "@js-sdsl/ordered-map": "^4.4.2" } }, "sha512-W4W/fcBMGRVtG6dW2c7cw2mnpS3hvbBd+oQXjh2iYFTZDk1JJmcNqkM5KSaPubQpamlUUurrlb7G1s9NJeERmQ=="],
 
@@ -240,6 +239,10 @@
     "has-symbols": ["has-symbols@1.1.0", "", {}, "sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ=="],
 
     "hasown": ["hasown@2.0.4", "", { "dependencies": { "function-bind": "^1.1.2" } }, "sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A=="],
+
+    "hinge-mcp": ["hinge-mcp@workspace:apps/hinge-mcp"],
+
+    "hinge-sdk": ["hinge-sdk@workspace:packages/hinge-sdk"],
 
     "hono": ["hono@4.13.23", "", {}, "sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg=="],
 

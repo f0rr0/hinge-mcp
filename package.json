@@ -3,11 +3,12 @@
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",
-  "workspaces": ["packages/hinge", "apps/hinge-mcp-ts"],
+  "workspaces": ["packages/hinge-sdk", "apps/hinge-mcp"],
   "scripts": {
-    "check": "bun run --filter '*' check",
+    "build": "bun run --filter hinge-sdk build && bun run --filter hinge-mcp build",
+    "check": "bun run --filter hinge-sdk build && bun run --filter '*' check",
     "format": "bun run --filter '*' format",
-    "test": "bun test packages/hinge apps/hinge-mcp-ts",
+    "test": "bun run --filter hinge-sdk build && bun test packages/hinge-sdk apps/hinge-mcp",
     "docs:build": "bash scripts/build-docs.sh",
     "pack:release": "bash scripts/pack.sh",
     "check:packages": "bash scripts/check-packages.sh"

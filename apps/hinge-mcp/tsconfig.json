@@ -1,0 +1,4 @@
+{
+  "extends": "../../packages/hinge-sdk/tsconfig.json",
+  "include": ["src", "test"]
+}

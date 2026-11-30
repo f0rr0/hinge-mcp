@@ -8,9 +8,9 @@ output="$(cd -- "$output" && pwd)"
 cd -- "$root"
 
 bun --no-env-file - <<'CHECK_VERSIONS'
-  import sdk from "./packages/hinge/package.json";
-  import mcp from "./apps/hinge-mcp-ts/package.json";
-  import spec from "./packages/hinge/openapi/hinge.openapi.json";
+  import sdk from "./packages/hinge-sdk/package.json";
+  import mcp from "./apps/hinge-mcp/package.json";
+  import spec from "./packages/hinge-sdk/openapi/hinge.openapi.json";
   if (sdk.version !== mcp.version || sdk.version !== spec.info.version) {
     throw new Error("The SDK, MCP and OpenAPI versions must agree");
   }
@@ -19,10 +19,11 @@ bun --no-env-file - <<'CHECK_VERSIONS'
   }
 CHECK_VERSIONS
 
-for package in packages/hinge apps/hinge-mcp-ts; do
+for package in packages/hinge-sdk apps/hinge-mcp; do
   cmp LICENSE-MIT "$package/LICENSE-MIT"
   cmp LICENSE-APACHE "$package/LICENSE-APACHE"
 done
 
-(cd packages/hinge && bun pm pack --ignore-scripts --filename "$output/hinge-sdk.tgz")
-(cd apps/hinge-mcp-ts && bun pm pack --ignore-scripts --filename "$output/hinge-mcp.tgz")
+bun run --filter hinge-sdk build
+(cd packages/hinge-sdk && bun pm pack --ignore-scripts --filename "$output/hinge-sdk.tgz")
+(cd apps/hinge-mcp && bun pm pack --ignore-scripts --filename "$output/hinge-mcp.tgz")

@@ -1,16 +1,16 @@
 # Contributing
 
-Use Bun 1.4.4 or later and Node.js. CI uses Node.js 24.
+Use Bun 1.4.4+ and Node.js 22+.
 
 ```sh
 bun install --frozen-lockfile
 bun run check
-bun run --filter @f0rr0/hinge-mcp build
+bun run build
 ```
 
 ## API docs
 
-From `packages/hinge`, use `bun run generate:api` for OpenAPI changes and
+From `packages/hinge-sdk`, use `bun run generate:api` for OpenAPI changes and
 `bun run generate:proto` for protobuf changes. Commit the generated TypeScript
 with your changes.
 
@@ -25,8 +25,8 @@ Keep the SDK, MCP, and OpenAPI versions in sync. Run `bun run pack:release` and
 
 ### First npm release
 
-A maintainer with access to the `@f0rr0` npm scope publishes the SDK before the
-MCP. Sign in to npm and complete the 2FA prompt.
+A maintainer publishes the SDK before the MCP. Sign in to npm and complete the
+2FA prompt.
 
 ```sh
 npm publish .local/npm/hinge-sdk.tgz --access public

@@ -1,0 +1,63 @@
+{
+  "name": "hinge-sdk",
+  "version": "0.1.0",
+  "description": "Unofficial TypeScript SDK for Hinge REST and gRPC chat",
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/f0rr0/hinge-mcp.git",
+    "directory": "packages/hinge-sdk"
+  },
+  "homepage": "https://f0rr0.github.io/hinge-mcp/",
+  "bugs": {
+    "url": "https://github.com/f0rr0/hinge-mcp/issues"
+  },
+  "keywords": [
+    "hinge",
+    "openapi",
+    "sdk",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": "./dist/src/index.js",
+    "./openapi.json": "./dist/openapi/hinge.openapi.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp openapi/hinge.openapi.json dist/openapi/hinge.openapi.json",
+    "generate:api": "bun scripts/generate.ts",
+    "generate:proto": "buf generate proto --exclude-path proto/realtime",
+    "check": "bun run generate:api --check && tsc --noEmit && biome check && bun test",
+    "format": "biome check --write"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "2.17.0",
+    "@grpc/grpc-js": "1.14.7",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "lossless-json": "4.3.4",
+    "tough-cookie": "6.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@bufbuild/buf": "1.75.0",
+    "@bufbuild/protoc-gen-es": "2.17.0",
+    "@types/bun": "1.4.5",
+    "openapi-typescript": "7.13.0",
+    "typescript": "6.0.3"
+  }
+}

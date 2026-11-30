@@ -45,8 +45,8 @@ jobs:
       - run: bun run check
       - run: bun run pack:release
       - run: bun run check:packages
-      - run: bun run --filter @f0rr0/hinge-mcp build
-      - run: apps/hinge-mcp-ts/dist/hinge-ts-mcp --help
+      - run: bun run build
+      - run: apps/hinge-mcp/dist/hinge-mcp --help
 
   docs:
     name: Build API reference

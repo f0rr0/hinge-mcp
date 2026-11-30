@@ -1,0 +1,37 @@
+// Unofficial Hinge realtime schema. For reference only.
+syntax = "proto3";
+package realtime.v1;
+message ChannelSpec { string channel_id = 1; map<string, string> metadata = 2; }
+message Subscribe {
+  ChannelSpec channel = 1;
+  optional uint64 from_sequence_number = 2;
+  optional uint64 from_datetime_ns = 3;
+}
+message Unsubscribe { ChannelSpec channel = 1; }
+message OpenRequest { oneof command { Subscribe subscribe = 1; Unsubscribe unsubscribe = 2; } }
+message Envelope {
+  string channel_id = 1;
+  uint64 sequence_number = 2;
+  uint64 publish_time_ns = 3;
+  bytes payload = 4;
+  string payload_type = 5;
+  bool more_in_batch = 6;
+  string metadata = 7;
+}
+message Connected { string channel_id = 1; uint64 sequence_number = 2; }
+message SubscribeError {
+  enum Code {
+    SUBSCRIBE_ERROR_CODE_UNSPECIFIED = 0;
+    SUBSCRIBE_ERROR_CODE_INTERNAL = 1;
+    SUBSCRIBE_ERROR_CODE_UNAUTHORIZED = 2;
+    SUBSCRIBE_ERROR_CODE_LIMIT_EXCEEDED = 3;
+  }
+  string channel_id = 1;
+  Code code = 2;
+}
+message OpenResponse {
+  oneof event { Envelope envelope = 1; Connected connected = 2; SubscribeError subscribe_error = 3; }
+}
+service RealtimeService {
+  rpc Open(stream OpenRequest) returns (stream OpenResponse);
+}
