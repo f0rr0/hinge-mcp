@@ -1,0 +1,637 @@
+{
+  "artifact": "co.hinge.app Android 10.11.0 / 168201321",
+  "bundle_sha256": "a346d8b546a999678414ffc84123cc9478ed310242a7d803f8d0daf4fdd804dd",
+  "apks": [
+    {
+      "name": "base.apk",
+      "sha256": "e24c8ff789ef470abba8149539a54f731427049ab5accf6b99c2c1f317995d44",
+      "dex_files": [
+        "classes.dex",
+        "classes2.dex",
+        "classes3.dex",
+        "classes4.dex"
+      ],
+      "hinge_schema_assets": []
+    },
+    {
+      "name": "split_config.xxxhdpi.apk",
+      "sha256": "7318325c21bcc28a7ee71942051f90f879874fd4394fc2b53b612262b2cd21ba",
+      "dex_files": [],
+      "hinge_schema_assets": []
+    },
+    {
+      "name": "split_config.arm64_v8a.apk",
+      "sha256": "73ba412a4aa6b14f63c5ca66c519644c6834b3da8b605a609d3a4f46a101a930",
+      "dex_files": [],
+      "hinge_schema_assets": []
+    },
+    {
+      "name": "split_config.xxhdpi.apk",
+      "sha256": "5528f473334f3b1a1e3187420ca3cb64f354fdd2ce42b6252657ec22fb434af8",
+      "dex_files": [],
+      "hinge_schema_assets": []
+    }
+  ],
+  "signature_verification": {
+    "base_and_arm64_exit": 0,
+    "certificate_sha256": "3c9e975e34b99eaab1e6ce0955bdb7f5499e36cbba56619c1eeed196c5635e5f",
+    "independently_verified_release_identity": false
+  },
+  "tools": {
+    "jadx": "1.5.5",
+    "mode": "simple, no method inlining or constant replacement",
+    "whole_app_exit": 3,
+    "critical_generated_adapters_have_jadx_errors": false,
+    "whole_app_error_count": 43
+  },
+  "scope": "Static offline inspection. APK not installed, loaded as application code, or run; no Hinge calls.",
+  "schema_kind": "Reconstructed from Wire ProtoAdapter encoders/decoders, nullability, enum constants and retained labels; normalized field spelling, not extracted original IDL.",
+  "models": {
+    "ListConversationsRequest": [
+      "gva",
+      "fva"
+    ],
+    "ListConversationsResponse": [
+      "iva",
+      "hva"
+    ],
+    "Conversation": [
+      "aa4",
+      "y94"
+    ],
+    "CreateConversationRequest": [
+      "fj4",
+      "ej4"
+    ],
+    "CreateConversationResponse": [
+      "hj4",
+      "gj4"
+    ],
+    "ListMessagesRequest": [
+      "jwa",
+      "iwa"
+    ],
+    "ListMessagesResponse": [
+      "lwa",
+      "kwa"
+    ],
+    "Message": [
+      "i5c",
+      "g5c",
+      "z0b"
+    ],
+    "MetadataList": [
+      "qac",
+      "pac"
+    ],
+    "TextContent": [
+      "zqj",
+      "yqj"
+    ],
+    "FileContent": [
+      "oh7",
+      "nh7"
+    ],
+    "Reaction": [
+      "s2g",
+      "n2g",
+      "p2g",
+      "o2g",
+      "r2g",
+      "q2g"
+    ],
+    "ReadReceiptContent": [
+      "y3g",
+      "x3g"
+    ],
+    "TypingIndicated": [
+      "jnk",
+      "ink"
+    ],
+    "UnsupportedContent": [
+      "luk",
+      "kuk"
+    ],
+    "SendMessageRequest": [
+      "mih",
+      "lih"
+    ],
+    "SendMessageResponse": [
+      "oih",
+      "nih"
+    ],
+    "SendMessageError": [
+      "kih",
+      "jih"
+    ],
+    "SubscribeRequest": [
+      "e3j",
+      "d3j"
+    ],
+    "SubscribeResponse": [
+      "g3j",
+      "f3j"
+    ],
+    "ConnectRequest": [
+      "nv3",
+      "mv3"
+    ],
+    "ConnectResponse": [
+      "pv3",
+      "ov3"
+    ],
+    "ChannelSpec": [
+      "zq2",
+      "yq2",
+      "ie"
+    ],
+    "Subscribe": [
+      "y2j",
+      "x2j"
+    ],
+    "Unsubscribe": [
+      "juk",
+      "iuk"
+    ],
+    "OpenRequest": [
+      "tqd",
+      "sqd"
+    ],
+    "OpenResponse": [
+      "vqd",
+      "uqd"
+    ],
+    "Envelope": [
+      "q07",
+      "p07"
+    ],
+    "Connected": [
+      "gw3",
+      "fw3"
+    ],
+    "SubscribeError": [
+      "a3j",
+      "z2j",
+      "c3j",
+      "b3j"
+    ]
+  },
+  "source_hashes": [
+    {
+      "path": "defpackage/a3j.java",
+      "sha256": "02f4f920ebc23d405553e2adfc26c2c1d2aa538290ad50c0a9fb7b8d60a5eb81",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/a4.java",
+      "sha256": "8035d8b8c777174e4481348cc7717bd72ac26e2761933d37dd16f85bb63e5462",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/aa4.java",
+      "sha256": "50b656cc9b0e5aac936a115e52a99a2458f9ab120e332a396aea235f8361f058",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/b3j.java",
+      "sha256": "8a2e713270084ce41695db3aa8de0f700bb09e5eb5399e4405f6efe5fa6d4a77",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/c3j.java",
+      "sha256": "81fbfe734cf6aa6d0b7374ace0ecb18be8abdd6ee6fdf4f04c80d3d4e04d356e",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/d3j.java",
+      "sha256": "1a3e16600120a15b00f6871e571b0c6c59a8218c735dd5bf7273ffdae943f4bf",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/dde.java",
+      "sha256": "7071d6990b14ee4403b6b3c0ec570e6ed546c8fb6ecaed88070bde3364cc4a61",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/e3j.java",
+      "sha256": "6dd486e6d8ae1d0f10bca06dcbd88904e8333120098da832bdfa49a270e12739",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/ej4.java",
+      "sha256": "1832d02934ee6f1cd86ded7c1f8a5ebd4fcfbaf48710cf65742e7327ee1e2437",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/f3j.java",
+      "sha256": "46eb404d00fa0eac9d6e3a05a86dd0a0f35bcc4166b50516a3081d02af154a01",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/fj4.java",
+      "sha256": "f356fae94df0f146c5ef1d324e09a49ab92a172e5497128ec0bb725b9866fc9d",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/fva.java",
+      "sha256": "37209e0d1f0602418ec7c1871beccfe9d31e3bc8201392c2822316673471b0b5",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/fw3.java",
+      "sha256": "fa14097d99d4e47de74231619dffc65904bdf2927d9380d4c4c5e7ae5bd7e09d",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/g3j.java",
+      "sha256": "c56afe6a811ce69f6f98b4930bc7581497de35f95d997902b7df0b82868f4ed8",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/g5c.java",
+      "sha256": "f9920727412a5f29c9d2dc744f39734ee8b55465f12541a71551305e56577709",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/gj4.java",
+      "sha256": "04224d2627327f68a20ca8c6e68d599b0e6cf77114f377c7da3c6dbcd28b331b",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/gva.java",
+      "sha256": "05695e3faa5b6f67d904cab8e460dfbb82bf0073750d09e190df7e8199693e8b",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/gw3.java",
+      "sha256": "b3d81faa98471577e5b9bac81b20a637b9e51418bd7a3f4cdc011083d7bb3616",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/hb4.java",
+      "sha256": "a3acc23bcd47e85dc492481cdc28d3891bbbb1a4008d077ccfa2bd7dc0626786",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/hj4.java",
+      "sha256": "08e427bed8a34bb0fc08ba608e02949794f501c8b9a7a4b15b5ec29b03504b48",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/hva.java",
+      "sha256": "27115cc68685eb00a40414e0c26b0203e933044043df4f9d52a18477b20c92be",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/i5c.java",
+      "sha256": "e08b91227832a59076dcff43e16e30a3962a885f1f6527555b2b0984e16e6793",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/ie.java",
+      "sha256": "2cc934cf05476d12ce82425a67c968f2474ca644c6c6e88acea7f5c0aa92c04f",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/ink.java",
+      "sha256": "b47540f00b5e65f92863313c5926f2e4f06499f180866c17d3b1474ef8020cc3",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/iuk.java",
+      "sha256": "bcfe562fa162f59b4fd6bfafc41e6f6b93be9018bbd5397e353b8b41d87e611d",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/iva.java",
+      "sha256": "75e614b9097210e48d50230999c6edbbfd51cf0366debfa8789f7dc343ccd103",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/iwa.java",
+      "sha256": "87b63fae5be532baf36e53e808b3c74d7769a400e968eb63b7217ba421c46c50",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/jbh.java",
+      "sha256": "12af7969a2e76634ef3045150edae4d1c6c9c47d586daff6837ca9bfa3ad881a",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/jih.java",
+      "sha256": "007838c40bb5c03d05b24971e56912fa1825a1398af56e74fb7e69b54f56a0e4",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/jnk.java",
+      "sha256": "88ff418bf805234142c4f9dc5759f55e95cb497b834854d91a8e004c5a6d8a64",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/juk.java",
+      "sha256": "d083112d5d0af56debde98ef5d1350aff26e4fd6314850293c615d0d0be3bef0",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/jwa.java",
+      "sha256": "a48f02bc5997557a0c0b1c92b68f7a223924692d774830b49ece6ebc874a05dc",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/k13.java",
+      "sha256": "0583ff83e399918d1649a6af72201ea823e398fdafdb925e4eb78d66c955d820",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/kih.java",
+      "sha256": "bf38b1609a94735ec437f63889671adf9d33a920d701b7f290d3acdc4a922738",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/kuk.java",
+      "sha256": "dcd80ced475846b92bc6ef1fd0c8ee0c14c8584b28ad8d2b08c913b6b47c91d7",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/kwa.java",
+      "sha256": "ec5e6d468c7809c94d3e8369ff71f70faee330de1fcd7182eecf8a24cbcb3e8d",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/lih.java",
+      "sha256": "5a6a843d7f46279733da44a481e35468c0fcafe0cb0a13a18b13c093748afb8e",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/luk.java",
+      "sha256": "39184102bc677d201ccf8ebcb358cc2a7e1e5965708387156fed4a8ca5ddc28d",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/lwa.java",
+      "sha256": "140a09e5961b80bb1821f926470e7f7a850185d116f046ff1f38606be105ba10",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/mbb.java",
+      "sha256": "9b9ad6029fcb364e16e629ad3f8103230bb8ec4a0f6201062897edc10194809c",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/mih.java",
+      "sha256": "bae2cd363cd666260fa0aca99cd83dc44951905bb19a974109691f1ac27a98f6",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/mv3.java",
+      "sha256": "633bf7cbf9ee69b141e6b8111560a3054c8a644c3334e1c5a723724251b3a5a2",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/n2g.java",
+      "sha256": "8fbce1c4c10349ce5824f680ee9411223d6276624a20784063c08ff4085804d7",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/nf5.java",
+      "sha256": "4a5da31b8ad57aa5cb2036e94da5b7e403eb630f5f61361f93ab9ab23330afc5",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/nh7.java",
+      "sha256": "5cc5a50579913a6b71414ed443920a9325cde6ea6f11239fd564a42a828eaccc",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/nih.java",
+      "sha256": "6cba62a04a9a594c1d220a0eae02df5d0adec7a012dff98e85f63d769072f8ca",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/nv3.java",
+      "sha256": "f8127d32859823abf73c12fa40af89eab84af525899515ea6843a522755fed4d",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/o2g.java",
+      "sha256": "58312710b236df8bb85ac8de0d8c277bc212ecbcfb3ede82575b6f14d3f2ce1f",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/oh7.java",
+      "sha256": "80e29ae72e7eb42b423cd26986168cf49478b924d0172e5c456abc237e978951",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/oih.java",
+      "sha256": "298c738992894ccd93cb683d1a87924dfa9de59cd7bc6b809d03f2d150c9d2a1",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/ov3.java",
+      "sha256": "78dd1bbdd5f481da364013f4cf22b1ef9d1b62abded8c6b3719da4232317f8f7",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/p07.java",
+      "sha256": "6ec5af530c586b7dd6af2f34c5df9f1e63e4295ff9ad3c0909178e2841590629",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/p2g.java",
+      "sha256": "a4f9289f1299e3288d9c31a4333621df2982ff2567da116c6e9145c76926dc76",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/pac.java",
+      "sha256": "56e493c2700fd43142e632e036e4fd0536ba34491f98e19fbb4f3c9300e0542d",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/pv3.java",
+      "sha256": "08a44e40f062b2bfda8ce94fcaf3f428b0f64e3587d8b6b036929d5eeb65cd40",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/q07.java",
+      "sha256": "ca346df79451d5dc92b2f5709b86cf867c0b1b51c7a0180468983d60936482bf",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/q2g.java",
+      "sha256": "801f90a792b46e1093e4d83180383d69016ca1098df42bc3a8c66808e865391f",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/qac.java",
+      "sha256": "c93b3766cb7d7d0494762b19bbd97015c80dd35ba24fa14278f768d0c7692f7e",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/r2g.java",
+      "sha256": "8c11825ae92e3cf7e72519c31963aa79d1baec2c14166feed8133152c5783f3e",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/s13.java",
+      "sha256": "053392fbeb1820ae736c705ae7d770e977bf15281526c82baaf02848ed23a6a2",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/s2g.java",
+      "sha256": "ec8d6c044daaab18401d7e3c9dc6ed3a557eb2339fff454078560226e5fecd08",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/sqd.java",
+      "sha256": "67a8a4258ad882b227ba083d2f4bf9b3d98d2b0734b750d80d7d6065903a217d",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/tqd.java",
+      "sha256": "2116e575ba21a661bc1751e279633db11797211d2bd3b74bc22c693005ea597a",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/u13.java",
+      "sha256": "87f73d7c776b0393b567cd567c102e4ea1cce8c39d7ac9176215fa21771dca5c",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/uqd.java",
+      "sha256": "6bff8578c8de00df06518af11d90d7d2654a6f4b58075b87a95b57f1312eafbe",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/vqd.java",
+      "sha256": "844364164268f89b5774e394f5c74219417f2ab7c1ddde7709392cb26f76f82e",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/x2j.java",
+      "sha256": "5aa4e4414f634ef7889553e26f21574c9abdc3a518f7436b87410b87637d95f3",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/x3g.java",
+      "sha256": "a335c73408341f359d04cbd2055827294a49b23f40a22762ef83c74b4c459410",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/y2j.java",
+      "sha256": "4f93eb05c8d2135a3a4f95bb3345ab86c4c79deabf8394f9d93f438b703620c6",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/y3g.java",
+      "sha256": "431120689bb8537b0625d52093dcd5fbc7e5ff0ddb93e1d147b5b79cada90795",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/y94.java",
+      "sha256": "457657ca2e696640ac6daf58fa495d8a5525a3dc0a273d5c4339ec4fb9df0169",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/yce.java",
+      "sha256": "20f2a2b3ba90becd8808a12dbf858750ab936d6dff3a5e9d2ba0b4390f241ee4",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/yq2.java",
+      "sha256": "d32e6a99772fdfb00d836093e68eaecd17f883da26102808c9dbfdc133692489",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/yqj.java",
+      "sha256": "62d9725072ff30a819272af7b07dac06ce8e6137a96117af8f5546e225741d59",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/z0b.java",
+      "sha256": "c1c35c6d6d4a08e88ee4bd021e5d365d5878ad17974d32e0617093aad153ef79",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/z2j.java",
+      "sha256": "13cf2a00452a115131c8b5f92ede4e8e80edfa9209dbb2bd0aefa10c987131c1",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/zq2.java",
+      "sha256": "e307717c86a3048cdde48684cdc0a82124431b68ac6000ab8b2a41842904e9aa",
+      "jadx_error": false
+    },
+    {
+      "path": "defpackage/zqj.java",
+      "sha256": "9619f5d75e902657a87e182031e792dcea8fdf3e3f6e0888168058d99f6c0692",
+      "jadx_error": false
+    },
+    {
+      "path": "co/hinge/domain/MatchRatingRequest.java",
+      "sha256": "fdf4a9065dbeffa0f85d572bc34fbd4c9b94cfa8d276a4242dc46e6bc0d26a49"
+    },
+    {
+      "path": "co/hinge/domain/MatchRatingRequestJsonAdapter.java",
+      "sha256": "b2fffdcfde769d8d9dac66ff2e9cf18d968c971ac5ddc76a02ee210c34f7d06f"
+    },
+    {
+      "path": "co/hinge/domain/entities/PendingRating$Rating.java",
+      "sha256": "0b5ba8da13aee4110acf8930bbe252ff7fd773f41483a09c4a02d8b4fbec337e"
+    },
+    {
+      "path": "defpackage/gwe.java",
+      "sha256": "c47e3546edd3835c693e74c5eca6a6305a2dbde67aa697f4f6764f34fd929ed8"
+    },
+    {
+      "path": "defpackage/dlh.java",
+      "sha256": "9333a7974da7fac003352717942328e12fbcaa2d5eeedad8b7fb5dc83f606ab9"
+    },
+    {
+      "path": "co/hinge/subsystem/ratings/a.java",
+      "sha256": "6fffc9a5a296af83fb0bf6b873ebe79812f641111fbc03dc358842d622c1faaa"
+    },
+    {
+      "path": "defpackage/u79.java",
+      "sha256": "8ac49376cc999da9f2a7bc630fe9debeaad29b648a0040b539bb490485ef4cff"
+    }
+  ],
+  "known_rpc_paths": [
+    "/chat.v1.ChatService/ListConversations",
+    "/chat.v1.ChatService/CreateConversation",
+    "/chat.v1.ChatService/ListMessages",
+    "/chat.v1.ChatService/SendMessage",
+    "/chat.v1.ChatService/Subscribe",
+    "/presence.v1.PresenceService/Connect"
+  ],
+  "stream_cardinality": "Original request-stream cardinality not established from GrpcStreamingCall alone.",
+  "unmatch_static_route": "POST /rate/v1/match, rating=end, origin=connection; not replayed or iOS-capture-validated",
+  "network_requests_to_hinge": 0,
+  "validation": {
+    "original_rpc_count": 23,
+    "python_request_bytes_identical": true,
+    "android_schema_covers_all_original_response_fields": true,
+    "rust_response_semantics_equal_to_generated_python": true,
+    "rust_models_compared_to_descriptors": 20,
+    "rust_wire_fields_compared": 72,
+    "compiled_proto_files": 4,
+    "grpcio_tools_version": "1.85.1",
+    "live_hinge_calls": 0,
+    "rust_original_request_bytes_identical": true,
+    "rust_tests": 72,
+    "generator_tests": 11,
+    "clippy_warnings_denied": "passed",
+    "format_and_diff_checks": "passed"
+  },
+  "reconstructed_proto_sha256": {
+    "proto/chat/v1/chat.proto": "7157ed9c41257cbe51bef0f08e778bde09accd8f8a462de6fe784bb2acc716c6",
+    "proto/chat/v1/message.proto": "fd374b0a08b9eaf2b9c728afcbe5d7a51d8b4ee7c26ad4dd3db70ffd6370332f",
+    "proto/presence/v1/presence.proto": "90aa786c295881a2d270f8bc87023ed80d01c28b4d2025d946f7e35ae1237727",
+    "proto/realtime/v1/realtime.proto": "886078210995a17514a14d631a10a65895b5702490965c5299b49c8d28e3225b"
+  },
+  "expanded_audit": "android-2026-11-06.audit-validation.json",
+  "later_ios_evidence": {
+    "audit": "ios-ipa-2026-11-07.chat-contracts.json",
+    "scope": "The 7 November iOS audit establishes Subscribe server streaming and Presence Connect bidirectional streaming; reconstructed services were extended. reconstructed_proto_sha256 records the earlier Android checkpoint."
+  }
+}

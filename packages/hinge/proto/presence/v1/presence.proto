@@ -1,0 +1,9 @@
+// Reconstructed Android Wire fields and iOS 10.6.0 service cardinality; not original source.
+// The retained BidirectionalStreamingCall field independently confirms the method descriptor.
+syntax = "proto3";
+package presence.v1;
+message ConnectRequest { string user_id = 1; int64 timestamp_ms = 2; }
+message ConnectResponse { string message_id = 1; string user_id = 2; int64 timestamp_ms = 3; }
+service PresenceService {
+  rpc Connect(stream ConnectRequest) returns (stream ConnectResponse);
+}

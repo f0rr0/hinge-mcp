@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 1,
+  "analyzedOn": "2026-11-06",
+  "method": "Offline ZIP/plist/ARM64 Mach-O analysis, Swift metadata, bounded string references, disassembly and status dispatch decoding, cross-checked with supplied HARs. No app execution or live Hinge requests.",
+  "archive": {
+    "filename": "co.hinge.mobile.ios_10.6.0_und3fined.ipa",
+    "bytes": 254921662,
+    "sha256": "ebc32f07074f4e1c9f60352cc0e9c1bd80e7f70ff92bbad54da32a3ea158dee4",
+    "zipEntries": 637,
+    "uncompressedBytes": 314205895,
+    "bundleIdentifier": "co.hinge.mobile.ios",
+    "version": "10.6.0",
+    "build": "11691",
+    "minimumOSVersion": "17.0",
+    "sdk": "iphoneos26.5",
+    "signatureVerification": "FAILED: invalid signature (code or signature have been modified); provenance is unverified"
+  },
+  "mainExecutable": {
+    "archivePath": "Payload/Hinge.app/Hinge",
+    "bytes": 54718752,
+    "sha256": "5b2617a420359f9ecb16fa7c5919f306ff305d9658a05c4cb0e637289089038a",
+    "cpu": "arm64",
+    "cryptid": 0,
+    "MH_PIE": true,
+    "stackCanaryImportsPresent": true,
+    "addressConvention": "Unslid virtual addresses; base 0x100000000. Not runtime addresses."
+  },
+  "frameworks": [
+    {
+      "name": "GoogleAdsOnDeviceConversion",
+      "version": "3.6.0",
+      "build": "3.6.0"
+    },
+    {
+      "name": "GoogleAppMeasurementIdentitySupport",
+      "version": "12.18.0",
+      "build": "1"
+    },
+    {
+      "name": "AppsFlyerLib",
+      "version": "1.0",
+      "build": "7.0.2"
+    },
+    {
+      "name": "IncogniaTrial",
+      "version": "6.33.1",
+      "build": "1"
+    },
+    {
+      "name": "SendbirdChatSDK",
+      "version": "4.39.10",
+      "build": "1"
+    },
+    {
+      "name": "IncogniaCore",
+      "version": "6.33.1",
+      "build": "1"
+    },
+    {
+      "name": "SendbirdAuthSDK",
+      "version": "1.2.0",
+      "build": "1"
+    },
+    {
+      "name": "Incognia",
+      "version": "6.33.1",
+      "build": "1"
+    },
+    {
+      "name": "Lottie",
+      "version": "4.6.1",
+      "build": "461"
+    },
+    {
+      "name": "GoogleAppMeasurement",
+      "version": "12.18.0",
+      "build": "1"
+    },
+    {
+      "name": "FaceTecSDK",
+      "version": "10.1.9",
+      "build": "10.1.9"
+    },
+    {
+      "name": "FirebaseAnalytics",
+      "version": "12.18.0",
+      "build": "1"
+    }
+  ],
+  "swiftTypes": [
+    {
+      "descriptor": "0x1026c2a00",
+      "kind": 16,
+      "name": "Hinge.IncogniaService",
+      "accessor": "0x1000e4f2c",
+      "fields": [
+        "filesystem",
+        "flexStorage",
+        "keychain",
+        "network",
+        "integrityId"
+      ]
+    },
+    {
+      "descriptor": "0x10270cfc0",
+      "kind": 17,
+      "name": "Networking.Request",
+      "accessor": "0x10107dc90",
+      "fields": [
+        "identifier",
+        "endpoint",
+        "method",
+        "resourceId",
+        "queries",
+        "headers",
+        "body",
+        "timeout",
+        "cachePolicy"
+      ]
+    },
+    {
+      "descriptor": "0x10270cffc",
+      "kind": 18,
+      "name": "Networking.Request.CachePolicy",
+      "accessor": "0x10107f448",
+      "fields": [
+        "useProtocolCachePolicy",
+        "ignoreLocalCacheData"
+      ]
+    },
+    {
+      "descriptor": "0x10270d038",
+      "kind": 18,
+      "name": "Networking.NetworkError",
+      "accessor": "0x10107fedc",
+      "fields": [
+        "badRequest",
+        "blockingMode",
+        "conflict",
+        "flagged",
+        "forbidden",
+        "generic",
+        "keepAliveTimeout",
+        "methodNotAllowed",
+        "paymentRequired",
+        "preconditionFailure",
+        "repeatRequestForbidden",
+        "resourceGone",
+        "resourceNotFound",
+        "serverError",
+        "tooManyRequests",
+        "unauthorized",
+        "upgradeRequired",
+        "failedToAuthRequest",
+        "invalidResponse",
+        "cancelled",
+        "serverUnreachable"
+      ]
+    },
+    {
+      "descriptor": "0x10271e530",
+      "kind": 18,
+      "name": "PermissionsCore.Permission",
+      "accessor": "0x101284dcc",
+      "fields": [
+        "banGate",
+        "dataLifecyclePolicy",
+        "discoverFeedsStandard",
+        "discoverFeedsPlus",
+        "enhancedDiscovery",
+        "filtersPlus",
+        "login",
+        "onboardingAccess",
+        "preferenceCustomBoundariesEdit",
+        "premiumPreferences",
+        "priorityLikes",
+        "profileGenderEdit",
+        "promptFeedback",
+        "ratingSendLike",
+        "recommendable",
+        "reportCreate",
+        "seekingPreferenceEdit",
+        "selfieVerification",
+        "snoozesReplenish",
+        "snoozesExtraReplenish",
+        "standardPreferences",
+        "standoutsExtraShow",
+        "submitAppeal",
+        "sortIncomingLikes",
+        "undoSkipReplenish",
+        "unlimitedLikes",
+        "unlimitedRelocations",
+        "unlimitedUndoSkips",
+        "upFront",
+        "viewAllIncomingLikes",
+        "waitlistGateInAppNavigation",
+        "waitlistNotificationReceive"
+      ]
+    },
+    {
+      "descriptor": "0x10271e54c",
+      "kind": 17,
+      "name": "PermissionsCore.Permissions",
+      "accessor": "0x101284f88",
+      "fields": [
+        "checksum",
+        "permissions"
+      ]
+    },
+    {
+      "descriptor": "0x10271e584",
+      "kind": 16,
+      "name": "PermissionsCore.PermissionsRepository",
+      "accessor": "0x1012890f8",
+      "fields": [
+        "filesystem",
+        "network",
+        "registry",
+        "accessQueue",
+        "dedupedFetchPermissions",
+        "_permissions"
+      ]
+    },
+    {
+      "descriptor": "0x102725494",
+      "kind": 18,
+      "name": "AuthCore.AuthError",
+      "accessor": "0x10149d1e8",
+      "fields": [
+        "duplicateAccounts",
+        "untrustedDevice",
+        "generic",
+        "invalidResponsePayload",
+        "missingAppleAuthCode",
+        "offline"
+      ]
+    },
+    {
+      "descriptor": "0x102727a7c",
+      "kind": 17,
+      "name": "PlayerCore.BannedPlayer",
+      "accessor": "0x101579850",
+      "fields": [
+        "email"
+      ]
+    },
+    {
+      "descriptor": "0x102727c40",
+      "kind": 16,
+      "name": "PlayerCore.BannedPlayerRepository",
+      "accessor": "0x1015a1430",
+      "fields": [
+        "dataStore",
+        "network",
+        "registry",
+        "accessQueue",
+        "_bannedPlayer",
+        "dedupedFetchBannedPlayer"
+      ]
+    },
+    {
+      "descriptor": "0x10273c9c4",
+      "kind": 16,
+      "name": "AppAttestationCore.AppAttestationRepository",
+      "accessor": "0x101b5fac0",
+      "fields": [
+        "appAttestService",
+        "appStateRepo",
+        "filesystem",
+        "metricProvider",
+        "network",
+        "registry",
+        "accessQueue",
+        "cachingQueue",
+        "_status",
+        "assertionExpirationTask",
+        "attestOrAssertTask"
+      ]
+    },
+    {
+      "descriptor": "0x10273ca38",
+      "kind": 18,
+      "name": "AppAttestationCore.AppAttestationRepositoryError",
+      "accessor": "0x101b6ac10",
+      "fields": [
+        "attestationInvalid",
+        "parsingError"
+      ]
+    },
+    {
+      "descriptor": "0x10273cab8",
+      "kind": 18,
+      "name": "AppAttestationCore.AppAttestClientError",
+      "accessor": "0x101b6b728",
+      "fields": [
+        "deviceCheckError",
+        "failedToFetchChallenge",
+        "unknown"
+      ]
+    },
+    {
+      "descriptor": "0x10273caf0",
+      "kind": 18,
+      "name": "AppAttestationCore.AppAttestStatus",
+      "accessor": "0x101b6bf0c",
+      "fields": [
+        "keyGenerated",
+        "registered",
+        "notStarted"
+      ]
+    },
+    {
+      "descriptor": "0x10274c09c",
+      "kind": 16,
+      "name": "BanReasonCore.BanReasonRepository",
+      "accessor": "0x1020bd5f8",
+      "fields": [
+        "filesystem",
+        "network",
+        "registry",
+        "accessQueue",
+        "fetchStatementOfReasonTask",
+        "htmlDataStoreKey",
+        "_statementOfReasonHtmlData"
+      ]
+    }
+  ],
+  "registeredStateAssociatedValue": {
+    "fieldDescriptor": "0x10284064c",
+    "typeReference": "0x1026b4356",
+    "resolvedType": "(keyId: String, assertionExpiration: Foundation.Date?)",
+    "dateSymbolReference": "0x102ae19d0",
+    "dateSymbol": "_$s10Foundation4DateVMn"
+  },
+  "selectedStrings": [
+    {
+      "section": "__cstring",
+      "address": "0x1025c3f00",
+      "offset": 39599872,
+      "text": "x-auth-state-permissions-checksum"
+    },
+    {
+      "section": "__cstring",
+      "address": "0x1025c40f0",
+      "offset": 39600368,
+      "text": "attestation/v1/ios/assert"
+    },
+    {
+      "section": "__cstring",
+      "address": "0x1025c4110",
+      "offset": 39600400,
+      "text": "attestation/v1/ios/attest"
+    },
+    {
+      "section": "__cstring",
+      "address": "0x1025c4130",
+      "offset": 39600432,
+      "text": "attestation/v1/challenge"
+    },
+    {
+      "section": "__cstring",
+      "address": "0x1025c5030",
+      "offset": 39604272,
+      "text": "X-Hinge-WAF-Token"
+    },
+    {
+      "section": "__cstring",
+      "address": "0x1026070a0",
+      "offset": 39874720,
+      "text": "Client has not yet completed attestation. Attempting full attestation flow"
+    },
+    {
+      "section": "__cstring",
+      "address": "0x1026070f0",
+      "offset": 39874800,
+      "text": "Backend has no stored attestation for this device keyId. Attempting fresh attestation."
+    },
+    {
+      "section": "__cstring",
+      "address": "0x102607150",
+      "offset": 39874896,
+      "text": "Current assertion expired. Attempting fresh assertion."
+    },
+    {
+      "section": "__cstring",
+      "address": "0x102607190",
+      "offset": 39874960,
+      "text": "Client has completed attestation and has a valid assertion. Scheduling assertion expiry."
+    },
+    {
+      "section": "__cstring",
+      "address": "0x102607780",
+      "offset": 39876480,
+      "text": "attestExpiration"
+    },
+    {
+      "section": "__cstring",
+      "address": "0x1026077a0",
+      "offset": 39876512,
+      "text": "assertExpiration"
+    },
+    {
+      "section": "__cstring",
+      "address": "0x1026079d0",
+      "offset": 39877072,
+      "text": "assertionExpiration"
+    }
+  ],
+  "attestationStateBranches": [
+    {
+      "referencePc": "0x101b65ea0",
+      "stringAccessor": "0x101b66778",
+      "branchLabel": "not complete: full attestation"
+    },
+    {
+      "referencePc": "0x101b65f80",
+      "stringAccessor": "0x101b66740",
+      "branchLabel": "valid assertion: schedule expiry"
+    },
+    {
+      "referencePc": "0x101b66064",
+      "stringAccessor": "0x101b6675c",
+      "branchLabel": "expired assertion: fresh assertion"
+    },
+    {
+      "referencePc": "0x101b664a8",
+      "stringAccessor": "0x101b6aeec",
+      "branchLabel": "backend missing key: fresh attestation (thunk)"
+    },
+    {
+      "referencePc": "0x101b66638",
+      "stringAccessor": "0x101b6aeec",
+      "branchLabel": "backend missing key: fresh attestation (thunk)"
+    },
+    {
+      "referencePc": "0x101b67494",
+      "stringAccessor": "0x101b6aee8",
+      "branchLabel": "backend missing key: fresh attestation (thunk)"
+    }
+  ],
+  "attestationCalls": [
+    {
+      "address": "0x101b60450",
+      "api": "DCAppAttestService.isSupported"
+    },
+    {
+      "address": "0x101b61ba8",
+      "api": "generateKeyWithCompletionHandler:"
+    },
+    {
+      "address": "0x101b62950",
+      "api": "attestKey:clientDataHash:completionHandler:"
+    },
+    {
+      "address": "0x101b65a9c",
+      "api": "generateAssertion:clientDataHash:completionHandler:"
+    },
+    {
+      "address": "0x101b65f30",
+      "api": "Foundation.Date.init()"
+    },
+    {
+      "address": "0x101b65f3c",
+      "api": "Foundation.Date.>"
+    },
+    {
+      "address": "0x101b64bd4",
+      "api": "Foundation.Date.timeIntervalSince"
+    },
+    {
+      "address": "0x101b66dd0",
+      "api": "Task.cancel"
+    },
+    {
+      "address": "0x101b66f38",
+      "api": "Duration.seconds(Double)"
+    },
+    {
+      "address": "0x101b66f48",
+      "api": "Clock.continuous"
+    }
+  ],
+  "statusMapping": [
+    {
+      "httpStatus": 403,
+      "mapperFunction": "0x10107fa80",
+      "statusDispatchBranch": "0x10107fbac",
+      "enumDiscriminator": 4,
+      "nativeErrorCase": "forbidden",
+      "descriptionBranch": "0x10107f7f8",
+      "stringAddress": "0x1025c3d50",
+      "description": "User is forbidden from accessing this resource."
+    },
+    {
+      "httpStatus": 422,
+      "mapperFunction": "0x10107fa80",
+      "statusDispatchBranch": "0x10107fb18",
+      "enumDiscriminator": 3,
+      "nativeErrorCase": "flagged",
+      "descriptionBranch": "0x10107f6e4",
+      "stringAddress": "0x1025c3d80",
+      "description": "Something in the request was flagged by our backend."
+    },
+    {
+      "httpStatus": 429,
+      "mapperFunction": "0x10107fa80",
+      "statusDispatchBranch": "0x10107fb28",
+      "enumDiscriminator": 14,
+      "nativeErrorCase": "tooManyRequests",
+      "descriptionBranch": "0x10107f6a4",
+      "stringAddress": "0x1025c3b40",
+      "description": "Too many requests made"
+    },
+    {
+      "httpStatus": 433,
+      "mapperFunction": "0x10107fa80",
+      "statusDispatchBranch": "0x10107fb08",
+      "enumDiscriminator": 10,
+      "nativeErrorCase": "repeatRequestForbidden",
+      "descriptionBranch": "0x10107f6c4",
+      "stringAddress": "0x1025c3be0",
+      "description": "Request is not allowed to be called more than once."
+    },
+    {
+      "httpStatus": 444,
+      "mapperFunction": "0x10107fa80",
+      "statusDispatchBranch": "0x10107fb80",
+      "enumDiscriminator": 1,
+      "nativeErrorCase": "blockingMode",
+      "descriptionBranch": "0x10107f744",
+      "stringAddress": "0x1025c3e50",
+      "description": "Hinge is in maintenance mode."
+    },
+    {
+      "httpStatus": 460,
+      "mapperFunction": "0x10107fa80",
+      "statusDispatchBranch": "0x10107fb90",
+      "enumDiscriminator": 6,
+      "nativeErrorCase": "keepAliveTimeout",
+      "descriptionBranch": "0x10107f790",
+      "stringAddress": "0x1025c3ce0",
+      "description": "Keep alive timeout."
+    }
+  ],
+  "statusDispatch": {
+    "function": "0x10107fa80",
+    "table": "0x102499f7a",
+    "branchBase": "0x10107faa0",
+    "index": "HTTP status - 304",
+    "target": "branchBase + 4 * table[index]",
+    "enumDescriptor": "0x10270d038",
+    "descriptionTable": "0x102499f68",
+    "descriptionBase": "0x10107f678"
+  },
+  "incogniaWrapper": {
+    "type": "Hinge.IncogniaService",
+    "initializer": "0x1000e5960",
+    "calls": [
+      {
+        "address": "0x1000e5a6c",
+        "selector": "initWithApplicationId:"
+      },
+      {
+        "address": "0x1000e5a80",
+        "selector": "setLogEnabled:",
+        "argument": true
+      },
+      {
+        "address": "0x1000e5a8c",
+        "selector": "setLocationEnabled:",
+        "argument": false
+      },
+      {
+        "address": "0x1000e5aa4",
+        "selector": "initSdkWithOptions:"
+      },
+      {
+        "address": "0x1000e5ac0",
+        "selector": "setAccountId:"
+      },
+      {
+        "address": "0x1000e4dc0",
+        "selector": "clearAccountId"
+      }
+    ],
+    "limitation": "Traced wrapper settings do not establish what every runtime path collects."
+  },
+  "wafHeader": {
+    "name": "X-Hinge-WAF-Token",
+    "builder": "0x1010ce73c",
+    "nilCheck": "0x1010ceed4",
+    "conditionalInsertion": "0x1010ceee4..0x1010cef24",
+    "bundledConfigKeyPresent": "waf_token",
+    "configValueOmitted": true,
+    "capturedRequestHeaderCount": 0,
+    "capturedRequestsChecked": 354,
+    "limitation": "Optional builder exists; the source of its value and use in current production traffic are not established."
+  },
+  "permissions": {
+    "checksumHeader": "x-auth-state-permissions-checksum",
+    "observer": "0x10128708c",
+    "checksumComparison": "0x101287498..0x1012874b8",
+    "continuedHarResponsesWithHeader": 261,
+    "continuedHarDistinctChecksumValues": 1,
+    "permissionsEndpoint": "/authz/permissions",
+    "responseShape": "{permissions: string[]}",
+    "continuedHarPermissionListEntries": [
+      6,
+      217
+    ],
+    "permissionCountEach": 76,
+    "permissionSetsEqual": true
+  },
+  "appIdentityCrossCheck": {
+    "appIdentityClaimFromUnverifiedSignature": "ZJ7R546CUS.co.hinge.mobile.ios",
+    "assertions": [
+      {
+        "capture": "prod-api.hingeaws.net_11-06-2026-04-14-14.har",
+        "entry": 78,
+        "authenticatorDataBytes": 37,
+        "rpIdHashMatchesClaimedAppIdentity": true,
+        "counter": 1
+      },
+      {
+        "capture": "prod-api.hingeaws.net_11-06-2026-06-02-34.har",
+        "entry": 84,
+        "authenticatorDataBytes": 37,
+        "rpIdHashMatchesClaimedAppIdentity": true,
+        "counter": 1
+      }
+    ],
+    "limitation": "IPA signature does not validate; identity agreement corroborates metadata but does not authenticate the supplied archive."
+  },
+  "captures": [
+    {
+      "filename": "prod-api.hingeaws.net_11-06-2026-04-14-14.har",
+      "sha256": "9682b2ce6da0e581a0c3fa70d5c11f0088abae2f617e1c878305f506b115ad29",
+      "entries": 87
+    },
+    {
+      "filename": "prod-api.hingeaws.net_11-06-2026-05-41-52.har",
+      "sha256": "595f22eb7209f6cdf4ad6f77e8cdf27288691fad97be3f37570048645cc00ba5",
+      "entries": 86
+    },
+    {
+      "filename": "prod-api.hingeaws.net_11-06-2026-06-02-34.har",
+      "sha256": "95540e2f50a96df44d817da72810311d0c5b8fd334d22390b3afad93a66a360e",
+      "entries": 267
+    }
+  ],
+  "limitations": [
+    "Archive is 10.6.0/build 11691; captures are 10.10.1/10.11.0.",
+    "Signature does not validate; this is not authenticated as a pristine App Store release.",
+    "No backend source or enforcement decisions are available.",
+    "Static code does not establish every runtime trigger, configuration, or timing.",
+    "HTTP 433 client mapping does not establish the server condition for a particular refusal.",
+    "HARs are filtered to prod-api.hingeaws.net; other-host traffic is not represented.",
+    "No runtime Rust changes follow solely from this older binary."
+  ]
+}

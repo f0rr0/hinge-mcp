@@ -1,0 +1,4 @@
+{
+  "extends": ["../../packages/hinge/biome.json"],
+  "files": { "includes": ["!**/node_modules", "!**/dist"] }
+}

@@ -1,0 +1,2391 @@
+{
+  "artifact": "co.hinge.app Android 10.11.0 / 168201321",
+  "bundle_sha256": "a346d8b546a999678414ffc84123cc9478ed310242a7d803f8d0daf4fdd804dd",
+  "scope": "Static APK inspection and comparison with existing iOS capture/Rust. No Hinge requests and no app execution.",
+  "references": {
+    "binding": {
+      "path": "defpackage/b7o.java",
+      "line": 126,
+      "sha256": "1086b87af41a22ab23ebf8566a45c210d0955228b8f4814c7d052f60c0ae4a58"
+    },
+    "grpc_client": {
+      "path": "defpackage/xv8.java",
+      "line": 14,
+      "sha256": "a009a7342723a7b4f1af17501969198f70e23fb874f33753a3a7d98e315b03f6"
+    },
+    "port_interceptor": {
+      "path": "defpackage/wv8.java",
+      "line": 21,
+      "sha256": "65dcb21e6f425f87f0bd3046ac11e92161fd635878b74bb95ef2fbcf6c5e5855"
+    },
+    "port_default": {
+      "path": "defpackage/or4.java",
+      "line": 852,
+      "sha256": "09e6256c20f05212fb1b7e62a9fc74c0b43f2c55338a9b8c717c30db15ce10ba"
+    },
+    "port_flag": {
+      "path": "defpackage/gr.java",
+      "line": 198,
+      "sha256": "4f6d31df71cc52b01d48f7370d07b922df5b7f7e4830aae8a5d222fbbc805635"
+    },
+    "port_flag_id": {
+      "path": "defpackage/gw8.java",
+      "line": 15,
+      "sha256": "4df37527c46dac1775c745406bf3ac5bb0704ed2eeb722974e9d605f9856110b"
+    },
+    "metadata": {
+      "path": "defpackage/nf5.java",
+      "line": 542,
+      "sha256": "4a5da31b8ad57aa5cb2036e94da5b7e403eb630f5f61361f93ab9ab23330afc5"
+    },
+    "conversations_rpc": {
+      "path": "defpackage/k13.java",
+      "line": 24,
+      "sha256": "0583ff83e399918d1649a6af72201ea823e398fdafdb925e4eb78d66c955d820"
+    },
+    "messages_rpc": {
+      "path": "defpackage/k13.java",
+      "line": 17,
+      "sha256": "0583ff83e399918d1649a6af72201ea823e398fdafdb925e4eb78d66c955d820"
+    },
+    "create_rpc": {
+      "path": "defpackage/n79.java",
+      "line": 206,
+      "sha256": "74f9d75a9e866b9612d1ab93c6ff606cf5e5662b75fa8c5cc13dff94afba1be7"
+    },
+    "send_rpc": {
+      "path": "defpackage/u13.java",
+      "line": 132,
+      "sha256": "87f73d7c776b0393b567cd567c102e4ea1cce8c39d7ac9176215fa21771dca5c"
+    },
+    "subscribe_rpc": {
+      "path": "defpackage/u13.java",
+      "line": 97,
+      "sha256": "87f73d7c776b0393b567cd567c102e4ea1cce8c39d7ac9176215fa21771dca5c"
+    },
+    "subscribe_request": {
+      "path": "defpackage/a4.java",
+      "line": 802,
+      "sha256": "8035d8b8c777174e4481348cc7717bd72ac26e2761933d37dd16f85bb63e5462"
+    },
+    "subscribe_half_close": {
+      "path": "defpackage/a4.java",
+      "line": 795,
+      "sha256": "8035d8b8c777174e4481348cc7717bd72ac26e2761933d37dd16f85bb63e5462"
+    },
+    "subscribe_receive": {
+      "path": "defpackage/s13.java",
+      "line": 604,
+      "sha256": "053392fbeb1820ae736c705ae7d770e977bf15281526c82baaf02848ed23a6a2"
+    },
+    "subscribe_retry": {
+      "path": "co/hinge/chatstreaming/a.java",
+      "line": 88,
+      "sha256": "df021efffb3ad34727fa70c6a349cce0b0c262e9c406dec949825ab260f70f09"
+    },
+    "presence_rpc": {
+      "path": "defpackage/wxe.java",
+      "line": 86,
+      "sha256": "b3e9c697ff8868d75d034b9bb658c18c0e7f378a7102b0b1194630d8c3527c52"
+    },
+    "presence_initial": {
+      "path": "defpackage/h9.java",
+      "line": 77,
+      "sha256": "a940fdf9c3bd5f0aa53b045caa049730ca8d6511509aeb38156d69ec3d6b7220"
+    },
+    "presence_receive": {
+      "path": "defpackage/vx.java",
+      "line": 768,
+      "sha256": "8f107f2fa3fbb5aa0497539b1701167f31e5aa510faf0f248d95e9d09c497286"
+    },
+    "presence_cleanup": {
+      "path": "defpackage/ag1.java",
+      "line": 229,
+      "sha256": "1b6d286591f6273999f7914152d5e5606ba1527af0d5bc57e7b4ff1976a80770"
+    },
+    "realtime_rpc": {
+      "path": "defpackage/q5g.java",
+      "line": 106,
+      "sha256": "5677bb979799ee1de73cadc7fff5f926f086299f536538a5477ec9b80c065fbf"
+    },
+    "realtime_binding": {
+      "path": "defpackage/tfc.java",
+      "line": 381,
+      "sha256": "5aef817ed042b7baec81f0765e44b2a7abc90e4950b705da03bbf6f0df887be3"
+    },
+    "realtime_subscribe": {
+      "path": "defpackage/t5g.java",
+      "line": 52,
+      "sha256": "74a4aa332f8c3387fd9017e8738f2fe9a605ed5781e83f823e34f0c3b6c39a1d"
+    },
+    "realtime_commands": {
+      "path": "defpackage/qpc.java",
+      "line": 349,
+      "sha256": "538fd0f5eeec6411541bfbd4a9e0e1ed0927c28ab83db54b868556e7760ca7ff"
+    },
+    "realtime_events": {
+      "path": "defpackage/t5e.java",
+      "line": 149,
+      "sha256": "81f9bc22d48ac38e5331a1c6c88a0da328ceb56b19d07bd43720ddf6e5d3d985"
+    },
+    "realtime_start": {
+      "path": "defpackage/p5g.java",
+      "line": 79,
+      "sha256": "d7e10c837c3eac24821ee43e72b6c1f906a916e0be9e80274b0450d4bbf7981f"
+    },
+    "realtime_registry": {
+      "path": "defpackage/h8h.java",
+      "line": 19,
+      "sha256": "963581e5e1fe3a84c81a3b6caaa601362eee0a0bbc4fe022f0438413a5b70dd0"
+    },
+    "realtime_decoder": {
+      "path": "defpackage/dc0.java",
+      "line": 842,
+      "sha256": "538a4a5e033e88fa9071f4f137f99de73bfd695d8a6057cca66d49468be7683b"
+    },
+    "realtime_lifecycle": {
+      "path": "defpackage/h6g.java",
+      "line": 14,
+      "sha256": "0cafecc67b56b2ba1bae109d270db74b98ae9dcbc09f5b58e69663b612233812"
+    },
+    "realtime_gate": {
+      "path": "defpackage/n6g.java",
+      "line": 15,
+      "sha256": "5f2c3a24cf8e2b1873590a7e92036e4321eb40a209504042fc436d93505ec59a"
+    },
+    "sdui_liveedit": {
+      "path": "defpackage/j7h.java",
+      "line": 18,
+      "sha256": "bd53606d0e0d328b07b77aafd1711393d78810b7106b7afeb83fc0f0fc11c7c5"
+    },
+    "health_rpc": {
+      "path": "defpackage/c29.java",
+      "line": 42,
+      "sha256": "d95d25d3eff9b29d37c0563c8b952a4ff5619621395f30e0e75f052079b831e8"
+    },
+    "health_request": {
+      "path": "defpackage/tb.java",
+      "line": 473,
+      "sha256": "3f92825599ede466f7560876ce754a5ae28ac14107f45328405cc61c69366e50"
+    },
+    "sender": {
+      "path": "defpackage/rih.java",
+      "line": 182,
+      "sha256": "c16a49ecfa75ac71c93266fc97445fda7e2c542e5d9557583e3eb88aa7f20628"
+    },
+    "sender_retry": {
+      "path": "defpackage/rih.java",
+      "line": 26,
+      "sha256": "c16a49ecfa75ac71c93266fc97445fda7e2c542e5d9557583e3eb88aa7f20628"
+    },
+    "read_sender": {
+      "path": "defpackage/n79.java",
+      "line": 250,
+      "sha256": "74f9d75a9e866b9612d1ab93c6ff606cf5e5662b75fa8c5cc13dff94afba1be7"
+    },
+    "typing_sender": {
+      "path": "defpackage/e89.java",
+      "line": 46,
+      "sha256": "9a2944f3fc6c79721bab1be4f626215408d531cdc6c804d5f54d4f5bea7072ad"
+    },
+    "reaction_sender": {
+      "path": "defpackage/u79.java",
+      "line": 201,
+      "sha256": "8ac49376cc999da9f2a7bc630fe9debeaad29b648a0040b539bb490485ef4cff"
+    },
+    "message_mapper": {
+      "path": "defpackage/qx.java",
+      "line": 1019,
+      "sha256": "4e9caff0a486fa3160eaea91760dc592c956ef5546b92249599f5c3bb678811e"
+    },
+    "metadata_first_value": {
+      "path": "defpackage/qx.java",
+      "line": 410,
+      "sha256": "4e9caff0a486fa3160eaea91760dc592c956ef5546b92249599f5c3bb678811e"
+    },
+    "status_details": {
+      "path": "defpackage/cw8.java",
+      "line": 33,
+      "sha256": "e321fdf44b8495664cc27962fbbc622b4bda37f2313bc8c3d6225127629b09e4"
+    },
+    "status_details_use": {
+      "path": "defpackage/v9c.java",
+      "line": 170,
+      "sha256": "a9ddb221974304a2cbc07701a65482cb897c8314be497b8d1fc4e8dffd64ed37"
+    },
+    "any_type_url": {
+      "path": "com/squareup/wire/AnyMessage.java",
+      "line": 146,
+      "sha256": "f5876bbdc1d86ae17eda476181f073ce6c76b1736ea8d593841a07b5bcb71165"
+    },
+    "grpc_framing": {
+      "path": "com/squareup/wire/internal/GrpcMessageSink.java",
+      "line": 57,
+      "sha256": "8c94c440d0b0623bd67aea6e752c56ac6571a6c6c9ecc7ef7840fd4b989daeb9"
+    },
+    "grpc_builder": {
+      "path": "com/squareup/wire/GrpcClient.java",
+      "line": 33,
+      "sha256": "fb8297042592b5a865445cdf1714fc6913abf59f7cbaf25d65666913f1bc1354"
+    },
+    "grpc_headers": {
+      "path": "com/squareup/wire/GrpcClient.java",
+      "line": 202,
+      "sha256": "fb8297042592b5a865445cdf1714fc6913abf59f7cbaf25d65666913f1bc1354"
+    },
+    "unary_timeout": {
+      "path": "com/squareup/wire/internal/RealGrpcCall.java",
+      "line": 46,
+      "sha256": "e58922f3e926f783adb70031607d1f146df8b1bec87627a8e9de4f396835bced"
+    },
+    "grpc_stream_encoder": {
+      "path": "com/squareup/wire/internal/GrpcKt.java",
+      "line": 174,
+      "sha256": "df16f57fdf3d4f2bf46beb72256691198e2339b062b9626c9bacb6e526bddff2"
+    },
+    "okhttp_ua": {
+      "path": "okhttp3/internal/http/BridgeInterceptor.java",
+      "line": 54,
+      "sha256": "03ce4414037223dbdf977934180a7d2f3398e3511c3900cee2dfd52bfe4482a3"
+    },
+    "rest_chat": {
+      "path": "defpackage/jbh.java",
+      "line": 155,
+      "sha256": "12af7969a2e76634ef3045150edae4d1c6c9c47d586daff6837ca9bfa3ad881a"
+    },
+    "rest_review": {
+      "path": "defpackage/ug0.java",
+      "line": 12,
+      "sha256": "3700090bd467548c243b9081ca544135f8b05c24bc6727341dd0c690149f6a7b"
+    },
+    "cdn_signature": {
+      "path": "defpackage/jbh.java",
+      "line": 284,
+      "sha256": "12af7969a2e76634ef3045150edae4d1c6c9c47d586daff6837ca9bfa3ad881a"
+    },
+    "cdn_params": {
+      "path": "defpackage/f00.java",
+      "line": 2129,
+      "sha256": "52a486e768e1d04c2a09fd2638969c48a8cbcb0caa52fca36c0d841e11562aa4"
+    },
+    "cdn_voice_token": {
+      "path": "defpackage/fil.java",
+      "line": 306,
+      "sha256": "3f0a8647957cb76912c3625741c71f2bf1e3fa634ddbebcc91eed624d3c883fe"
+    },
+    "cdn_voice_upload": {
+      "path": "defpackage/fil.java",
+      "line": 1337,
+      "sha256": "3f0a8647957cb76912c3625741c71f2bf1e3fa634ddbebcc91eed624d3c883fe"
+    },
+    "cdn_multipart": {
+      "path": "defpackage/lo2.java",
+      "line": 169,
+      "sha256": "7f031a51f98a32d37f0ea1ea511fce5fa587dc8126e9aca126542d6c61ae03fa"
+    },
+    "cdn_upload_api": {
+      "path": "defpackage/eo2.java",
+      "line": 11,
+      "sha256": "3b1ef0be58a692b06999e29188624009b760014bda6c2d1b5cb6bbdbb959f147"
+    },
+    "cdn_origin": {
+      "path": "defpackage/fo2.java",
+      "line": 49,
+      "sha256": "01aee15c6dac6d53628f5ac5d141a30c865fe8eb2a38eeff9db560ab891eeb7b"
+    },
+    "cdn_callbacks": {
+      "path": "defpackage/ptd.java",
+      "line": 15,
+      "sha256": "8ce64fa4650561a1a3abcf34a4319e2f7d834b355629a7674669968ddaa5483d"
+    },
+    "voice_url": {
+      "path": "defpackage/fil.java",
+      "line": 573,
+      "sha256": "3f0a8647957cb76912c3625741c71f2bf1e3fa634ddbebcc91eed624d3c883fe"
+    },
+    "unmatch_pending": {
+      "path": "defpackage/hb4.java",
+      "line": 724,
+      "sha256": "a3acc23bcd47e85dc492481cdc28d3891bbbb1a4008d077ccfa2bd7dc0626786"
+    },
+    "unmatch_serializer": {
+      "path": "co/hinge/domain/MatchRatingRequestJsonAdapter.java",
+      "line": 333,
+      "sha256": "b2fffdcfde769d8d9dac66ff2e9cf18d968c971ac5ddc76a02ee210c34f7d06f"
+    },
+    "unmatch_rpc": {
+      "path": "defpackage/jbh.java",
+      "line": 100,
+      "sha256": "12af7969a2e76634ef3045150edae4d1c6c9c47d586daff6837ca9bfa3ad881a"
+    },
+    "cdn_binding": {
+      "path": "defpackage/lf0.java",
+      "line": 28,
+      "sha256": "e852ed08d35461d5e21c9aaf93f364b0c0097245757217f4e4eacfef420d6360"
+    },
+    "typing_state_timeout": {
+      "path": "defpackage/c89.java",
+      "line": 50,
+      "sha256": "a4158cf3d826027a8b3c15e695e700990221236d20f40ff2f1d715e981ebe17a"
+    },
+    "typing_states": {
+      "path": "defpackage/hnk.java",
+      "line": 12,
+      "sha256": "3f1a1ebdf32699821ba1dbafc80a8588c2a1676b7cab90208401d26bc4bee63b"
+    },
+    "retry_classification": {
+      "path": "defpackage/rof.java",
+      "line": 108,
+      "sha256": "39edbb284404f5823aa615e4003f92030b9104c6d1b21cb25db1a8b33049bd1b"
+    }
+  },
+  "grpc_paths": [
+    {
+      "path": "/chat.v1.ChatService/ListConversations",
+      "method": "POST",
+      "origin": "https://chat.hingeprod.net:{grpc_port}",
+      "default_port": 50051,
+      "port_when_GHP_ON": 443,
+      "request": "ListConversationsRequest",
+      "response": "ListConversationsResponse",
+      "mode": "unary",
+      "source_ref": "conversations_rpc",
+      "ios_capture_rpc_count": 1,
+      "android_native_capture_verified": false,
+      "rust_operation_implemented": true
+    },
+    {
+      "path": "/chat.v1.ChatService/CreateConversation",
+      "method": "POST",
+      "origin": "https://chat.hingeprod.net:{grpc_port}",
+      "default_port": 50051,
+      "port_when_GHP_ON": 443,
+      "request": "CreateConversationRequest",
+      "response": "CreateConversationResponse",
+      "mode": "unary",
+      "source_ref": "create_rpc",
+      "ios_capture_rpc_count": 1,
+      "android_native_capture_verified": false,
+      "rust_operation_implemented": true
+    },
+    {
+      "path": "/chat.v1.ChatService/ListMessages",
+      "method": "POST",
+      "origin": "https://chat.hingeprod.net:{grpc_port}",
+      "default_port": 50051,
+      "port_when_GHP_ON": 443,
+      "request": "ListMessagesRequest",
+      "response": "ListMessagesResponse",
+      "mode": "unary",
+      "source_ref": "messages_rpc",
+      "ios_capture_rpc_count": 8,
+      "android_native_capture_verified": false,
+      "rust_operation_implemented": true
+    },
+    {
+      "path": "/chat.v1.ChatService/SendMessage",
+      "method": "POST",
+      "origin": "https://chat.hingeprod.net:{grpc_port}",
+      "default_port": 50051,
+      "port_when_GHP_ON": 443,
+      "request": "SendMessageRequest",
+      "response": "SendMessageResponse",
+      "mode": "unary",
+      "source_ref": "send_rpc",
+      "ios_capture_rpc_count": 13,
+      "android_native_capture_verified": false,
+      "rust_operation_implemented": true
+    },
+    {
+      "path": "/chat.v1.ChatService/Subscribe",
+      "method": "POST",
+      "origin": "https://chat.hingeprod.net:{grpc_port}",
+      "default_port": 50051,
+      "port_when_GHP_ON": 443,
+      "request": "SubscribeRequest",
+      "response": "SubscribeResponse",
+      "mode": "one empty request then request half-close; streaming response",
+      "source_ref": "subscribe_rpc",
+      "ios_capture_rpc_count": 0,
+      "android_native_capture_verified": false,
+      "rust_operation_implemented": false
+    },
+    {
+      "path": "/presence.v1.PresenceService/Connect",
+      "method": "POST",
+      "origin": "https://presence.hingeprod.net:{grpc_port}",
+      "default_port": 50051,
+      "port_when_GHP_ON": 443,
+      "request": "ConnectRequest",
+      "response": "ConnectResponse",
+      "mode": "streaming wrapper; one initial request, no app-level periodic heartbeat found",
+      "source_ref": "presence_rpc",
+      "ios_capture_rpc_count": 0,
+      "android_native_capture_verified": false,
+      "rust_operation_implemented": false
+    },
+    {
+      "path": "/realtime.v1.RealtimeService/Open",
+      "method": "POST",
+      "origin": "https://realtime.hingeprod.net:{grpc_port}",
+      "default_port": 50051,
+      "port_when_GHP_ON": 443,
+      "request": "OpenRequest",
+      "response": "OpenResponse",
+      "mode": "multiple subscribe/unsubscribe requests, streaming response",
+      "source_ref": "realtime_rpc",
+      "ios_capture_rpc_count": 0,
+      "android_native_capture_verified": false,
+      "rust_operation_implemented": false
+    },
+    {
+      "path": "/grpc.health.v1.Health/Watch",
+      "method": "POST",
+      "origin": "https://{service}.hingeprod.net:{grpc_port}",
+      "default_port": 50051,
+      "port_when_GHP_ON": 443,
+      "request": "HealthCheckRequest",
+      "response": "HealthCheckResponse",
+      "mode": "one request plus streaming health states",
+      "source_ref": "health_rpc",
+      "ios_capture_rpc_count": 1,
+      "android_native_capture_verified": false,
+      "rust_operation_implemented": false
+    }
+  ],
+  "http_chat_and_media_paths": [
+    {
+      "method": "POST",
+      "path": "/flag/textreview",
+      "request": "HarmfulContentModelRequest",
+      "response": "HarmfulContentModelResponse",
+      "source_ref": "rest_review",
+      "origin": "Hinge REST base",
+      "android_native_capture_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/flag/textreview/endchat",
+      "request": "HarmfulContentModelRequest",
+      "response": "HarmfulContentModelResponse",
+      "source_ref": "rest_review",
+      "origin": "Hinge REST base",
+      "android_native_capture_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/flag/config",
+      "request": null,
+      "response": "FlagConfigResponse",
+      "source_ref": "rest_review",
+      "origin": "Hinge REST base",
+      "android_native_capture_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/message/v2/harmfulreview",
+      "request": "PotentiallyHarmfulMessageReviewRequest",
+      "response": "PotentiallyHarmfulMessageReviewResponse",
+      "source_ref": "rest_chat",
+      "origin": "Hinge REST base",
+      "android_native_capture_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/message/v2/harmfulreview/unmute",
+      "request": null,
+      "response": "Unit",
+      "source_ref": "rest_chat",
+      "origin": "Hinge REST base",
+      "android_native_capture_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/message/voicenote/transcription",
+      "request": "RequestAudioTranscripts",
+      "response": "VoiceNotesAudioTranscriptsResponse",
+      "source_ref": "rest_chat",
+      "origin": "Hinge REST base",
+      "android_native_capture_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/cdn/token",
+      "request": "CdnSignatureRequest",
+      "response": "CdnSignature",
+      "source_ref": "cdn_signature",
+      "origin": "Hinge REST base",
+      "android_native_capture_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/cdn/v1/token/connection-asset-url",
+      "request": "VoiceNoteUrlRequest",
+      "response": "VoiceNoteUrlResponse",
+      "source_ref": "rest_chat",
+      "origin": "Hinge REST base",
+      "android_native_capture_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/notification/v1/settings/chats",
+      "request": null,
+      "response": "ChatSpecificNotificationsResponse",
+      "source_ref": "rest_chat",
+      "origin": "Hinge REST base",
+      "android_native_capture_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/notification/v1/settings/chat",
+      "request": "ChatSpecificNotificationForSubject",
+      "response": "Unit",
+      "source_ref": "rest_chat",
+      "origin": "Hinge REST base",
+      "android_native_capture_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/rate/v1/match",
+      "request": "MatchRatingRequest",
+      "response": "RatingResponse",
+      "source_ref": "unmatch_rpc",
+      "origin": "Hinge REST base",
+      "android_native_capture_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/video/upload",
+      "request": "multipart voice-note upload (9 parts)",
+      "response": "UploadResponse",
+      "source_ref": "cdn_upload_api",
+      "origin": "https://api.prod.cdn.gcp.hingenexus.com/v1_1/hinge/",
+      "android_native_capture_verified": false
+    }
+  ],
+  "protobuf_messages": [
+    {
+      "name": "chat.v1.MetadataList",
+      "file": "chat/v1/message.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "values",
+          "type": "string",
+          "repeated": true,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "qac",
+        "pac"
+      ]
+    },
+    {
+      "name": "chat.v1.TextContent",
+      "file": "chat/v1/message.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "text",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "match_message",
+          "type": "bool",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "message_origin",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 4,
+          "name": "ays",
+          "type": "bool",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "zqj",
+        "yqj"
+      ]
+    },
+    {
+      "name": "chat.v1.FileContent",
+      "file": "chat/v1/message.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "url",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "cdn_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "duration",
+          "type": "int32",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 4,
+          "name": "message_type",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 5,
+          "name": "waveform",
+          "type": "int32",
+          "repeated": true,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "oh7",
+        "nh7"
+      ]
+    },
+    {
+      "name": "chat.v1.Reaction",
+      "file": "chat/v1/message.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "message_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "type",
+          "type": "chat.v1.Reaction.Type",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "action",
+          "type": "chat.v1.Reaction.Action",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 4,
+          "name": "emoji",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 5,
+          "name": "replaces_reaction",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "s2g",
+        "n2g",
+        "p2g",
+        "o2g",
+        "r2g",
+        "q2g"
+      ]
+    },
+    {
+      "name": "chat.v1.ReadReceiptContent",
+      "file": "chat/v1/message.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "user_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "read_until_timestamp",
+          "type": "int64",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "message_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "y3g",
+        "x3g"
+      ]
+    },
+    {
+      "name": "chat.v1.TypingIndicated",
+      "file": "chat/v1/message.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "is_typing",
+          "type": "bool",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "jnk",
+        "ink"
+      ]
+    },
+    {
+      "name": "chat.v1.UnsupportedContent",
+      "file": "chat/v1/message.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "text",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "type_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "min_app_version",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 4,
+          "name": "source_message_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "luk",
+        "kuk"
+      ]
+    },
+    {
+      "name": "chat.v1.Message",
+      "file": "chat/v1/message.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "conversation_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "created_by",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 4,
+          "name": "created_at",
+          "type": "int64",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 5,
+          "name": "updated_at",
+          "type": "int64",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 6,
+          "name": "metadata",
+          "type": "map<string, chat.v1.MetadataList>",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 7,
+          "name": "quoted_message_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 10,
+          "name": "text",
+          "type": "chat.v1.TextContent",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "content"
+        },
+        {
+          "tag": 11,
+          "name": "file",
+          "type": "chat.v1.FileContent",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "content"
+        },
+        {
+          "tag": 13,
+          "name": "read_receipt",
+          "type": "chat.v1.ReadReceiptContent",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "content"
+        },
+        {
+          "tag": 14,
+          "name": "reaction",
+          "type": "chat.v1.Reaction",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "content"
+        },
+        {
+          "tag": 15,
+          "name": "typing_indicated",
+          "type": "chat.v1.TypingIndicated",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "content"
+        },
+        {
+          "tag": 16,
+          "name": "unsupported",
+          "type": "chat.v1.UnsupportedContent",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "content"
+        }
+      ],
+      "source_classes": [
+        "i5c",
+        "g5c",
+        "z0b"
+      ]
+    },
+    {
+      "name": "chat.v1.ListConversationsRequest",
+      "file": "chat/v1/chat.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "page_size",
+          "type": "int32",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "cursor",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "gva",
+        "fva"
+      ]
+    },
+    {
+      "name": "chat.v1.ListConversationsResponse",
+      "file": "chat/v1/chat.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "conversations",
+          "type": "chat.v1.Conversation",
+          "repeated": true,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "next_cursor",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "iva",
+        "hva"
+      ]
+    },
+    {
+      "name": "chat.v1.CreateConversationRequest",
+      "file": "chat/v1/chat.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "member_ids",
+          "type": "string",
+          "repeated": true,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "has_match_message",
+          "type": "bool",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "fj4",
+        "ej4"
+      ]
+    },
+    {
+      "name": "chat.v1.CreateConversationResponse",
+      "file": "chat/v1/chat.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "conversation",
+          "type": "chat.v1.Conversation",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "hj4",
+        "gj4"
+      ]
+    },
+    {
+      "name": "chat.v1.Conversation",
+      "file": "chat/v1/chat.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "conversation_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "member_ids",
+          "type": "string",
+          "repeated": true,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "last_message",
+          "type": "chat.v1.Message",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 4,
+          "name": "read",
+          "type": "bool",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 5,
+          "name": "is_frozen",
+          "type": "bool",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 6,
+          "name": "has_match_message",
+          "type": "bool",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 7,
+          "name": "last_activity",
+          "type": "int64",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "aa4",
+        "y94"
+      ]
+    },
+    {
+      "name": "chat.v1.ListMessagesRequest",
+      "file": "chat/v1/chat.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "conversation_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "before_timestamp",
+          "type": "int64",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "page_size",
+          "type": "int32",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 4,
+          "name": "subject_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 5,
+          "name": "message_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 6,
+          "name": "ascending",
+          "type": "bool",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "jwa",
+        "iwa"
+      ]
+    },
+    {
+      "name": "chat.v1.ListMessagesResponse",
+      "file": "chat/v1/chat.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "messages",
+          "type": "chat.v1.Message",
+          "repeated": true,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "has_more",
+          "type": "bool",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "lwa",
+        "kwa"
+      ]
+    },
+    {
+      "name": "chat.v1.SendMessageRequest",
+      "file": "chat/v1/chat.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "conversation_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "subject_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "dedup_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 4,
+          "name": "quoted_message_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 5,
+          "name": "text",
+          "type": "chat.v1.TextContent",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "content"
+        },
+        {
+          "tag": 6,
+          "name": "file",
+          "type": "chat.v1.FileContent",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "content"
+        },
+        {
+          "tag": 7,
+          "name": "reaction",
+          "type": "chat.v1.Reaction",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "content"
+        },
+        {
+          "tag": 8,
+          "name": "read_receipt",
+          "type": "chat.v1.ReadReceiptContent",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "content"
+        },
+        {
+          "tag": 9,
+          "name": "typing_indicated",
+          "type": "chat.v1.TypingIndicated",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "content"
+        }
+      ],
+      "source_classes": [
+        "mih",
+        "lih"
+      ]
+    },
+    {
+      "name": "chat.v1.SendMessageResponse",
+      "file": "chat/v1/chat.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "message_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "created_at",
+          "type": "int64",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "oih",
+        "nih"
+      ]
+    },
+    {
+      "name": "chat.v1.SendMessageError",
+      "file": "chat/v1/chat.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "error_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "message_attempt_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "kih",
+        "jih"
+      ]
+    },
+    {
+      "name": "chat.v1.SubscribeRequest",
+      "file": "chat/v1/chat.proto",
+      "fields": [],
+      "source_classes": [
+        "e3j",
+        "d3j"
+      ]
+    },
+    {
+      "name": "chat.v1.SubscribeResponse",
+      "file": "chat/v1/chat.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "message",
+          "type": "chat.v1.Message",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "g3j",
+        "f3j"
+      ]
+    },
+    {
+      "name": "presence.v1.ConnectRequest",
+      "file": "presence/v1/presence.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "user_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "timestamp_ms",
+          "type": "int64",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "nv3",
+        "mv3"
+      ]
+    },
+    {
+      "name": "presence.v1.ConnectResponse",
+      "file": "presence/v1/presence.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "message_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "user_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "timestamp_ms",
+          "type": "int64",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "pv3",
+        "ov3"
+      ]
+    },
+    {
+      "name": "realtime.v1.ChannelSpec",
+      "file": "realtime/v1/realtime.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "channel_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "metadata",
+          "type": "map<string, string>",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "zq2",
+        "yq2",
+        "ie"
+      ]
+    },
+    {
+      "name": "realtime.v1.Subscribe",
+      "file": "realtime/v1/realtime.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "channel",
+          "type": "realtime.v1.ChannelSpec",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "from_sequence_number",
+          "type": "uint64",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "from_datetime_ns",
+          "type": "uint64",
+          "repeated": false,
+          "optional_scalar": true,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "y2j",
+        "x2j"
+      ]
+    },
+    {
+      "name": "realtime.v1.Unsubscribe",
+      "file": "realtime/v1/realtime.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "channel",
+          "type": "realtime.v1.ChannelSpec",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "juk",
+        "iuk"
+      ]
+    },
+    {
+      "name": "realtime.v1.OpenRequest",
+      "file": "realtime/v1/realtime.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "subscribe",
+          "type": "realtime.v1.Subscribe",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "command"
+        },
+        {
+          "tag": 2,
+          "name": "unsubscribe",
+          "type": "realtime.v1.Unsubscribe",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "command"
+        }
+      ],
+      "source_classes": [
+        "tqd",
+        "sqd"
+      ]
+    },
+    {
+      "name": "realtime.v1.Envelope",
+      "file": "realtime/v1/realtime.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "channel_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "sequence_number",
+          "type": "uint64",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 3,
+          "name": "publish_time_ns",
+          "type": "uint64",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 4,
+          "name": "payload",
+          "type": "bytes",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 5,
+          "name": "payload_type",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 6,
+          "name": "more_in_batch",
+          "type": "bool",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 7,
+          "name": "metadata",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "q07",
+        "p07"
+      ]
+    },
+    {
+      "name": "realtime.v1.Connected",
+      "file": "realtime/v1/realtime.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "channel_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "sequence_number",
+          "type": "uint64",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "gw3",
+        "fw3"
+      ]
+    },
+    {
+      "name": "realtime.v1.SubscribeError",
+      "file": "realtime/v1/realtime.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "channel_id",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        },
+        {
+          "tag": 2,
+          "name": "code",
+          "type": "realtime.v1.SubscribeError.Code",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ],
+      "source_classes": [
+        "a3j",
+        "z2j",
+        "c3j",
+        "b3j"
+      ]
+    },
+    {
+      "name": "realtime.v1.OpenResponse",
+      "file": "realtime/v1/realtime.proto",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "envelope",
+          "type": "realtime.v1.Envelope",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "event"
+        },
+        {
+          "tag": 2,
+          "name": "connected",
+          "type": "realtime.v1.Connected",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "event"
+        },
+        {
+          "tag": 3,
+          "name": "subscribe_error",
+          "type": "realtime.v1.SubscribeError",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": "event"
+        }
+      ],
+      "source_classes": [
+        "vqd",
+        "uqd"
+      ]
+    },
+    {
+      "name": "grpc.health.v1.HealthCheckRequest",
+      "source_classes": [
+        "r19",
+        "q19"
+      ],
+      "fields": [
+        {
+          "tag": 1,
+          "name": "service",
+          "type": "string",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ]
+    },
+    {
+      "name": "grpc.health.v1.HealthCheckResponse",
+      "source_classes": [
+        "v19",
+        "s19",
+        "u19"
+      ],
+      "fields": [
+        {
+          "tag": 1,
+          "name": "status",
+          "type": "grpc.health.v1.HealthCheckResponse.ServingStatus",
+          "repeated": false,
+          "optional_scalar": false,
+          "oneof": null
+        }
+      ]
+    },
+    {
+      "name": "google.rpc.Status",
+      "file": "google/rpc/status.proto (APK asset)",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "code",
+          "type": "int32"
+        },
+        {
+          "tag": 2,
+          "name": "message",
+          "type": "string"
+        },
+        {
+          "tag": 3,
+          "name": "details",
+          "type": "google.protobuf.Any",
+          "repeated": true
+        }
+      ]
+    },
+    {
+      "name": "google.protobuf.Any",
+      "file": "google/protobuf/any.proto (APK asset)",
+      "fields": [
+        {
+          "tag": 1,
+          "name": "type_url",
+          "type": "string"
+        },
+        {
+          "tag": 2,
+          "name": "value",
+          "type": "bytes"
+        }
+      ]
+    }
+  ],
+  "protobuf_enums": [
+    {
+      "name": "chat.v1.Reaction.Type",
+      "values": {
+        "REACTION_TYPE_UNSPECIFIED": 0,
+        "REACTION_TYPE_HINGE_LIKE": 1,
+        "REACTION_TYPE_EMOJI": 2
+      }
+    },
+    {
+      "name": "chat.v1.Reaction.Action",
+      "values": {
+        "REACTION_ACTION_UNSPECIFIED": 0,
+        "REACTION_ACTION_ADD": 1,
+        "REACTION_ACTION_REMOVE": 2
+      }
+    },
+    {
+      "name": "realtime.v1.SubscribeError.Code",
+      "values": {
+        "SUBSCRIBE_ERROR_CODE_UNSPECIFIED": 0,
+        "SUBSCRIBE_ERROR_CODE_INTERNAL": 1,
+        "SUBSCRIBE_ERROR_CODE_UNAUTHORIZED": 2,
+        "SUBSCRIBE_ERROR_CODE_LIMIT_EXCEEDED": 3
+      }
+    },
+    {
+      "name": "grpc.health.v1.HealthCheckResponse.ServingStatus",
+      "values": {
+        "UNKNOWN": 0,
+        "SERVING": 1,
+        "NOT_SERVING": 2,
+        "SERVICE_UNKNOWN": 3
+      }
+    }
+  ],
+  "json_adapters": [
+    {
+      "name": "AudioTranscript",
+      "json_field_names": [
+        "cdnID",
+        "transcript",
+        "languageCode",
+        "failureReason"
+      ],
+      "source": "co/hinge/domain/models/chat/AudioTranscriptJsonAdapter.java",
+      "sha256": "cea5e577ba3985cdbfbc269b808be4ca1f3e9bfae8058a26ce6eaaf08bc39717"
+    },
+    {
+      "name": "ChatSpecificNotificationForSubject",
+      "json_field_names": [
+        "senderId",
+        "enabled"
+      ],
+      "source": "co/hinge/domain/models/chat/ChatSpecificNotificationForSubjectJsonAdapter.java",
+      "sha256": "d3b5160edc0623b36e269bb75593b4d5907984a1874c7a4814bf6b997548a43e"
+    },
+    {
+      "name": "ChatSpecificNotificationsResponse",
+      "json_field_names": [
+        "chatSettings"
+      ],
+      "source": "co/hinge/domain/models/chat/ChatSpecificNotificationsResponseJsonAdapter.java",
+      "sha256": "0eb68e1e28017f55ac7154abd87be750c2a60de42d00b1dea5bf94f9bd4e7640"
+    },
+    {
+      "name": "HingeSendMessageRequest",
+      "json_field_names": [
+        "subjectId",
+        "matchMessage",
+        "origin",
+        "dedupId",
+        "messageData",
+        "messageType",
+        "ays"
+      ],
+      "source": "co/hinge/domain/models/chat/HingeSendMessageRequestJsonAdapter.java",
+      "sha256": "ae2df639b63cb61413e440d84d37f935200be2e2455b3f1222546411c0f80351"
+    },
+    {
+      "name": "HingeSendMessageRequest_FileMetadata",
+      "json_field_names": [
+        "cdnId",
+        "durationSeconds",
+        "waveform"
+      ],
+      "source": "co/hinge/domain/models/chat/HingeSendMessageRequest_FileMetadataJsonAdapter.java",
+      "sha256": "1594e0e3900c79bef3bcb15d0f10ab225b57d662aaf23711ddd8c83df6673b2e"
+    },
+    {
+      "name": "HingeSendMessageRequest_MessageData",
+      "json_field_names": [
+        "message",
+        "fileUrl",
+        "fileMetadata"
+      ],
+      "source": "co/hinge/domain/models/chat/HingeSendMessageRequest_MessageDataJsonAdapter.java",
+      "sha256": "faf7a21ac73c738c24d20d11de0556706e0be18ffb3d7302295f748a02e635b2"
+    },
+    {
+      "name": "PotentiallyHarmfulMessageReviewRequest",
+      "json_field_names": [
+        "messageSenderID",
+        "messageID",
+        "action"
+      ],
+      "source": "co/hinge/domain/models/chat/PotentiallyHarmfulMessageReviewRequestJsonAdapter.java",
+      "sha256": "46105d92e8ee81d85ef27ff91633c7e53b0ac8dc9147213983cd4abcd7b2cfd3"
+    },
+    {
+      "name": "PotentiallyHarmfulMessageReviewResponse",
+      "json_field_names": [
+        "muted",
+        "muteValidForDays"
+      ],
+      "source": "co/hinge/domain/models/chat/PotentiallyHarmfulMessageReviewResponseJsonAdapter.java",
+      "sha256": "77c5eae5ed609b6a9ef34ccd25182d6647a295975432ddfe19fb5cd4f4b8848e"
+    },
+    {
+      "name": "RequestAudioTranscripts",
+      "json_field_names": [
+        "subjectID",
+        "cdnIDs"
+      ],
+      "source": "co/hinge/domain/models/chat/RequestAudioTranscriptsJsonAdapter.java",
+      "sha256": "3b4fc3e2a8c1bc09c4ac4a1fb4947946dc8e4945a4f10522da825fd6baa15636"
+    },
+    {
+      "name": "VoiceNoteUrlRequest",
+      "json_field_names": [
+        "subjectId",
+        "cdnId"
+      ],
+      "source": "co/hinge/domain/models/chat/VoiceNoteUrlRequestJsonAdapter.java",
+      "sha256": "d1510cb600b8baad2bde844b0b92ba1c79417b4962f17334edb912c87f28897f"
+    },
+    {
+      "name": "VoiceNoteUrlResponse",
+      "json_field_names": [
+        "url"
+      ],
+      "source": "co/hinge/domain/models/chat/VoiceNoteUrlResponseJsonAdapter.java",
+      "sha256": "b6b4f72d11d297d2c65f363a1e98a2b777c9b62d71c912f449368d5adc21a993"
+    },
+    {
+      "name": "VoiceNotesAudioTranscriptsResponse",
+      "json_field_names": [
+        "transcripts"
+      ],
+      "source": "co/hinge/domain/models/chat/VoiceNotesAudioTranscriptsResponseJsonAdapter.java",
+      "sha256": "a4b9f39b5a324cbc82011c58e064c15dbb17236f5d69290efb1ee82c4fa20fcd"
+    },
+    {
+      "name": "HarmfulContentModelRequest",
+      "json_field_names": [
+        "text",
+        "receiverId"
+      ],
+      "source": "co/hinge/subsystem/are_you_sure/impl/data/HarmfulContentModelRequestJsonAdapter.java",
+      "sha256": "f75a492cbe59589674053e0925f8ab4281709fbfd2bc114cb8952defe2e70ef9"
+    },
+    {
+      "name": "HarmfulContentModelResponse",
+      "json_field_names": [
+        "hcmRunId",
+        "isHarmful"
+      ],
+      "source": "co/hinge/subsystem/are_you_sure/impl/data/HarmfulContentModelResponseJsonAdapter.java",
+      "sha256": "7966977960271b949a1d15f69cc41a601edcaa8820cac926aafbcd452d4501bc"
+    },
+    {
+      "name": "CdnParams",
+      "json_field_names": [
+        "tags",
+        "raw_convert",
+        "transformation",
+        "eager",
+        "eager_async",
+        "phash",
+        "notification_url",
+        "type",
+        "folder"
+      ],
+      "source": "co/hinge/domain/models/cdn/CdnParamsJsonAdapter.java",
+      "sha256": "ca4de3c564877042eda1f7e228ddada821d625416f4543672a210e4f773efde4"
+    },
+    {
+      "name": "CdnSignature",
+      "json_field_names": [
+        "token",
+        "timestamp",
+        "key",
+        "expires"
+      ],
+      "source": "co/hinge/domain/models/cdn/CdnSignatureJsonAdapter.java",
+      "sha256": "6efb963e2410f7c87f7962d75502aab64e463958bce7f661f26bb3df56b8464e"
+    },
+    {
+      "name": "CdnSignatureRequest",
+      "json_field_names": [
+        "params"
+      ],
+      "source": "co/hinge/domain/models/cdn/CdnSignatureRequestJsonAdapter.java",
+      "sha256": "a43c06a50291853720f863f4162bc5275bd95bb5327d3604a979947ca6aa80ce"
+    },
+    {
+      "name": "UploadResponse",
+      "json_field_names": [
+        "public_id",
+        "version",
+        "width",
+        "height",
+        "format",
+        "created_at",
+        "resource_type",
+        "tags",
+        "bytes",
+        "type",
+        "etag",
+        "url",
+        "secure_url",
+        "signature",
+        "original_filename",
+        "thumbnail_phash",
+        "phash"
+      ],
+      "source": "co/hinge/cdn/models/UploadResponseJsonAdapter.java",
+      "sha256": "055354d82ed042033ef6fd8a5ef5b71cd948848aa162ee0a06da3e3e95326ca2"
+    },
+    {
+      "name": "BoxProps",
+      "json_field_names": [
+        "width",
+        "height",
+        "background",
+        "backgroundGradient",
+        "cornerRadius",
+        "paddingTop",
+        "paddingBottom",
+        "paddingStart",
+        "paddingEnd",
+        "contentAlignment",
+        "verticalAlignment"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/BoxPropsJsonAdapter.java",
+      "sha256": "f7674d9b3e77af64186b2d3c6a594517759ffad2a4a40da94135c3e21f039e37"
+    },
+    {
+      "name": "ButtonProps",
+      "json_field_names": [
+        "label",
+        "onTap",
+        "role",
+        "width"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/ButtonPropsJsonAdapter.java",
+      "sha256": "e57f512177fb01fffe6e875d9c75c03e18d4510a7504e36437d718700bec1311"
+    },
+    {
+      "name": "ColumnProps",
+      "json_field_names": [
+        "paddingTop",
+        "paddingBottom",
+        "paddingStart",
+        "paddingEnd",
+        "gap",
+        "background",
+        "cornerRadius",
+        "horizontalAlignment",
+        "verticalAlignment",
+        "width",
+        "height"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/ColumnPropsJsonAdapter.java",
+      "sha256": "56573634154332328769f05ae106361296b684d53e60b3e6d6d09e6b821b4c30"
+    },
+    {
+      "name": "DividerProps",
+      "json_field_names": [
+        "color",
+        "thickness",
+        "paddingHorizontal"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/DividerPropsJsonAdapter.java",
+      "sha256": "44feab3abae9f339d615c5423146efa8db15b3350473bc51de7aa0346d364682"
+    },
+    {
+      "name": "GradientConfig",
+      "json_field_names": [
+        "type",
+        "colors",
+        "stops"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/GradientConfigJsonAdapter.java",
+      "sha256": "2d23a9ccfb11e672f718715907f9e2bbb5fdf65e53ee03c052b0ae5e1de50b6e"
+    },
+    {
+      "name": "HScrollProps",
+      "json_field_names": [
+        "paddingTop",
+        "paddingBottom",
+        "paddingStart",
+        "paddingEnd",
+        "gap",
+        "background",
+        "cornerRadius",
+        "height"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/HScrollPropsJsonAdapter.java",
+      "sha256": "50565547fc86560e58aa86379d958a9e2d1b7d3a96b014611103dbe9c49d8b05"
+    },
+    {
+      "name": "IconProps",
+      "json_field_names": [
+        "name",
+        "size",
+        "tint",
+        "badgeRole"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/IconPropsJsonAdapter.java",
+      "sha256": "7fca77fe13df47b3c5d74f8bae0857380ce2578b700a28c67d12f1911368c23e"
+    },
+    {
+      "name": "ImageProps",
+      "json_field_names": [
+        "url",
+        "width",
+        "height",
+        "cornerRadius",
+        "scaleType",
+        "contentDescription"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/ImagePropsJsonAdapter.java",
+      "sha256": "ad7a6390354af440108281a033de5683f5bd7706f0b7eac7cf6ef2950623d8af"
+    },
+    {
+      "name": "RowProps",
+      "json_field_names": [
+        "paddingTop",
+        "paddingBottom",
+        "paddingStart",
+        "paddingEnd",
+        "gap",
+        "background",
+        "cornerRadius",
+        "horizontalAlignment",
+        "verticalAlignment",
+        "width"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/RowPropsJsonAdapter.java",
+      "sha256": "06643df9a7534a0f90ee4c7d374a6edb53c78f47ce5186cf0bcb06795063c419"
+    },
+    {
+      "name": "SduiAction",
+      "json_field_names": [
+        "action",
+        "url",
+        "metrics"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiActionJsonAdapter.java",
+      "sha256": "67f0cac324732516e8c6b56d5fc77c1823c24a600bb4c60ffd757f8437b0da3b"
+    },
+    {
+      "name": "SduiHeroConfig",
+      "json_field_names": [
+        "type",
+        "iconName",
+        "url",
+        "role",
+        "backgroundColor"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiHeroConfigJsonAdapter.java",
+      "sha256": "492fce6dcc6c00c189d4d2e10c5a883e056eebf461c83c604055290dc5790389"
+    },
+    {
+      "name": "SduiNodeDto_BoxNode",
+      "json_field_names": [
+        "id",
+        "align",
+        "props",
+        "children"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNodeDto_BoxNodeJsonAdapter.java",
+      "sha256": "0a25b9c6438cc6ab4c0bb82341f41978720fac943017ac48f05bf51476eefbe2"
+    },
+    {
+      "name": "SduiNodeDto_ButtonNode",
+      "json_field_names": [
+        "id",
+        "align",
+        "props"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNodeDto_ButtonNodeJsonAdapter.java",
+      "sha256": "89a946b55e7b4b429488d36ecbb3549c0f6108b37790ac6f02583b8c446e7dc3"
+    },
+    {
+      "name": "SduiNodeDto_ColumnNode",
+      "json_field_names": [
+        "id",
+        "align",
+        "props",
+        "children"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNodeDto_ColumnNodeJsonAdapter.java",
+      "sha256": "112b14df4491225031f0c7e031e9171b11ff889e5cef2b1df394d6a3526057b7"
+    },
+    {
+      "name": "SduiNodeDto_DividerNode",
+      "json_field_names": [
+        "id",
+        "align",
+        "props"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNodeDto_DividerNodeJsonAdapter.java",
+      "sha256": "801fd8a81a06bbbd7bae5fda67e19c6c41e7787df5de2f766a4cbe56c6b07c11"
+    },
+    {
+      "name": "SduiNodeDto_HScrollNode",
+      "json_field_names": [
+        "id",
+        "align",
+        "props",
+        "children"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNodeDto_HScrollNodeJsonAdapter.java",
+      "sha256": "c5f2b22072d41c3c3f4fe965efc1f03a84879d944f3496ca9c0eea142deeb2a3"
+    },
+    {
+      "name": "SduiNodeDto_IconNode",
+      "json_field_names": [
+        "id",
+        "align",
+        "props"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNodeDto_IconNodeJsonAdapter.java",
+      "sha256": "defcd2997ffe025f832f2d0ab6794783b38be9b579a8ccaabac804bf276e50b8"
+    },
+    {
+      "name": "SduiNodeDto_ImageNode",
+      "json_field_names": [
+        "id",
+        "align",
+        "props"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNodeDto_ImageNodeJsonAdapter.java",
+      "sha256": "46dcd52dc7b28d3ffcb29f81b2f2669fce1e7ce02e0f911e825bf6b079063465"
+    },
+    {
+      "name": "SduiNodeDto_RowNode",
+      "json_field_names": [
+        "id",
+        "align",
+        "props",
+        "children"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNodeDto_RowNodeJsonAdapter.java",
+      "sha256": "c8a0e99263bc73655b0037d926bc760fdffaed4f703f9aa810819cef203f0a1b"
+    },
+    {
+      "name": "SduiNodeDto_SpacerNode",
+      "json_field_names": [
+        "id",
+        "align",
+        "props"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNodeDto_SpacerNodeJsonAdapter.java",
+      "sha256": "a1652eb26c3645f91ae91beeb773723ff3418cbe8ad6c5c0d1dab560bfa4c61c"
+    },
+    {
+      "name": "SduiNodeDto_TextNode",
+      "json_field_names": [
+        "id",
+        "align",
+        "props"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNodeDto_TextNodeJsonAdapter.java",
+      "sha256": "9aeafc91f24924a479fa30e2b299dc7a4ec256acf5bfc7f37f9adb8c891f7eca"
+    },
+    {
+      "name": "SduiNodeDto_VideoNode",
+      "json_field_names": [
+        "id",
+        "align",
+        "props"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNodeDto_VideoNodeJsonAdapter.java",
+      "sha256": "e83a0cce87888fc700001364f3d53e406162a10168c8ebcfc9178fab9cab8404"
+    },
+    {
+      "name": "SduiNotificationPayload",
+      "json_field_names": [
+        "schemaVersion",
+        "surface",
+        "surfaceConfig",
+        "root",
+        "dismissMetrics"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiNotificationPayloadJsonAdapter.java",
+      "sha256": "09415b0b70e853ba8bea6a30c1e77bf6127919e0913df8b20c30257a311e1bb2"
+    },
+    {
+      "name": "SduiSurfaceConfig",
+      "json_field_names": [
+        "draggable",
+        "hero",
+        "hasXButton"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SduiSurfaceConfigJsonAdapter.java",
+      "sha256": "ca313559ea1b63def486ddc537543e43f5fe12f2a5a6ed46fc7f43dd6d0dc456"
+    },
+    {
+      "name": "SpacerProps",
+      "json_field_names": [
+        "size"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/SpacerPropsJsonAdapter.java",
+      "sha256": "9ba0ca18a52e7ab9d2f8c5d7b0713a9d75a3e6bc75ce2535f35273f67f80ea9b"
+    },
+    {
+      "name": "TextProps",
+      "json_field_names": [
+        "content",
+        "variant",
+        "textStyle",
+        "color",
+        "textAlign",
+        "maxLines",
+        "width"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/TextPropsJsonAdapter.java",
+      "sha256": "09fc928436cca21124cc6b5e26e9839e0f1352610c8c13fdd5e2558d4883add9"
+    },
+    {
+      "name": "VideoProps",
+      "json_field_names": [
+        "url",
+        "width",
+        "height",
+        "cornerRadius",
+        "autoPlay",
+        "loop",
+        "contentDescription"
+      ],
+      "source": "co/hinge/inappnotifications/components/sdui/VideoPropsJsonAdapter.java",
+      "sha256": "ed7031896ac4fcd0cdeaf5f620657464fe7f6bd200fb36ddc7b9e3eb6621a45f"
+    }
+  ],
+  "android_request_observations": {
+    "grpc_metadata_names": [
+      "user_id",
+      "X-Device-Id",
+      "X-Install-Id",
+      "X-App-Identifier",
+      "X-App-Version",
+      "X-Build-Number",
+      "X-Os-Version",
+      "X-Os-Version-Code",
+      "X-Device-Model",
+      "X-Device-Model-Code",
+      "X-Device-Manufacturer",
+      "X-Device-Platform",
+      "Authorization",
+      "Accept-Language"
+    ],
+    "grpc_expected_headers": {
+      "te": "trailers",
+      "grpc-trace-bin": "",
+      "grpc-accept-encoding": "gzip",
+      "grpc-encoding": "gzip",
+      "user-agent": "okhttp/5.5.0 (OkHttp fallback; no Hinge override found in dedicated gRPC client)"
+    },
+    "grpc_compression": {
+      "threshold_bytes": 0,
+      "compressed_frame_flag": 1,
+      "empty_subscribe_expected_compressed": true,
+      "evidence_kind": "DEX checked constructor and encoder, pending Android capture"
+    },
+    "grpc_deadline": "No per-unary timeout mutation found in inspected Hinge call sites; timeout header only emitted when Wire timeout/deadline is set. Stream3s healthy-age threshold is unrelated.",
+    "create_conversation_has_match_message": "omitted by Android constructor; iOS capture explicit false",
+    "read_receipt_message_id": "omitted by Android n79.c; iOS capture includes it",
+    "text_ays": "derived from send options/origin/match-message, not constant true",
+    "ack_created_at": "Android falls back to Clock.millis when ack ID exists and timestamp absent; Rust iOS path requires timestamp",
+    "message_metadata_lookups": [
+      "dedup_id",
+      "pendingHarmfulReview",
+      "dtbyImpressionV2"
+    ],
+    "typing_state_timeout": "Local flow emits Started immediately, then Stopped after 5 seconds unless flow canceled; not an application presence heartbeat."
+  },
+  "realtime_payload_registry": {
+    "sdui_notification_v1": "UTF-8 JSON SduiNotificationPayload",
+    "unknown_type_behavior": "log and return null",
+    "only_registered_consumer_found": "SDUI notification/live-edit feature; no chat payload registration located",
+    "source_refs": [
+      "realtime_registry",
+      "realtime_decoder",
+      "sdui_liveedit"
+    ]
+  },
+  "status_details": {
+    "outer": "google.rpc.Status",
+    "details_tag": 3,
+    "type_url": "type.googleapis.com/chat.v1.SendMessageError",
+    "matching": "full exact type URL",
+    "selection": "first matching Any",
+    "missing_unrecognized_malformed_behavior": "null (caught Exception); raw original status can still be retained by Rust",
+    "error_id": "opaque string; no enum recovered",
+    "source_refs": [
+      "status_details",
+      "status_details_use",
+      "any_type_url"
+    ]
+  },
+  "limitations": [
+    "Static presence does not prove endpoint deployment or user feature rollout.",
+    "No Android request capture, streaming live validation or media mutation performed.",
+    "All30 reconstructed custom messages checked earlier; IDL names normalized.",
+    "Source callbacks include decompiler warnings; sensitive branches checked against DEX where noted.",
+    "Presence request half-close and server IDL cardinality not established.",
+    "Unused retained REST DTOs alone do not establish an active route."
+  ],
+  "dex_disassembly": {
+    "message-sink.smali": "d17ef1cce8ed77b9895fc7688b593923d2bc80b33ede2437a0a7084c9f6274ac",
+    "unary-request-body.smali": "11127dad99e584ba45e1473f001ba038deb56b6ff96227d39eaa3326189bf743",
+    "builder.smali": "1e0b90b4c73a4b834f20eceaf7a3656cef9c1ddc113e06439d97f472dd11d0b3"
+  },
+  "rust_comparison": {
+    "unary_rpc_count": 4,
+    "raw_grpc_details_preserved": true,
+    "diagnostics_type": "errors::GrpcDiagnostics",
+    "typed_detail_helper": "GrpcDiagnostics::send_message_error",
+    "helper_match": "exact full type URL, first matching Any, malformed/unknown -> None",
+    "new_streams_enabled": false,
+    "android_profile_implemented": false,
+    "file_uploads_enabled": false,
+    "implicit_mutation_retries_enabled": false
+  },
+  "dex_disassembly_selectors": {
+    "builder.smali": {
+      "class": "com.squareup.wire.GrpcClient$Builder",
+      "method": "all; sole constructor plus setter"
+    },
+    "message-sink.smali": {
+      "class": "com.squareup.wire.internal.GrpcMessageSink",
+      "method": "write(Ljava/lang/Object;)V"
+    },
+    "unary-request-body.smali": {
+      "class": "com.squareup.wire.internal.GrpcKt$newRequestBody$1",
+      "method": "all; writeTo(Lj42;)V"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+// Reconstructed from the supplied Android 10.11.0 Wire adapters; not original source.
+// Field spelling is normalized. Evidence: research/hinge/apk-chat-analysis-2026-11-06.md.
+syntax = "proto3";
+package chat.v1;
+
+message MetadataList { repeated string values = 1; }
+message TextContent {
+  string text = 1;
+  optional bool match_message = 2;
+  optional string message_origin = 3;
+  optional bool ays = 4;
+}
+message FileContent {
+  string url = 1;
+  string cdn_id = 2;
+  int32 duration = 3;
+  string message_type = 4;
+  repeated int32 waveform = 5 [packed = true];
+}
+message Reaction {
+  enum Type {
+    REACTION_TYPE_UNSPECIFIED = 0;
+    REACTION_TYPE_HINGE_LIKE = 1;
+    REACTION_TYPE_EMOJI = 2;
+  }
+  enum Action {
+    REACTION_ACTION_UNSPECIFIED = 0;
+    REACTION_ACTION_ADD = 1;
+    REACTION_ACTION_REMOVE = 2;
+  }
+  string message_id = 1;
+  Type type = 2;
+  Action action = 3;
+  string emoji = 4;
+  optional string replaces_reaction = 5;
+}
+message ReadReceiptContent {
+  string user_id = 1;
+  int64 read_until_timestamp = 2;
+  optional string message_id = 3;
+}
+message TypingIndicated { bool is_typing = 1; }
+message UnsupportedContent {
+  optional string text = 1;
+  string type_id = 2;
+  string min_app_version = 3;
+  string source_message_id = 4;
+}
+message Message {
+  string id = 1;
+  string conversation_id = 2;
+  string created_by = 3;
+  int64 created_at = 4;
+  int64 updated_at = 5;
+  map<string, MetadataList> metadata = 6;
+  optional string quoted_message_id = 7;
+  oneof content {
+    TextContent text = 10;
+    FileContent file = 11;
+    ReadReceiptContent read_receipt = 13;
+    Reaction reaction = 14;
+    TypingIndicated typing_indicated = 15;
+    UnsupportedContent unsupported = 16;
+  }
+}

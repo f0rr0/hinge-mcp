@@ -1,0 +1,40 @@
+{
+  "name": "@f0rr0/hinge",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "bun": ">=1.4.4"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./openapi.json": "./openapi/hinge.openapi.json"
+  },
+  "files": [
+    "src",
+    "openapi/hinge.openapi.json",
+    "README.md"
+  ],
+  "scripts": {
+    "generate:api": "bun scripts/generate.ts",
+    "generate:proto": "buf generate proto --exclude-path proto/realtime",
+    "check": "bun run generate:api --check && tsc --noEmit && biome check && bun test",
+    "format": "biome check --write"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "2.17.0",
+    "@grpc/grpc-js": "1.14.7",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "lossless-json": "4.3.4",
+    "tough-cookie": "6.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@bufbuild/buf": "1.75.0",
+    "@bufbuild/protoc-gen-es": "2.17.0",
+    "@types/bun": "1.4.5",
+    "openapi-typescript": "7.13.0",
+    "typescript": "6.0.3"
+  }
+}

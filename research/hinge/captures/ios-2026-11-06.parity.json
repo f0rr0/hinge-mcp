@@ -1,0 +1,1950 @@
+{
+  "sourceSha256": "9682b2ce6da0e581a0c3fa70d5c11f0088abae2f617e1c878305f506b115ad29",
+  "capturedEntries": 87,
+  "capturedMethodPathCombinations": 64,
+  "typedResponseBodiesAudited": 29,
+  "checks": {
+    "all87ResponseStatusesHeadersAndDecodedBodyBytes": true,
+    "all87RawRequestMethodsQueriesAndJsonValues": true,
+    "all87RawRequestContentLengthsMatchNativeWithExplicitCookie": true,
+    "original12TypedRequestTraceIncludingConditionalHeader": true,
+    "productionAccountRequests": 0,
+    "all87NoUnexpectedRequestHeaderNames": true
+  },
+  "scope": [
+    "Raw transport audit uses one no-proxy loopback exchange per entry, not a replay against Hinge.",
+    "Raw transport body values come from the capture; the separate typed trace exercises the actual request builders.",
+    "Host and credential/device/session header values are substituted for loopback fixtures in the raw audit. A current Cookie is explicitly provided only to loopback.",
+    "The raw path does not add If-None-Match; entry 85 is separately verified through the typed recommendation cache.",
+    "JSON value equality and correct encoded length are checked. JSON object key order is not treated as a protocol dependency.",
+    "Native attestation generation, cookie acquisition/renewal, native TLS/CFNetwork and UI telemetry are not certified."
+  ],
+  "entries": [
+    {
+      "entry": 1,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/login/config",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 2,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/auth/sms/v2/initiate",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 3,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/metric/v3/noauth",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 4,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/auth/sms/v2",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 5,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/authz/permissions",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 6,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/v3/relocationlimit",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 7,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/store/v2/account",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 8,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/v3",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 9,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/content/v2",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 10,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/auth/settings",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 11,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/consent/user/get",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 12,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/config/v3",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 13,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/inappnotifications/v1/views",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 14,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/config/v3/preferences",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 15,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/preference/v2/selected",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 16,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/prompts",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 17,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/flow",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 18,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/rec/v2",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 19,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/standouts/v3",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 20,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/flag/hiddenword",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 21,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/bpyk",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 22,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/config/safetyarticles",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 23,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/notification/v1/settings",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 24,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/store/v6/product",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 25,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/flag/settings",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 26,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/offers/eligible",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 27,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/circle/progress",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 28,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/selfieverification/eligibility",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 29,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/v3/chat_insights_opt_out",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 30,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/selfieverification",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 31,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/profilestate/profile",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 32,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/clienttelemetryauth/token",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 33,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/config",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 34,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/flag/config",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 35,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/content/v1/settings",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 36,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/report/config",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 37,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/notification/v1/settings/chats",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 38,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/statement/removedcontent",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 39,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/v3/relocationlimit",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 40,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/consent/user/get",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 41,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/v1/personalized",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 42,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/review/request",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 43,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/store/v2/account",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 44,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/consent/user/blocking",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 45,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/offers/v2/eligible",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 46,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/consent/user/message",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 47,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/preference/v2/pool-health",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 48,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/export/status",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 49,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/whatworks/v1/guides",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 50,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/likelimit",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 51,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/metric/v2",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 52,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/connection/v2",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 53,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/like/v2",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 54,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/prompts",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 55,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/boost",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 56,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/store/boost",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 57,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/wemet/surveystatus",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 58,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/metric/v2",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 59,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/wemet/config",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 60,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/attestation/v1/challenge",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 61,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/content/v2/public",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 62,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/v3/public",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 63,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/notification/v1/settings",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 64,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/statement/warning",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 65,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/v3/public",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 66,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/content/v2/public",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 67,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/circle/progress",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 68,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/v3",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 69,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/content/v2",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 70,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/content/v2/public",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 71,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/v3/public",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 72,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/user/v3/public",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 73,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/content/v2/public",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 74,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/statement/removedcontent",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 75,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/inappnotifications/v1/view",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 76,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/attestation/v1/ios/attest",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 77,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/attestation/v1/challenge",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 78,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/attestation/v1/ios/assert",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 79,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/metric/analytics/v1",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 80,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/rate/v2/initiate",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 81,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/metric/analytics/v1",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 82,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/metric/analytics/v1",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 83,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/statement/warning",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 84,
+      "jsonEncodingLengthDiffers": false,
+      "method": "GET",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/statement/removedcontent",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 85,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [
+        "if-none-match"
+      ],
+      "path": "/rec/v2",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 86,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/metric/analytics/v1",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    },
+    {
+      "entry": 87,
+      "jsonEncodingLengthDiffers": false,
+      "method": "POST",
+      "missingNativeHeadersOnRawPath": [],
+      "path": "/metric/analytics/v1",
+      "requestMethodQueryAndJsonMatch": true,
+      "responseStatusAndEveryHeaderAndBodyBytesMatch": true
+    }
+  ],
+  "roundtripBefore": [
+    {
+      "entry": 4,
+      "path": "/auth/sms/v2",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.migratedUser"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.returningUser"
+        }
+      ]
+    },
+    {
+      "entry": 8,
+      "path": "/user/v3",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.profile.answers"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.children.value"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.datingIntention.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.datingIntentionText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.drinking.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.drugs"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.educationAttained"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.ethnicities.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.ethnicitiesText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.genderId"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.genderIdentity"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.languagesSpoken"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.marijuana"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.profile.matchNote"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.pets"
+        },
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.profile.photos"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.politics.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.pronouns"
+        },
+        {
+          "count": 3,
+          "kind": "changedType",
+          "path": "$.profile.relationshipTypeIds.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.relationshipTypesText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.religions.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.smoking.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.zodiac"
+        }
+      ]
+    },
+    {
+      "entry": 15,
+      "path": "/preference/v2/selected",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.children[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.datingIntentions[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.drinking[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.drugs[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.educationAttained[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.ethnicities[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.genderPreferences[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.marijuana[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.politics[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.relationshipTypes[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.religions[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.smoking[]"
+        }
+      ]
+    },
+    {
+      "entry": 18,
+      "path": "/rec/v2",
+      "differences": [
+        {
+          "count": 21,
+          "kind": "droppedNull",
+          "path": "$.feeds[].subjects[].enhancements"
+        },
+        {
+          "count": 21,
+          "kind": "addedNull",
+          "path": "$.feeds[].subjects[].origin"
+        },
+        {
+          "count": 20,
+          "kind": "droppedNull",
+          "path": "$.feeds[].subjects[].pairing"
+        }
+      ]
+    },
+    {
+      "entry": 48,
+      "path": "/user/export/status",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "addedNull",
+          "path": "$.created"
+        },
+        {
+          "count": 1,
+          "kind": "addedNull",
+          "path": "$.url"
+        }
+      ]
+    },
+    {
+      "entry": 50,
+      "path": "/likelimit",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.likes"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.likesLeft"
+        },
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.skipUndos"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.skipUndosLeft"
+        },
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.snoozes"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.snoozesLeft"
+        },
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.superlikes"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.superlikesLeft"
+        }
+      ]
+    },
+    {
+      "entry": 52,
+      "path": "/connection/v2",
+      "differences": [
+        {
+          "count": 3,
+          "kind": "addedDefault",
+          "path": "$.connections[].sentContent[].photo.boundingBox.topLeft.x"
+        },
+        {
+          "count": 3,
+          "kind": "addedDefault",
+          "path": "$.connections[].sentContent[].photo.boundingBox.topLeft.y"
+        }
+      ]
+    },
+    {
+      "entry": 53,
+      "path": "/like/v2",
+      "differences": [
+        {
+          "count": 10,
+          "kind": "addedNull",
+          "path": "$.likes[].rating.content[].comment"
+        },
+        {
+          "count": 2,
+          "kind": "addedNull",
+          "path": "$.likes[].rating.content[].photo"
+        },
+        {
+          "count": 9,
+          "kind": "addedNull",
+          "path": "$.likes[].rating.content[].prompt"
+        },
+        {
+          "count": 11,
+          "kind": "addedNull",
+          "path": "$.likes[].rating.content[].promptPoll"
+        }
+      ]
+    },
+    {
+      "entry": 61,
+      "path": "/content/v2/public",
+      "differences": [
+        {
+          "count": 20,
+          "kind": "addedNull",
+          "path": "$[].content.promptPoll"
+        },
+        {
+          "count": 17,
+          "kind": "addedNull",
+          "path": "$[].content.videoPrompt"
+        }
+      ]
+    },
+    {
+      "entry": 62,
+      "path": "/user/v3/public",
+      "differences": [
+        {
+          "count": 8,
+          "kind": "droppedValue",
+          "path": "$[].profile.circleMember"
+        },
+        {
+          "count": 5,
+          "kind": "addedDefault",
+          "path": "$[].profile.didJustJoin"
+        },
+        {
+          "count": 5,
+          "kind": "droppedValue",
+          "path": "$[].profile.didjustJoin"
+        },
+        {
+          "count": 20,
+          "kind": "droppedValue",
+          "path": "$[].profile.screenshotProtected"
+        },
+        {
+          "count": 4,
+          "kind": "addedNull",
+          "path": "$[].profile.selfieVerified"
+        }
+      ]
+    },
+    {
+      "entry": 65,
+      "path": "/user/v3/public",
+      "differences": [
+        {
+          "count": 6,
+          "kind": "droppedValue",
+          "path": "$[].profile.circleMember"
+        },
+        {
+          "count": 21,
+          "kind": "droppedValue",
+          "path": "$[].profile.screenshotProtected"
+        },
+        {
+          "count": 9,
+          "kind": "addedNull",
+          "path": "$[].profile.selfieVerified"
+        }
+      ]
+    },
+    {
+      "entry": 66,
+      "path": "/content/v2/public",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$[].content.endorsements"
+        },
+        {
+          "count": 20,
+          "kind": "addedNull",
+          "path": "$[].content.promptPoll"
+        },
+        {
+          "count": 19,
+          "kind": "addedNull",
+          "path": "$[].content.videoPrompt"
+        }
+      ]
+    },
+    {
+      "entry": 68,
+      "path": "/user/v3",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.profile.answers"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.children.value"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.datingIntention.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.datingIntentionText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.drinking.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.drugs"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.educationAttained"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.ethnicities.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.ethnicitiesText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.genderId"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.genderIdentity"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.languagesSpoken"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.marijuana"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.profile.matchNote"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.pets"
+        },
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.profile.photos"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.politics.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.pronouns"
+        },
+        {
+          "count": 3,
+          "kind": "changedType",
+          "path": "$.profile.relationshipTypeIds.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.relationshipTypesText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.religions.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.smoking.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.zodiac"
+        }
+      ]
+    },
+    {
+      "entry": 70,
+      "path": "/content/v2/public",
+      "differences": [
+        {
+          "count": 3,
+          "kind": "addedNull",
+          "path": "$[].content.promptPoll"
+        },
+        {
+          "count": 3,
+          "kind": "addedNull",
+          "path": "$[].content.videoPrompt"
+        }
+      ]
+    },
+    {
+      "entry": 71,
+      "path": "/user/v3/public",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$[].profile.circleMember"
+        },
+        {
+          "count": 3,
+          "kind": "droppedValue",
+          "path": "$[].profile.screenshotProtected"
+        }
+      ]
+    },
+    {
+      "entry": 72,
+      "path": "/user/v3/public",
+      "differences": [
+        {
+          "count": 4,
+          "kind": "droppedValue",
+          "path": "$[].profile.circleMember"
+        },
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$[].profile.didJustJoin"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$[].profile.didjustJoin"
+        },
+        {
+          "count": 11,
+          "kind": "droppedValue",
+          "path": "$[].profile.screenshotProtected"
+        },
+        {
+          "count": 5,
+          "kind": "addedNull",
+          "path": "$[].profile.selfieVerified"
+        }
+      ]
+    },
+    {
+      "entry": 73,
+      "path": "/content/v2/public",
+      "differences": [
+        {
+          "count": 11,
+          "kind": "addedNull",
+          "path": "$[].content.promptPoll"
+        },
+        {
+          "count": 10,
+          "kind": "addedNull",
+          "path": "$[].content.videoPrompt"
+        }
+      ]
+    }
+  ],
+  "roundtripAfter": [
+    {
+      "entry": 8,
+      "path": "/user/v3",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.profile.answers"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.children.value"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.datingIntention.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.datingIntentionText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.drinking.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.drugs"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.educationAttained"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.ethnicities.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.ethnicitiesText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.genderId"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.genderIdentity"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.languagesSpoken"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.marijuana"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.pets"
+        },
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.profile.photos"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.politics.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.pronouns"
+        },
+        {
+          "count": 3,
+          "kind": "changedType",
+          "path": "$.profile.relationshipTypeIds.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.relationshipTypesText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.religions.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.smoking.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.zodiac"
+        }
+      ]
+    },
+    {
+      "entry": 15,
+      "path": "/preference/v2/selected",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.children[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.datingIntentions[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.drinking[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.drugs[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.educationAttained[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.ethnicities[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.genderPreferences[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.marijuana[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.politics[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.relationshipTypes[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.religions[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.smoking[]"
+        }
+      ]
+    },
+    {
+      "entry": 18,
+      "path": "/rec/v2",
+      "differences": [
+        {
+          "count": 21,
+          "kind": "droppedNull",
+          "path": "$.feeds[].subjects[].enhancements"
+        },
+        {
+          "count": 21,
+          "kind": "addedNull",
+          "path": "$.feeds[].subjects[].origin"
+        },
+        {
+          "count": 20,
+          "kind": "droppedNull",
+          "path": "$.feeds[].subjects[].pairing"
+        }
+      ]
+    },
+    {
+      "entry": 48,
+      "path": "/user/export/status",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "addedNull",
+          "path": "$.created"
+        },
+        {
+          "count": 1,
+          "kind": "addedNull",
+          "path": "$.url"
+        }
+      ]
+    },
+    {
+      "entry": 50,
+      "path": "/likelimit",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.likes"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.likesLeft"
+        },
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.skipUndos"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.skipUndosLeft"
+        },
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.snoozes"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.snoozesLeft"
+        },
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.superlikes"
+        },
+        {
+          "count": 1,
+          "kind": "droppedValue",
+          "path": "$.superlikesLeft"
+        }
+      ]
+    },
+    {
+      "entry": 52,
+      "path": "/connection/v2",
+      "differences": [
+        {
+          "count": 3,
+          "kind": "addedDefault",
+          "path": "$.connections[].sentContent[].photo.boundingBox.topLeft.x"
+        },
+        {
+          "count": 3,
+          "kind": "addedDefault",
+          "path": "$.connections[].sentContent[].photo.boundingBox.topLeft.y"
+        }
+      ]
+    },
+    {
+      "entry": 53,
+      "path": "/like/v2",
+      "differences": [
+        {
+          "count": 10,
+          "kind": "addedNull",
+          "path": "$.likes[].rating.content[].comment"
+        },
+        {
+          "count": 2,
+          "kind": "addedNull",
+          "path": "$.likes[].rating.content[].photo"
+        },
+        {
+          "count": 9,
+          "kind": "addedNull",
+          "path": "$.likes[].rating.content[].prompt"
+        },
+        {
+          "count": 11,
+          "kind": "addedNull",
+          "path": "$.likes[].rating.content[].promptPoll"
+        }
+      ]
+    },
+    {
+      "entry": 61,
+      "path": "/content/v2/public",
+      "differences": [
+        {
+          "count": 20,
+          "kind": "addedNull",
+          "path": "$[].content.promptPoll"
+        },
+        {
+          "count": 17,
+          "kind": "addedNull",
+          "path": "$[].content.videoPrompt"
+        }
+      ]
+    },
+    {
+      "entry": 62,
+      "path": "/user/v3/public",
+      "differences": [
+        {
+          "count": 4,
+          "kind": "addedNull",
+          "path": "$[].profile.selfieVerified"
+        }
+      ]
+    },
+    {
+      "entry": 65,
+      "path": "/user/v3/public",
+      "differences": [
+        {
+          "count": 9,
+          "kind": "addedNull",
+          "path": "$[].profile.selfieVerified"
+        }
+      ]
+    },
+    {
+      "entry": 66,
+      "path": "/content/v2/public",
+      "differences": [
+        {
+          "count": 20,
+          "kind": "addedNull",
+          "path": "$[].content.promptPoll"
+        },
+        {
+          "count": 19,
+          "kind": "addedNull",
+          "path": "$[].content.videoPrompt"
+        }
+      ]
+    },
+    {
+      "entry": 68,
+      "path": "/user/v3",
+      "differences": [
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.profile.answers"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.children.value"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.datingIntention.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.datingIntentionText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.drinking.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.drugs"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.educationAttained"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.ethnicities.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.ethnicitiesText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.genderId"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.genderIdentity"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.languagesSpoken"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.marijuana"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.pets"
+        },
+        {
+          "count": 1,
+          "kind": "addedDefault",
+          "path": "$.profile.photos"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.politics.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.pronouns"
+        },
+        {
+          "count": 3,
+          "kind": "changedType",
+          "path": "$.profile.relationshipTypeIds.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.relationshipTypesText"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.religions.value[]"
+        },
+        {
+          "count": 1,
+          "kind": "changedType",
+          "path": "$.profile.smoking.value"
+        },
+        {
+          "count": 1,
+          "kind": "droppedNull",
+          "path": "$.profile.zodiac"
+        }
+      ]
+    },
+    {
+      "entry": 70,
+      "path": "/content/v2/public",
+      "differences": [
+        {
+          "count": 3,
+          "kind": "addedNull",
+          "path": "$[].content.promptPoll"
+        },
+        {
+          "count": 3,
+          "kind": "addedNull",
+          "path": "$[].content.videoPrompt"
+        }
+      ]
+    },
+    {
+      "entry": 72,
+      "path": "/user/v3/public",
+      "differences": [
+        {
+          "count": 5,
+          "kind": "addedNull",
+          "path": "$[].profile.selfieVerified"
+        }
+      ]
+    },
+    {
+      "entry": 73,
+      "path": "/content/v2/public",
+      "differences": [
+        {
+          "count": 11,
+          "kind": "addedNull",
+          "path": "$[].content.promptPoll"
+        },
+        {
+          "count": 10,
+          "kind": "addedNull",
+          "path": "$[].content.videoPrompt"
+        }
+      ]
+    }
+  ]
+}

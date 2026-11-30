@@ -1,0 +1,130 @@
+{
+  "format": 1,
+  "implemented_on": "2026-11-07",
+  "report": "docs/core-client-2026-11-07.md",
+  "scope": {
+    "report": "docs/core-client-2026-11-07.md",
+    "flows": [
+      "session/login",
+      "profile/preferences/discovery",
+      "explicit Likes/skips",
+      "incoming Likes/existing matches",
+      "conversation/history/text/replies"
+    ],
+    "complete_native_parity_required": false,
+    "completed_tasks": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M06"
+    ],
+    "next_core_candidates": [
+      "M07",
+      "M12"
+    ],
+    "not_all_remaining_tasks_are_required": true
+  },
+  "runtime_files": {
+    "src/client.rs": {
+      "before_sha256": "b2419c6d014e30e6be711903cce2b25c7bf1b6a871d2823d1930ed03af123ae7",
+      "after_sha256": "6da0a02945c92d1e27974a5a5973f1670ace76f0d65168f32c7fc4a5c83882ee"
+    },
+    "src/models.rs": {
+      "before_sha256": "2be7c97e597049b0195a63b74cff889ac7033d4b2a7e0510eec7cf9de493626a",
+      "after_sha256": "1c3f67d663e6511d30247e12f24cac29a3a2080ce7587b8fde8be0caa7519d7f"
+    },
+    "src/api/prompts.rs": {
+      "before_sha256": "74c89d80efccf1c1727546507336035e34ac267c5ad51dd4a6ab1e9f7d7984bb",
+      "after_sha256": "e1391aaec5d7f0dfb77c9df98dee42ebc332da7ef73d48587a372c3ef0a23481"
+    },
+    "src/api/client.rs": {
+      "before_sha256": "126acb4794e0b3e121df553b695f58595b8bf0a296f30e8eaea5271de5736021",
+      "after_sha256": "da56d6ae741692ab5af95de263a76d598ee7a25532ffa7d0458f3422d43f13da"
+    },
+    "src/api/persistence.rs": {
+      "before_sha256": "09b4ccd76bed4f969dd4c788c2c13dfca0060d383d9409095e4b67c181af10ae",
+      "after_sha256": "9cd1ffafe9cc191893e3a0f32a3a83d151e41bd8f116e8cc8e2d26c70c26673b"
+    },
+    "src/api/profiles.rs": {
+      "before_sha256": "3ef79bc9654969d8d229a8403b9eb4520738964c6fdec3824a3845d5137b29f1",
+      "after_sha256": "6d63acd32526a097d18af58505e0913783d489b383400db71f0e0607ffea8f3f"
+    },
+    "src/client/prompts.rs": {
+      "before_sha256": "5daa1cc22633ace1540b562249fd9f9ccdec522f4341b2b0165c0d58f825818f",
+      "after_sha256": "60f3599e618b3387a9571490ecadc6d9688d532798177db57681465a8d7236d9"
+    },
+    "src/client/recommendations.rs": {
+      "before_sha256": "5efd69019eebb9c4a123ce79af927178fad2466068fd36080ce30e0d3bd41625",
+      "after_sha256": "62182daeab80f5c0b717a1d07aadb641a04416d50af315ba7477f47975917eb5"
+    },
+    "src/client/connections.rs": {
+      "before_sha256": "b51befc99fe16540aeb4da4b54f947c665807ba974bb243cbe0de4929c31e480",
+      "after_sha256": "aa26985d5089198d7e186abae8d9df01cf0e0746314f0147f2f16ab03cb006b5"
+    },
+    "src/client/persistence.rs": {
+      "before_sha256": "0390397c72af94f4bea711a1607be855038f684005276aa50d9f7037fffcc056",
+      "after_sha256": "fef59ef000e51897a43a78cb52109ec20fb466d48f64733352556226609ee1e0"
+    },
+    "src/client/likes.rs": {
+      "before_sha256": "0cc9f7606ca97bf70227929fa524bf0a47e2135c88d8784d9485e604d6ab08fb",
+      "after_sha256": "954df006f85298d67df65b9df4b90bf40ca91c05e4beb128ab7f63055b8392e7"
+    },
+    "src/client/transport.rs": {
+      "before_sha256": "d69837527a7e226ceaca5d2f072bb745b17ada543c7b8a89a490318d0c8b75d7",
+      "after_sha256": "169bbb248717d077aecb1f0b029dd5bffd0c3a0877a558310828ebe3559a8519"
+    },
+    "src/client/raw.rs": {
+      "before_sha256": "fa630cb901e68e930eab85f420eb2bb0d53804f4336a2935efc9df34237fe112",
+      "after_sha256": "0e574066a4419e950a2a07dcf4d51b0b2236cf867e37b34570f748f0ecf4373b"
+    },
+    "src/client/auth.rs": {
+      "before_sha256": "46d904223e59252d7aa695d2a059743d34b121aa55f7df0d5323293111e79a80",
+      "after_sha256": "668ee924d466de7036e8ca1b5deb1d0e5498bf46e2d05fac7fbc629c4a756ee1"
+    },
+    "src/client/profiles.rs": {
+      "before_sha256": "3bb7ab1fadd6bc8aa82ce1706bd58e0c8ecace511b06c03b87322ff3d6d538cf",
+      "after_sha256": "e7253f677a723de350d249fcee71a86d4d4717d9aa7768c96df4d2c480517040"
+    },
+    "src/client/chat.rs": {
+      "before_sha256": "280bdba0a7d9e3342fddb6adc600977076b249f9eb9dd701f994bc6c44c48fa5",
+      "after_sha256": "158f73013a5161641c90ff9d16ffd54cc972063e6d27f1b6ea107baf69553245"
+    },
+    "examples/login.rs": {
+      "before_sha256": "c23bf4964d5a8489d3a1aba67e414fd47aa4ae22a50767dbd51f8e4c36ffd165",
+      "after_sha256": "ac2740122c01bc3ed8046b1f218df00146991931388ae868d0f61e6eb6f204c1"
+    }
+  },
+  "source_line_policy": "Current gap ledger reanchored to existing declarations. Version-scoped native catalogues retain their original Rust-comparison source identities.",
+  "dependencies_added": false,
+  "new_server_endpoints": 0,
+  "live_hinge_requests": 0,
+  "committed_or_pushed": false,
+  "validation": {
+    "rust_all_features_all_targets_tests": 95,
+    "generator_tests": 11,
+    "clippy_all_features_all_targets": "passed with -D warnings",
+    "native_report_validation": {
+      "status": "passed",
+      "public_hash_references_checked": 118,
+      "local_links_checked": 217,
+      "scope": "Public evidence integrity and local links; native byte catalogues unchanged."
+    },
+    "all_network_tests_loopback": true,
+    "doc_tests": 0,
+    "live_hinge_requests": 0,
+    "packaging_and_source_integrity": {
+      "package_files": 135,
+      "new_core_files_and_login_example_packaged": true,
+      "private_archives_packaged": false,
+      "runtime_before_after_hashes_checked": 17,
+      "current_rust_evidence_refs_checked": 61,
+      "unchanged_native_catalogues": 17,
+      "dependencies_added": false,
+      "live_hinge_requests": 0
+    },
+    "format_check": "passed",
+    "diff_check": "passed",
+    "rustdoc_all_features": "passed with -D warnings"
+  }
+}

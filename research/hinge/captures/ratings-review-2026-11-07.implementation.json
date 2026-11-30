@@ -1,0 +1,1025 @@
+{
+  "format": "hinge-rs.core-ratings-review-implementation.v1",
+  "date": "2026-11-07",
+  "report": "docs/ratings-review-core-2026-11-07.md",
+  "scope": "Core outgoing Like/skip, explicit comment-review decision, incoming Like reads and conservative rating outcome/cache handling. No report/feedback/commerce expansion.",
+  "native_targets": {
+    "android": {
+      "version": "10.12.0",
+      "version_code": 168201331,
+      "apkm_sha256": "d27f4189ba45100577153adce1d44f79343dc4d1c1a1a4d038eb8ef4f1b424df"
+    },
+    "ios": {
+      "version": "10.11.0",
+      "build": "11694",
+      "main_sha256": "ded83a063d44881594e3fc05ce856d0b96d5c9fd8d4de129c506c7b662f0a7e3",
+      "ipa_sha256": "d6ef17ef20b20f9770dff25eb9c5d5bd7284a6495b3b46904b3d9ccd9c841bd7",
+      "provenance_limit": "Readable modified cryptid=0 dump with invalid signature; not authenticated official executable."
+    }
+  },
+  "android_evidence": {
+    "models": [
+      {
+        "model": "co.hinge.domain.ApiLikedContent",
+        "json_keys": [
+          "comment",
+          "video",
+          "photo",
+          "prompt",
+          "voicePrompt",
+          "videoPrompt",
+          "promptPoll",
+          "dateIdea",
+          "endorsement",
+          "ephemeralAnswer"
+        ],
+        "source": {
+          "path": "co/hinge/domain/ApiLikedContentJsonAdapter.java",
+          "line": 39,
+          "end_line": 173,
+          "sha256": "a90adb20578642841fe9c035f63aa32e65bf34f5d59a51a281a3c0fcdcd5aa4b"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.InitiateRatingRequest",
+        "json_keys": [
+          "ratingId",
+          "ratingToken",
+          "subjectId",
+          "sessionId",
+          "rating",
+          "origin",
+          "hasPairing",
+          "topPhotoContentId",
+          "content",
+          "created",
+          "data",
+          "initiatedWith",
+          "hcmRunId"
+        ],
+        "source": {
+          "path": "co/hinge/domain/InitiateRatingRequestJsonAdapter.java",
+          "line": 35,
+          "end_line": 442,
+          "sha256": "17be7063a3def52dd2c26c92a8fcd32e367cc7808e599d9eb664a86207dc334f"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.RespondRatingRequest",
+        "json_keys": [
+          "ratingId",
+          "subjectId",
+          "sessionId",
+          "rating",
+          "origin",
+          "hasPairing",
+          "content",
+          "created",
+          "data",
+          "initiatedWith",
+          "sortType"
+        ],
+        "source": {
+          "path": "co/hinge/domain/RespondRatingRequestJsonAdapter.java",
+          "line": 35,
+          "end_line": 347,
+          "sha256": "3c5406f047b1e4486304be730dda54c297bc09d0c5228733229f0aa564e272ec"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.liked_content.LikedPhoto",
+        "json_keys": [
+          "cdnId",
+          "contentId",
+          "url",
+          "boundingBox",
+          "caption",
+          "location",
+          "promptId",
+          "promptText"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/liked_content/LikedPhotoJsonAdapter.java",
+          "line": 23,
+          "end_line": 131,
+          "sha256": "54b7db8ce1c5135e01c6daf253a2090d72934fed41556340b5ce9bfcfc1cf021"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.liked_content.LikedPrompt",
+        "json_keys": [
+          "question",
+          "answer",
+          "contentId"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/liked_content/LikedPromptJsonAdapter.java",
+          "line": 21,
+          "end_line": 82,
+          "sha256": "a18a98c924508bac65d11d3dc431438921a6cf2fe9e6a9d4a9dbe2ebb0b49e6c"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.liked_content.LikedPromptPoll",
+        "json_keys": [
+          "contentId",
+          "questionId",
+          "questionText",
+          "options",
+          "selectedOption",
+          "selectedOptionIndex"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/liked_content/LikedPromptPollJsonAdapter.java",
+          "line": 26,
+          "end_line": 122,
+          "sha256": "d0ab6111039959c6b33bc6e732bf8708069616223601cf7a16a049600e382ef0"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.likesyou.HiddenSortLikesItem",
+        "json_keys": [
+          "id",
+          "reason"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/likesyou/HiddenSortLikesItemJsonAdapter.java",
+          "line": 25,
+          "end_line": 96,
+          "sha256": "dbf8f5037e06c163fc766a8e0549c4619045e6d71588c713f62d911e4d0d5bf6"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.likesyou.LikesResponse",
+        "json_keys": [
+          "likes",
+          "sorts",
+          "sortedLikes",
+          "hiddenLikes",
+          "viewToken"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/likesyou/LikesResponseJsonAdapter.java",
+          "line": 33,
+          "end_line": 216,
+          "sha256": "a0f5831026dece050d3b2174147bffb49c6b044cf6b1cf113da4788a11120db3"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.likesyou.SortLikesCategory",
+        "json_keys": [
+          "id",
+          "title"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/likesyou/SortLikesCategoryJsonAdapter.java",
+          "line": 25,
+          "end_line": 96,
+          "sha256": "a22ae69dc20f018db660b9bb24b8ed8bdf82dbb0fb24a8b2a0a877b8e67c050f"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.likesyou.SortLikesData",
+        "json_keys": [
+          "id"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/likesyou/SortLikesDataJsonAdapter.java",
+          "line": 21,
+          "end_line": 64,
+          "sha256": "25f8de962c653e1d1af8724c258302611af149d95914600f8b5638892c0a6196"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.likesyou.SortLikesItem",
+        "json_keys": [
+          "sortID",
+          "data"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/likesyou/SortLikesItemJsonAdapter.java",
+          "line": 28,
+          "end_line": 116,
+          "sha256": "0a2178ae0ae882ae27afcfaa32f6d70e48a73e7fff6962cfe9ecd15b3f54219c"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.subjects.Impression",
+        "json_keys": [
+          "subjectId",
+          "created",
+          "rating",
+          "pairing",
+          "showMatchNote",
+          "source",
+          "initiatedWith",
+          "hidden",
+          "enhancements"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/subjects/ImpressionJsonAdapter.java",
+          "line": 32,
+          "end_line": 216,
+          "sha256": "ce5a72e8968c9367be052f0a8178c594550bbd86d6e6d099d93cb64ec19cc6a7"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.subjects.IncomingRating",
+        "json_keys": [
+          "content"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/subjects/IncomingRatingJsonAdapter.java",
+          "line": 25,
+          "end_line": 77,
+          "sha256": "72b269c8e589db908201bf1919dcd0ed06f837bd848f330125dbe1a7d530b290"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.subjects.LikeLimitResponse",
+        "json_keys": [
+          "freeSuperlikeExpiration",
+          "freeSuperlikesLeft",
+          "likesLeft",
+          "superlikesLeft",
+          "alcPriorityLikesLeft",
+          "snoozesLeft",
+          "skipUndosLeft"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/subjects/LikeLimitResponseJsonAdapter.java",
+          "line": 27,
+          "end_line": 160,
+          "sha256": "cd9551ad847c7f951edf3ef02a8fd0903a383a9b174c78f578dd43c08eca6093"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.subjects.RatingLimit",
+        "json_keys": [
+          "likes",
+          "superlikes"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/subjects/RatingLimitJsonAdapter.java",
+          "line": 24,
+          "end_line": 104,
+          "sha256": "433b59188a849ae9cb1ada946062c452f692800efe424d68834da1641180e170"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.domain.models.subjects.RatingResponse",
+        "json_keys": [
+          "limit"
+        ],
+        "source": {
+          "path": "co/hinge/domain/models/subjects/RatingResponseJsonAdapter.java",
+          "line": 21,
+          "end_line": 73,
+          "sha256": "f9d9c096d65851bc2fa477e1d6bf785f1ca2679eb1363286cc3929707309a96d"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.subsystem.are_you_sure.impl.data.HarmfulContentModelRequest",
+        "json_keys": [
+          "text",
+          "receiverId"
+        ],
+        "source": {
+          "path": "co/hinge/subsystem/are_you_sure/impl/data/HarmfulContentModelRequestJsonAdapter.java",
+          "line": 24,
+          "end_line": 113,
+          "sha256": "5ac9bf5cead5687181c5b00cbff574e051abfc8d0d29e0a2f3cb4a46ec2ed443"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      },
+      {
+        "model": "co.hinge.subsystem.are_you_sure.impl.data.HarmfulContentModelResponse",
+        "json_keys": [
+          "hcmRunId",
+          "isHarmful"
+        ],
+        "source": {
+          "path": "co/hinge/subsystem/are_you_sure/impl/data/HarmfulContentModelResponseJsonAdapter.java",
+          "line": 25,
+          "end_line": 113,
+          "sha256": "0ffb8b6786333e793294de1f90a72688cc619d6307ad5bf9f682f09a0d6403cb"
+        },
+        "review": "Constructor types, fromJson missing/null branches and toJson inspected. Native defaults are not invented in normalized Rust read fields."
+      }
+    ],
+    "source_references": [
+      {
+        "path": "defpackage/dh0.java",
+        "line": 12,
+        "end_line": 19,
+        "sha256": "dc63e27f519ad7f4c6ff5541b85bc288a360a4ce1d9e86c5dec603fef4048f43",
+        "claim": "POST flag/textreview request/response declaration; end-chat/config routes are distinct and not added to this core flow."
+      },
+      {
+        "path": "defpackage/th0.java",
+        "line": 43,
+        "end_line": 110,
+        "sha256": "1b1f57b3b5682c2cfb13458b1961d52f3be3d58431b10cc38793fcb32814c8c4",
+        "claim": "Normalizes/cache-keys reviewed text and returns cached run ID; account lifecycle clears cached reviews."
+      },
+      {
+        "path": "defpackage/th0.java",
+        "line": 157,
+        "end_line": 198,
+        "sha256": "1b1f57b3b5682c2cfb13458b1961d52f3be3d58431b10cc38793fcb32814c8c4",
+        "claim": "Normal text-review request caches run ID and harmful boolean on success."
+      },
+      {
+        "path": "defpackage/j92.java",
+        "line": 852,
+        "end_line": 888,
+        "sha256": "66bd1a0e79315055962535bcc6e1f7be8f736fc4541e193a78db5f7e1b21cb51",
+        "claim": "Harmful cached text triggers native Are You Sure warning under recipient/override conditions. Cache miss defaults to not harmful; Rust intentionally stops on missing review data instead."
+      },
+      {
+        "path": "defpackage/kh0.java",
+        "line": 80,
+        "end_line": 131,
+        "sha256": "1412400cd90f6348baad2410a08aa8b2aef86c0588b776c0832002995ebc5b98",
+        "claim": "Separate warning-sheet actions; explicit continuation forwards the cached review run ID. Native recipient flags/metrics are not synthesized by Rust."
+      },
+      {
+        "path": "defpackage/b89.java",
+        "line": 712,
+        "end_line": 721,
+        "sha256": "dad70a0f87f63e62cee15032c5787a30213ba78ec802e1307b3e33d5df881023",
+        "claim": "Initiate conversion requires a token and forwards rating metadata, content and hcmRunId."
+      },
+      {
+        "path": "defpackage/lr9.java",
+        "line": 17,
+        "end_line": 29,
+        "sha256": "b2f4ea33afb6b6ad1031a7e9791d0ffff6d8559e2b607aab4cf5d8d9aa703ba4",
+        "claim": "Native strings standard, superlike and priority. Core exposes standard/superlike only."
+      },
+      {
+        "path": "co/hinge/domain/entities/PendingRating$Rating.java",
+        "line": 24,
+        "end_line": 60,
+        "sha256": "4e1759b64586f60a12b5e75f77d4f2cdcc06b959d07c808f73d6980303acee15",
+        "claim": "Native rating wire strings include like,note,skip; reporting/blocking/other actions remain outside expansion."
+      }
+    ]
+  },
+  "ios_evidence": {
+    "field_descriptors": [
+      {
+        "type": "Hinge.Like",
+        "file_offset_start": "0x281e540",
+        "file_offset_end_exclusive": "0x281e5a4",
+        "range_sha256": "a30de0c169a3a566d69dc65e647742ffd44668b95359904f3e63672062e758c9",
+        "fields": [
+          {
+            "name": "createdAt",
+            "type": "Foundation.Date",
+            "field_name_offset": "0x2797dc3"
+          },
+          {
+            "name": "enhancements",
+            "type": "[UserProfileCore.Enhancement]",
+            "field_name_offset": "0x2797dcd"
+          },
+          {
+            "name": "hidden",
+            "type": "Swift.Bool?",
+            "field_name_offset": "0x2797dda"
+          },
+          {
+            "name": "pairing",
+            "type": "Hinge.Pairing?",
+            "field_name_offset": "0x2797de1"
+          },
+          {
+            "name": "rating",
+            "type": "Hinge.Rating",
+            "field_name_offset": "0x2797de9"
+          },
+          {
+            "name": "showMatchNote",
+            "type": "Swift.Bool",
+            "field_name_offset": "0x2797df0"
+          },
+          {
+            "name": "profile",
+            "type": "UserProfileCore.UserProfile",
+            "field_name_offset": "0x2797dfe"
+          }
+        ]
+      },
+      {
+        "type": "Hinge.RatingContent",
+        "file_offset_start": "0x285c660",
+        "file_offset_end_exclusive": "0x285c6d0",
+        "range_sha256": "cef981d7ecfc4eafab7cc9b64fc8edb699b75e00d26f5220a883ca24b0d69664",
+        "fields": [
+          {
+            "name": "answeredDateIdea",
+            "type": "(answeredDateIdea: Hinge.AnsweredDateIdea)",
+            "field_name_offset": "0x27de010"
+          },
+          {
+            "name": "answeredPromptPoll",
+            "type": "(answeredPromptPoll: Hinge.AnsweredPromptPoll)",
+            "field_name_offset": "0x27de030"
+          },
+          {
+            "name": "ephemeralAnswer",
+            "type": "(ephemeralAnswer: UserProfileCore.RemoteEphemeralAnswer)",
+            "field_name_offset": "0x27de043"
+          },
+          {
+            "name": "media",
+            "type": "(likedMedia: Hinge.Media)",
+            "field_name_offset": "0x27de053"
+          },
+          {
+            "name": "prompt",
+            "type": "(question: Localization.LocalizedString, answer: Swift.String)",
+            "field_name_offset": "0x27de059"
+          },
+          {
+            "name": "ratedEndorsement",
+            "type": "(endorsement: Hinge.RatedEndorsement)",
+            "field_name_offset": "0x27de060"
+          },
+          {
+            "name": "videoPrompt",
+            "type": "(videoAnswer: Hinge.VideoAnswer)",
+            "field_name_offset": "0x27de071"
+          },
+          {
+            "name": "voicePrompt",
+            "type": "(question: Localization.LocalizedString, audioAsset: AssetCore.RemoteAudioAsset)",
+            "field_name_offset": "0x27de07d"
+          }
+        ]
+      },
+      {
+        "type": "RatingsCore.LikeRatingType",
+        "file_offset_start": "0x2878204",
+        "file_offset_end_exclusive": "0x2878238",
+        "range_sha256": "438a413c3f7243b9c01f019a51eda70af47a14bb0f2cdf4eaa818b60595a24e7",
+        "fields": [
+          {
+            "name": "basicLike",
+            "type": null,
+            "field_name_offset": "0x27f249a"
+          },
+          {
+            "name": "priorityLike",
+            "type": null,
+            "field_name_offset": "0x27f24a4"
+          },
+          {
+            "name": "superLike",
+            "type": null,
+            "field_name_offset": "0x27f24b1"
+          }
+        ]
+      },
+      {
+        "type": "RatingsCore.LikeRating",
+        "file_offset_start": "0x2878238",
+        "file_offset_end_exclusive": "0x28782d8",
+        "range_sha256": "663bc26ba83d1cf5d0cfa2e31bc3bde0d0bb8fbbbdda17db7826914f538ab00d",
+        "fields": [
+          {
+            "name": "content",
+            "type": "RatingsCore.LikeableContent?",
+            "field_name_offset": "0x27f24bb"
+          },
+          {
+            "name": "hasPairing",
+            "type": "Swift.Bool?",
+            "field_name_offset": "0x27f24c3"
+          },
+          {
+            "name": "hcmRunId",
+            "type": "Swift.String?",
+            "field_name_offset": "0x27f24ce"
+          },
+          {
+            "name": "id",
+            "type": "Foundation.UUID",
+            "field_name_offset": "0x27f24d7"
+          },
+          {
+            "name": "note",
+            "type": "Swift.String?",
+            "field_name_offset": "0x27f24da"
+          },
+          {
+            "name": "origin",
+            "type": "RatingsCore.RatingOrigin",
+            "field_name_offset": "0x27f24df"
+          },
+          {
+            "name": "recipientId",
+            "type": "Swift.String",
+            "field_name_offset": "0x27f24e6"
+          },
+          {
+            "name": "sortType",
+            "type": "Swift.String?",
+            "field_name_offset": "0x27f24f2"
+          },
+          {
+            "name": "timestamp",
+            "type": "Foundation.Date",
+            "field_name_offset": "0x27f24fb"
+          },
+          {
+            "name": "token",
+            "type": "Swift.String?",
+            "field_name_offset": "0x27f2505"
+          },
+          {
+            "name": "topPhotoId",
+            "type": "Swift.String?",
+            "field_name_offset": "0x27f250b"
+          },
+          {
+            "name": "type",
+            "type": "RatingsCore.LikeRatingType",
+            "field_name_offset": "0x27f2516"
+          }
+        ]
+      },
+      {
+        "type": "RatingsCore.RatingOrigin",
+        "file_offset_start": "0x287832c",
+        "file_offset_end_exclusive": "0x2878360",
+        "range_sha256": "8dfdbb07dd1d057356f723ced558fe54d7a7cef1e03eefedb1910a6857a32b3c",
+        "fields": [
+          {
+            "name": "initiate",
+            "type": "Swift.String",
+            "field_name_offset": "0x27f2540"
+          },
+          {
+            "name": "match",
+            "type": "Swift.String",
+            "field_name_offset": "0x27f2549"
+          },
+          {
+            "name": "respond",
+            "type": "Swift.String",
+            "field_name_offset": "0x27f254f"
+          }
+        ]
+      },
+      {
+        "type": "RatingsCore.SkipRating",
+        "file_offset_start": "0x2878360",
+        "file_offset_end_exclusive": "0x28783c4",
+        "range_sha256": "ed41cf0094b2d645fec8a3c3cd4f8f0dd589b4c2845fc3d9057d0beabed1a5e1",
+        "fields": [
+          {
+            "name": "hasPairing",
+            "type": "Swift.Bool?",
+            "field_name_offset": "0x27f2557"
+          },
+          {
+            "name": "id",
+            "type": "Foundation.UUID",
+            "field_name_offset": "0x27f2562"
+          },
+          {
+            "name": "origin",
+            "type": "RatingsCore.RatingOrigin",
+            "field_name_offset": "0x27f2565"
+          },
+          {
+            "name": "recipientId",
+            "type": "Swift.String",
+            "field_name_offset": "0x27f256c"
+          },
+          {
+            "name": "timestamp",
+            "type": "Foundation.Date",
+            "field_name_offset": "0x27f2578"
+          },
+          {
+            "name": "token",
+            "type": "Swift.String?",
+            "field_name_offset": "0x27f2582"
+          },
+          {
+            "name": "topPhotoId",
+            "type": "Swift.String?",
+            "field_name_offset": "0x27f2588"
+          }
+        ]
+      },
+      {
+        "type": "TextReviewCore.TextReview",
+        "file_offset_start": "0x28a314c",
+        "file_offset_end_exclusive": "0x28a3174",
+        "range_sha256": "13f7e0bd53181af66f402b74e40ef8e80a381889ea703e7469f3f36d8198346e",
+        "fields": [
+          {
+            "name": "hcmRunId",
+            "type": "Swift.String",
+            "field_name_offset": "0x28175c0"
+          },
+          {
+            "name": "isHarmful",
+            "type": "Swift.Bool",
+            "field_name_offset": "0x28175c9"
+          }
+        ]
+      },
+      {
+        "type": "LikesYouCore.HiddenLike",
+        "file_offset_start": "0x28a41b4",
+        "file_offset_end_exclusive": "0x28a41dc",
+        "range_sha256": "0390fe2a8e168b3c61fcf098e8bfd9f9f0fa589c1269fa1433b9a171826ffb26",
+        "fields": [
+          {
+            "name": "userId",
+            "type": "Swift.String",
+            "field_name_offset": "0x28184c4"
+          },
+          {
+            "name": "reason",
+            "type": "LikesYouCore.HiddenLikeReason",
+            "field_name_offset": "0x28184cb"
+          }
+        ]
+      }
+    ],
+    "source_references": [
+      {
+        "file_offset_start": "0x2449bc0",
+        "file_offset_end_exclusive": "0x2449bd0",
+        "range_sha256": "828bf8f98e1477d02357855efc5eb697b280a90bba9468d10d8fcc0dc12e218b",
+        "claim": "RatingsCore.LikeRating : OutgoingRating conformance"
+      },
+      {
+        "file_offset_start": "0x2b82ed0",
+        "file_offset_end_exclusive": "0x2b82ef0",
+        "range_sha256": "b5f7a4b300c4462a028dd160ecc998acc02fcda94f63d50e89ce27cbeddff688",
+        "claim": "Conformance and three reviewed witness slots"
+      },
+      {
+        "file_offset_start": "0x12b5088",
+        "file_offset_end_exclusive": "0x12b508c",
+        "range_sha256": "841afe93dfe084727819029657de23b42671675d3b048e510a4ef2c46cacd9ce",
+        "claim": "Decoded tail branch to bound implementation"
+      },
+      {
+        "file_offset_start": "0x12b49b8",
+        "file_offset_end_exclusive": "0x12b4ff8",
+        "range_sha256": "818af9ea01c82e6f4e8290a5faf1aa698b4686cd31548961150721813c54702a",
+        "claim": "Bound rating dictionary serialization; selected keys and omission branches inspected, not every caller/workflow"
+      },
+      {
+        "file_offset_start": "0x2449d98",
+        "file_offset_end_exclusive": "0x2449da8",
+        "range_sha256": "a59d942c0288e344904b23ead870641fa31c4f7a5b98ab8f3c1a8041c0567909",
+        "claim": "RatingsCore.SkipRating : OutgoingRating conformance"
+      },
+      {
+        "file_offset_start": "0x2b82ff8",
+        "file_offset_end_exclusive": "0x2b83018",
+        "range_sha256": "7e5ad3616b31e1cf531a5320199a8b105ed7ccee3dda4bb98d468168cc2d0fc0",
+        "claim": "Conformance and three reviewed witness slots"
+      },
+      {
+        "file_offset_start": "0x12b7748",
+        "file_offset_end_exclusive": "0x12b774c",
+        "range_sha256": "be9810962ee5644c57f147ef5275aeda783b7109a0dec5b579dc13d1bf282010",
+        "claim": "Decoded tail branch to bound implementation"
+      },
+      {
+        "file_offset_start": "0x12b7374",
+        "file_offset_end_exclusive": "0x12b76b8",
+        "range_sha256": "f5fd82cc9702aa621918dee7fd53f7c3fa4e7723c7cbdb9889129c2027a46548",
+        "claim": "Bound rating dictionary serialization; selected keys and omission branches inspected, not every caller/workflow"
+      },
+      {
+        "file_offset_start": "0x1df46b4",
+        "file_offset_end_exclusive": "0x1df47e8",
+        "range_sha256": "84e5b3d1e2e07629e16be5d9cb49542b4f1d3e04a0f1df57faa61dc24c57d0c3",
+        "claim": "TextReview decoder looks up and casts both hcmRunId and isHarmful; selected failure branches inspected."
+      },
+      {
+        "file_offset_start": "0x12b4b4c",
+        "file_offset_end_exclusive": "0x12b4ba8",
+        "range_sha256": "b5a5c2b9abe4b7c52badf17702f424046b87de7c0a04e71c03ccd467f6a8562a",
+        "claim": "Bound Like serializer forms hcmRunId key and conditionally inserts its value."
+      },
+      {
+        "file_offset_start": "0x12b4cbc",
+        "file_offset_end_exclusive": "0x12b4cf4",
+        "range_sha256": "a765dc26b9a159d4f7051d65e891f7a8bea189f5ff4e578100597be5eeaf2a0b",
+        "claim": "Bound Like serializer selects like/note literals from note/content state; no generalized UI-normalization claim."
+      }
+    ],
+    "serialization_bindings": [
+      {
+        "type": "RatingsCore.LikeRating",
+        "conformance_offset": "0x2449bc0",
+        "witness_slot_address": "0x102b82ee8",
+        "stub": "0x1012b5088",
+        "implementation": "0x1012b49b8"
+      },
+      {
+        "type": "RatingsCore.SkipRating",
+        "conformance_offset": "0x2449d98",
+        "witness_slot_address": "0x102b83010",
+        "stub": "0x1012b7748",
+        "implementation": "0x1012b7374"
+      }
+    ]
+  },
+  "captures": [
+    {
+      "filename": "prod-api.hingeaws.net_11-06-2026-04-14-14.har",
+      "sha256": "9682b2ce6da0e581a0c3fa70d5c11f0088abae2f617e1c878305f506b115ad29",
+      "observations": [
+        {
+          "entry_index_zero_based": 49,
+          "method": "GET",
+          "path": "/likelimit",
+          "status": 200,
+          "started_at_utc": "2026-11-05T22:39:38.192Z",
+          "duration_ms": 344.295,
+          "response_keys": [
+            "freeSuperlikeExpiration",
+            "freeSuperlikesLeft",
+            "likesLeft",
+            "skipUndosLeft",
+            "snoozesLeft",
+            "superlikesLeft"
+          ]
+        },
+        {
+          "entry_index_zero_based": 52,
+          "method": "GET",
+          "path": "/like/v2",
+          "status": 200,
+          "started_at_utc": "2026-11-05T22:39:38.350Z",
+          "duration_ms": 348.84286,
+          "response_keys": [
+            "hiddenLikes",
+            "likes",
+            "sortedLikes",
+            "sorts",
+            "viewToken"
+          ],
+          "item_key_union": [
+            "created",
+            "initiatedWith",
+            "playerId",
+            "rating",
+            "showMatchNote",
+            "source",
+            "subjectId"
+          ]
+        },
+        {
+          "entry_index_zero_based": 79,
+          "method": "POST",
+          "path": "/rate/v2/initiate",
+          "status": 200,
+          "started_at_utc": "2026-11-05T22:39:54.084Z",
+          "duration_ms": 365.40033,
+          "response_keys": [
+            "limit"
+          ],
+          "request_keys": [
+            "content",
+            "created",
+            "hasPairing",
+            "initiatedWith",
+            "origin",
+            "rating",
+            "ratingId",
+            "ratingToken",
+            "sessionId",
+            "subjectId"
+          ],
+          "rating": "like",
+          "initiated_with": "standard",
+          "content_keys": [
+            "photo"
+          ],
+          "photo_keys": [
+            "boundingBox",
+            "cdnId",
+            "contentId",
+            "selfieVerified",
+            "url"
+          ],
+          "limit_keys": [
+            "likes",
+            "skipUndos",
+            "snoozes",
+            "superlikes"
+          ]
+        }
+      ],
+      "text_review_transactions_observed": 0,
+      "skip_transactions_observed": 0,
+      "respond_transactions_observed": 0
+    },
+    {
+      "filename": "prod-api.hingeaws.net_11-06-2026-05-41-52.har",
+      "sha256": "595f22eb7209f6cdf4ad6f77e8cdf27288691fad97be3f37570048645cc00ba5",
+      "observations": [
+        {
+          "entry_index_zero_based": 55,
+          "method": "GET",
+          "path": "/like/v2",
+          "status": 200,
+          "started_at_utc": "2026-11-06T00:11:20.161Z",
+          "duration_ms": 302.44208,
+          "response_keys": [
+            "hiddenLikes",
+            "likes",
+            "sortedLikes",
+            "sorts",
+            "viewToken"
+          ],
+          "item_key_union": [
+            "created",
+            "initiatedWith",
+            "playerId",
+            "rating",
+            "showMatchNote",
+            "source",
+            "subjectId"
+          ]
+        },
+        {
+          "entry_index_zero_based": 56,
+          "method": "GET",
+          "path": "/likelimit",
+          "status": 200,
+          "started_at_utc": "2026-11-06T00:11:20.178Z",
+          "duration_ms": 278.68008,
+          "response_keys": [
+            "freeSuperlikeExpiration",
+            "freeSuperlikesLeft",
+            "likesLeft",
+            "skipUndosLeft",
+            "snoozesLeft",
+            "superlikesLeft"
+          ]
+        }
+      ],
+      "text_review_transactions_observed": 0,
+      "skip_transactions_observed": 0,
+      "respond_transactions_observed": 0
+    }
+  ],
+  "intentional_rust_policy": [
+    "No automatic review on comment-free Like/skip; no invented empty prompt. Nonblank comments receive one exact-text review before a possible write.",
+    "Both review fields required. Missing/failed state is not safe; unlike the native cache-miss fallback, Rust stops. A harmful result returns a bound, non-cloneable/non-serializable pending intent.",
+    "Explicit confirmation consumes the same intent and review; no re-review or implicit confirmation. Drop cancels locally. Account/token/session/settings/discovery changes, token rotation and successful restore invalidate confirmation.",
+    "Cached source token/origin/pairing is checked before review/write; an external source requires explicit origin and pairing. This is metadata validation, not proof a caller-supplied token is accepted.",
+    "Known 2xx removes a target before decoding and shares completion exclusions across clones within a recommendation context; cached/304 documents cannot restore it. This is local stale-data suppression, not a server idempotency guarantee.",
+    "Lost rating responses invalidate discovery context without marking success or retrying. Refusals remain errors and do not remove the target. All writes are one explicit attempt.",
+    "Like response limit/counters can be unknown; retain captured route-specific names/aliases, false/zero and negative unlimited values. No native default of ten is invented.",
+    "Incoming Likes preserve current metadata and content keys; only visible listed subjects get list authorization. No automatic single-subject probe, account/permission lookup or new chat/match creation.",
+    "Incoming-like response comments remain unsupported by the selected typed helper until their review/continuation workflow is validated. Existing comment-free response route stays explicit."
+  ],
+  "limits": [
+    "HAR has one photo Like, two incoming lists and two limit reads, but no skip, comment review, warning continuation or respond transaction. Those variants are synthetic/native-source-backed.",
+    "No full native feature gating, draft text normalization/cache/debounce, timeout/config policy, review expiry or recipient acknowledgement/telemetry is reproduced.",
+    "Priority Likes, non-photo/prompt media sends, report/block/feedback workflows and durable native rating queues/retries are not added.",
+    "No ban/shadowban, delivery/visibility or unrestricted-account inference. Header/JSON parity is not native proof or fingerprint equivalence."
+  ],
+  "runtime_changes": [
+    {
+      "path": "src/api/ratings.rs",
+      "before_sha256": "2a101da1dc7a362a7402a85c9039ddd24c0ca085344bd8925e72ed97f7c18843",
+      "after_sha256": "17ee184a9fe3f0d8a2aeaf0e1ebd1dc5fd97f33a202384350fbacc245a7ea7b5"
+    },
+    {
+      "path": "src/client/fixtures/ratings_review_2026_11_07.json",
+      "before_sha256": null,
+      "after_sha256": "fc33668fff4363d2ebf84b070c6badad43fcc0ca18040ac95f272ef1058c828b"
+    },
+    {
+      "path": "src/client/har_tests.rs",
+      "before_sha256": "c6ed7b08a7036cd3de8217a06e836cdb7a65a595b9c98c30b60a257783058eaf",
+      "after_sha256": "ae8e643f5df114b00c6c44d06ac64a73b20a86b25b61617a0756b85a910cdc6f"
+    },
+    {
+      "path": "src/client/profiles.rs",
+      "before_sha256": "406d716c37b2c0f6a2fdf42354052e99c873f69acf2bc1c281480453dc16bb29",
+      "after_sha256": "aef036cff77444ef89f1e3bfbd442a9596c9add1f7bc0757540fc8c624f62dd7"
+    },
+    {
+      "path": "src/client/ratings/tests.rs",
+      "before_sha256": null,
+      "after_sha256": "1bf84cff54155f065720ca4cd8ba962ab06956bf93d130bdc875dc4955e1cc03"
+    },
+    {
+      "path": "src/client/ratings.rs",
+      "before_sha256": "aa5c110e9c07bdac48b02bd9b86544d7274f7203533c166e75bd5302591d513b",
+      "after_sha256": "89748aad56180901cb26bd70949951c236e604e43d563bfab798c1bf1bfca5e3"
+    },
+    {
+      "path": "src/client/recommendations.rs",
+      "before_sha256": "552625fc6a510280bde38a52d1adeecbe1d64e7a139d7fcca676f00d875fb352",
+      "after_sha256": "e7cbdcaaf4480fe1c5110f76bbcf9ea6cab9d15079ab094828f7cfa316c7ba6a"
+    },
+    {
+      "path": "src/client/transport.rs",
+      "before_sha256": "7b13f1c5d0d2ed33839c86ddefecacb09c7e4a913054be3a0949dbe733f232a0",
+      "after_sha256": "b4140e13ef819c505b4b5d78c157f60c59e3f67362cad4f1e7f187bb335723a2"
+    },
+    {
+      "path": "src/client.rs",
+      "before_sha256": "940c8d190cb30c4eef9b0c86739698569a3a223e1ca1454c55b59cc499fd8962",
+      "after_sha256": "b16ff68f63019395e90f3f3b75a80e73fb3e68b766f8c58ad1bbe09c2323bcb2"
+    },
+    {
+      "path": "src/lib.rs",
+      "before_sha256": "55c385d310e2a3524b9be51f3d6a5463fbad4da7ba7dff6e935a50c58ffc58f8",
+      "after_sha256": "530fede403f38fd0b54ca3f77cdac87ba44b2f12a1dfaae4332c1ed30254ab8c"
+    },
+    {
+      "path": "src/models.rs",
+      "before_sha256": "19cc4391a132aab96811ae00ed88716179bbe0e8ddf259e52063db1e4051dc04",
+      "after_sha256": "7a11e023fdcf5ab072ee158002b5b859f4659a570adb9e92ee8104ae72167d7b"
+    },
+    {
+      "path": "xtask/src/main.rs",
+      "before_sha256": "64cfbdc0663aa120806b8cc99da19494b53d548e2394c74db0455988d93d4946",
+      "after_sha256": "a55bf315c109cd1813cf4e3a0ef6dccd6d5e93fdb4f503319a240ab482ac802e"
+    }
+  ],
+  "offline_validation": {
+    "library_example_tests": 130,
+    "generator_tests": 15,
+    "clippy": "passed with warnings denied",
+    "rustdoc": "passed with warnings denied",
+    "format": "passed",
+    "git_diff_check": "passed",
+    "native_catalogues_unchanged": 16,
+    "android_adapters_rehashed": 18,
+    "android_source_references": 8,
+    "ios_descriptors_rechecked": 8,
+    "ios_fields_rechecked": 44,
+    "ios_code_metadata_ranges": 11,
+    "capture_transactions_reviewed": 5,
+    "native_review_skip_respond_transactions_observed": 0,
+    "live_hinge_requests": 0,
+    "native_report_validation": {
+      "documented_operations": 42,
+      "typed_http_operations": 37,
+      "android_retrofit_method_paths": 184,
+      "additional_direct_otlp_paths": 3,
+      "retained_ipa_rpc_paths": 11,
+      "public_hash_references_checked": 137,
+      "android_private_source_references_checked": 0,
+      "local_links_checked": 240,
+      "apkm_and_split_bytes_checked": false,
+      "ipa_and_main_bytes_checked": false,
+      "release_refresh_android_method_paths": 187,
+      "release_refresh_added_method_paths": 3,
+      "release_refresh_apkm_and_split_bytes_checked": true,
+      "release_refresh_private_source_references_checked": 1876,
+      "release_refresh_distinct_source_files_checked": 1308,
+      "release_refresh_ios_endpoint_types": 192,
+      "release_refresh_ios_method_capabilities": 197,
+      "release_refresh_ios_model_types": 639,
+      "release_refresh_ios_properties_or_cases": 3251,
+      "release_refresh_ipa_and_framework_bytes_checked": true,
+      "scope": "Integrity/coverage checks; detailed binary/call-chain checks are recorded in independent validation appendices.",
+      "live_requests": 0
+    },
+    "package_files": 148,
+    "private_archives_excluded_from_package": true
+  },
+  "dependencies_added": [],
+  "new_server_endpoints": 0,
+  "live_hinge_requests": 0,
+  "committed_or_pushed": false,
+  "source_line_policy": "This slice snapshot preserves prior runtime ledgers and immutable native catalogues. Unified current-source references advance separately."
+}

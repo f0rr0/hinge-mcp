@@ -1,0 +1,53 @@
+// Reconstructed, normalized names. Not Hinge's original source.
+syntax = "proto3";
+package chat.v1;
+import "chat/v1/message.proto";
+
+message ListConversationsRequest { optional int32 page_size = 1; optional string cursor = 2; }
+message ListConversationsResponse { repeated Conversation conversations = 1; string next_cursor = 2; }
+message CreateConversationRequest { repeated string member_ids = 1; optional bool has_match_message = 2; }
+message CreateConversationResponse { Conversation conversation = 1; }
+message Conversation {
+  string conversation_id = 1;
+  repeated string member_ids = 2;
+  Message last_message = 3;
+  bool read = 4;
+  optional bool is_frozen = 5;
+  optional bool has_match_message = 6;
+  int64 last_activity = 7;
+}
+message ListMessagesRequest {
+  string conversation_id = 1;
+  optional int64 before_timestamp = 2;
+  optional int32 page_size = 3;
+  string subject_id = 4;
+  optional string message_id = 5;
+  bool ascending = 6;
+}
+message ListMessagesResponse { repeated Message messages = 1; bool has_more = 2; }
+message SendMessageRequest {
+  string conversation_id = 1;
+  optional string subject_id = 2;
+  optional string dedup_id = 3;
+  optional string quoted_message_id = 4;
+  oneof content {
+    TextContent text = 5;
+    FileContent file = 6;
+    Reaction reaction = 7;
+    ReadReceiptContent read_receipt = 8;
+    TypingIndicated typing_indicated = 9;
+  }
+}
+message SendMessageResponse { optional string message_id = 1; optional int64 created_at = 2; }
+message SendMessageError { string error_id = 1; optional string message_attempt_id = 2; }
+message SubscribeRequest {}
+message SubscribeResponse { Message message = 1; }
+service ChatService {
+  rpc ListConversations(ListConversationsRequest) returns (ListConversationsResponse);
+  rpc CreateConversation(CreateConversationRequest) returns (CreateConversationResponse);
+  rpc ListMessages(ListMessagesRequest) returns (ListMessagesResponse);
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse);
+  // iOS 10.6.0 generated metadata and the retained ServerStreamingCall field
+  // establish one request and streamed responses; see the 2026-11-07 IPA audit.
+  rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
+}

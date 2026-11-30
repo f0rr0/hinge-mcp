@@ -1,0 +1,4356 @@
+{
+  "format": 1,
+  "scope": "Offline comparison of actual supplied iOS10.6.0/11691 and iOS10.11.0/11694 binaries; no app execution or live requests.",
+  "old_identity": {
+    "version": "10.6.0",
+    "build": "11691",
+    "ipa_sha256": "ebc32f07074f4e1c9f60352cc0e9c1bd80e7f70ff92bbad54da32a3ea158dee4",
+    "main_sha256": "5b2617a420359f9ecb16fa7c5919f306ff305d9658a05c4cb0e637289089038a"
+  },
+  "current_identity": {
+    "artifact_filename": "co.hinge.mobile.ios_v10.11.0_und3fined.ipa",
+    "ipa_bytes": 299165973,
+    "ipa_sha256": "d6ef17ef20b20f9770dff25eb9c5d5bd7284a6495b3b46904b3d9ccd9c841bd7",
+    "zip_entries": 548,
+    "metadata": {
+      "CFBundleIdentifier": "co.hinge.mobile.ios",
+      "CFBundleShortVersionString": "10.11.0",
+      "CFBundleVersion": "11694",
+      "MinimumOSVersion": "17.0",
+      "DTSDKName": "iphoneos27.0",
+      "DTPlatformVersion": "27.0"
+    },
+    "main_path": "Payload/Hinge.app/Hinge",
+    "main_sha256": "ded83a063d44881594e3fc05ce856d0b96d5c9fd8d4de129c506c7b662f0a7e3",
+    "main_bytes": 54559520,
+    "slices": [
+      {
+        "offset": 0,
+        "size": 54559520,
+        "cpu_type": 16777228,
+        "cpu_subtype": 0,
+        "cryptids": [
+          0
+        ]
+      }
+    ]
+  },
+  "source_references": [
+    {
+      "path": "docs/captures/ios-10.11.0-2026-11-07.models.json",
+      "sha256": "a0afdd1d3b44ade53d7fe1210fd41ba062fe24c44a04e3e6cbea0bf3b12629c9"
+    },
+    {
+      "path": "docs/captures/ios-10.11.0-2026-11-07.chat-contracts.json",
+      "sha256": "0b3800bc07a05850bd14a12759264bf0bae181bfb82de9019f52fbc7b68f6a4b"
+    },
+    {
+      "path": "docs/captures/ios-10.11.0-2026-11-07.http-api.json",
+      "sha256": "745f2f415a566e7c1aba37a779d48d7edc772c87f08a21e2c87fa65a57b3be65"
+    },
+    {
+      "path": "docs/captures/ios-10.11.0-2026-11-07.extractor-adaptation.json",
+      "sha256": "d412bed5399506430747606daf7e08f609904bea2025d3b7795ccd8c947486b4"
+    },
+    {
+      "path": "docs/captures/ios-ipa-2026-11-07.models.json",
+      "sha256": "65dabac9dc5c7444aa216c7ff9470fb998313e1c5d0ed81331ae8eb366577cc9"
+    },
+    {
+      "path": "docs/captures/ios-ipa-2026-11-07.chat-contracts.json",
+      "sha256": "10075ade1adca38db0e0c9eefcf9328aa4f531d0b7f96ad613a264509412d9d1"
+    },
+    {
+      "path": "docs/captures/android-10.12.0-2026-11-07.http-api.json",
+      "sha256": "e91a90a56fbbf6a1089902380bb5a699661b23d461a139cc72336863e15148d2"
+    },
+    {
+      "path": "docs/captures/android-10.12.0-2026-11-07.chat-contracts.json",
+      "sha256": "2938b101fed2e8c254d7ab7da62ab0844f35a8d0e8e22f00373f3314f2eb803d"
+    }
+  ],
+  "reflection_counts": {
+    "old": {
+      "descriptors": 9473,
+      "fields": 33568
+    },
+    "current": {
+      "descriptors": 9779,
+      "fields": 34946
+    }
+  },
+  "selected_model_delta": {
+    "added": [
+      {
+        "name": "<ChatCore.Emoji.<context:2@2772948>.CodingKeys>",
+        "module": "ChatCore",
+        "kind": "enum",
+        "descriptor_offset": 42478024,
+        "descriptor_address": 4337445320,
+        "fields_or_cases": [
+          {
+            "name": "category",
+            "record_offset": 42478040,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "character",
+            "record_offset": 42478052,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      },
+      {
+        "name": "ChatCore.Emoji",
+        "module": "ChatCore",
+        "kind": "struct",
+        "descriptor_offset": 42477984,
+        "descriptor_address": 4337445280,
+        "fields_or_cases": [
+          {
+            "name": "category",
+            "record_offset": 42478000,
+            "flags": 0,
+            "type": "ChatCore.EmojiCategory",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40102556,
+            "type_reference_raw_hex": "02bb2c6600",
+            "symbolic_type": "<ChatCore.EmojiCategory>",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "character",
+            "record_offset": 42478012,
+            "flags": 0,
+            "type": "Swift.String",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40102252,
+            "type_reference_raw_hex": "5353",
+            "symbolic_type": "SS",
+            "demangling_substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "ChatCore.EmojiCategory",
+        "module": "ChatCore",
+        "kind": "enum",
+        "descriptor_offset": 42478064,
+        "descriptor_address": 4337445360,
+        "fields_or_cases": [
+          {
+            "name": "smileys",
+            "record_offset": 42478080,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "people",
+            "record_offset": 42478092,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "nature",
+            "record_offset": 42478104,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "food",
+            "record_offset": 42478116,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "travel",
+            "record_offset": 42478128,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "activities",
+            "record_offset": 42478140,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "objects",
+            "record_offset": 42478152,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "symbols",
+            "record_offset": 42478164,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "flags",
+            "record_offset": 42478176,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      },
+      {
+        "name": "ChatCore.EmojiRepository",
+        "module": "ChatCore",
+        "kind": "struct",
+        "descriptor_offset": 42478320,
+        "descriptor_address": 4337445616,
+        "fields_or_cases": []
+      },
+      {
+        "name": "ConsentsCore.VerificationOnDemandConsent",
+        "module": "ConsentsCore",
+        "kind": "struct",
+        "descriptor_offset": 42568640,
+        "descriptor_address": 4337535936,
+        "fields_or_cases": [
+          {
+            "name": "id",
+            "record_offset": 42568656,
+            "flags": 0,
+            "type": "Swift.String",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40172718,
+            "type_reference_raw_hex": "5353",
+            "symbolic_type": "SS",
+            "demangling_substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "ConsentsCore.VerificationOnDemandConsentRepositoryError",
+        "module": "ConsentsCore",
+        "kind": "enum",
+        "descriptor_offset": 42568760,
+        "descriptor_address": 4337536056,
+        "fields_or_cases": [
+          {
+            "name": "generic",
+            "record_offset": 42568776,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      },
+      {
+        "name": "ConsentsCore.VerificationOnDemandConsentType",
+        "module": "ConsentsCore",
+        "kind": "enum",
+        "descriptor_offset": 42568788,
+        "descriptor_address": 4337536084,
+        "fields_or_cases": [
+          {
+            "name": "idv",
+            "record_offset": 42568804,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      },
+      {
+        "name": "EphemeralPromptsCore.PassingThoughtsRecommendation",
+        "module": "EphemeralPromptsCore",
+        "kind": "struct",
+        "descriptor_offset": 42611248,
+        "descriptor_address": 4337578544,
+        "fields_or_cases": [
+          {
+            "name": "ephemeralAnswer",
+            "record_offset": 42611264,
+            "flags": 0,
+            "type": "UserProfileCore.RemoteEphemeralAnswer",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40195622,
+            "type_reference_raw_hex": "02f1646400",
+            "symbolic_type": "<UserProfileCore.RemoteEphemeralAnswer>",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "profile",
+            "record_offset": 42611276,
+            "flags": 0,
+            "type": "UserProfileCore.UserProfile",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40195628,
+            "type_reference_raw_hex": "0233646400",
+            "symbolic_type": "<UserProfileCore.UserProfile>",
+            "demangling_substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "NudgeCore.BottomSheetV3Schema",
+        "module": "NudgeCore",
+        "kind": "struct",
+        "descriptor_offset": 42613484,
+        "descriptor_address": 4337580780,
+        "fields_or_cases": [
+          {
+            "name": "bodyText",
+            "record_offset": 42613500,
+            "flags": 0,
+            "type": "Localization.LocalizedString?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40197754,
+            "type_reference_raw_hex": "02255664005f705367",
+            "symbolic_type": "<Localization.LocalizedString>_pSg",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "dismissMetric",
+            "record_offset": 42613512,
+            "flags": 0,
+            "type": "NudgeCore.MetricsV1Schema?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40197854,
+            "type_reference_raw_hex": "0269be64005367",
+            "symbolic_type": "<NudgeCore.MetricsV1Schema>Sg",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "headlineText",
+            "record_offset": 42613524,
+            "flags": 0,
+            "type": "Localization.LocalizedString",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40197822,
+            "type_reference_raw_hex": "02e15564005f70",
+            "symbolic_type": "<Localization.LocalizedString>_p",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "heroComponent",
+            "record_offset": 42613536,
+            "flags": 0,
+            "type": "NudgeCore.HeroComponentV1Schema?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40197416,
+            "type_reference_raw_hex": "0257c064005367",
+            "symbolic_type": "<NudgeCore.HeroComponentV1Schema>Sg",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "pillButtons",
+            "record_offset": 42613548,
+            "flags": 0,
+            "type": "[NudgeCore.PillButtonV2Schema]",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40197830,
+            "type_reference_raw_hex": "5361790296be640047",
+            "symbolic_type": "Say<NudgeCore.PillButtonV2Schema>G",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "type",
+            "record_offset": 42613560,
+            "flags": 0,
+            "type": "Swift.String",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40197040,
+            "type_reference_raw_hex": "5353",
+            "symbolic_type": "SS",
+            "demangling_substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "PaymentsCore.StripePaymentProvider.SessionType",
+        "module": "PaymentsCore",
+        "kind": "multi_payload_enum",
+        "descriptor_offset": 42448300,
+        "descriptor_address": 4337415596,
+        "fields_or_cases": [
+          {
+            "name": "checkout",
+            "record_offset": 42448316,
+            "flags": 0,
+            "type": "(sessionId: Swift.String)",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40076466,
+            "type_reference_raw_hex": "53533973657373696f6e49645f74",
+            "symbolic_type": "SS9sessionId_t",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "upgrade",
+            "record_offset": 42448328,
+            "flags": 0,
+            "type": "(activeSubscriptionId: Swift.String, priceId: Swift.String)",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40078848,
+            "type_reference_raw_hex": "53533230616374697665537562736372697074696f6e49645f535330357072696365433074",
+            "symbolic_type": "SS20activeSubscriptionId_SS05priceC0t",
+            "demangling_substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "PaywallCore.PaywallFrequencyDecision",
+        "module": "PaywallCore",
+        "kind": "struct",
+        "descriptor_offset": 42615984,
+        "descriptor_address": 4337583280,
+        "fields_or_cases": [
+          {
+            "name": "decisionSource",
+            "record_offset": 42616000,
+            "flags": 0,
+            "type": "Swift.String?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40199996,
+            "type_reference_raw_hex": "53535367",
+            "symbolic_type": "SSSg",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "interventionError",
+            "record_offset": 42616012,
+            "flags": 0,
+            "type": "PaywallCore.PaywallFrequencyDecision.InterventionError?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40200010,
+            "type_reference_raw_hex": "01c9c213005367",
+            "symbolic_type": "<PaywallCore.PaywallFrequencyDecision.InterventionError>Sg",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "interventionId",
+            "record_offset": 42616024,
+            "flags": 0,
+            "type": "Swift.String?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40199996,
+            "type_reference_raw_hex": "53535367",
+            "symbolic_type": "SSSg",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "entryPoints",
+            "record_offset": 42616036,
+            "flags": 0,
+            "type": "Swift.Set<Swift.String>",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40200002,
+            "type_reference_raw_hex": "536879535347",
+            "symbolic_type": "ShySSG",
+            "demangling_substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "PaywallCore.PaywallFrequencyDecision.InterventionError",
+        "module": "PaywallCore",
+        "kind": "struct",
+        "descriptor_offset": 42616048,
+        "descriptor_address": 4337583344,
+        "fields_or_cases": [
+          {
+            "name": "code",
+            "record_offset": 42616064,
+            "flags": 0,
+            "type": "Swift.String",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40200030,
+            "type_reference_raw_hex": "5353",
+            "symbolic_type": "SS",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "message",
+            "record_offset": 42616076,
+            "flags": 0,
+            "type": "Swift.String?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40199996,
+            "type_reference_raw_hex": "53535367",
+            "symbolic_type": "SSSg",
+            "demangling_substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "PaywallCore.PaywallFrequencyEntryPoint",
+        "module": "PaywallCore",
+        "kind": "enum",
+        "descriptor_offset": 42616088,
+        "descriptor_address": 4337583384,
+        "fields_or_cases": [
+          {
+            "name": "likesYouPaywall",
+            "record_offset": 42616104,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      },
+      {
+        "name": "PaywallCore.PersonalizedInterventionsRepositoryError",
+        "module": "PaywallCore",
+        "kind": "enum",
+        "descriptor_offset": 42617704,
+        "descriptor_address": 4337585000,
+        "fields_or_cases": [
+          {
+            "name": "invalidResponse",
+            "record_offset": 42617720,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      },
+      {
+        "name": "PreferencesCore.PreferencesRepository.Constants",
+        "module": "PreferencesCore",
+        "kind": "enum",
+        "descriptor_offset": 42567092,
+        "descriptor_address": 4337534388,
+        "fields_or_cases": []
+      },
+      {
+        "name": "UserProfileCore.UserProfile.Religion.Importance",
+        "module": "UserProfileCore",
+        "kind": "enum",
+        "descriptor_offset": 42441680,
+        "descriptor_address": 4337408976,
+        "fields_or_cases": [
+          {
+            "name": "notAtAll",
+            "record_offset": 42441696,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "somewhat",
+            "record_offset": 42441708,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "very",
+            "record_offset": 42441720,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      },
+      {
+        "name": "UserSettingsCore.ChatInsightsOptOutRepository.Event",
+        "module": "UserSettingsCore",
+        "kind": "enum",
+        "descriptor_offset": 42635980,
+        "descriptor_address": 4337603276,
+        "fields_or_cases": [
+          {
+            "name": "statusFetched",
+            "record_offset": 42635996,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      },
+      {
+        "name": "UserSettingsCore.ChatInsightsOptOutRepositoryError",
+        "module": "UserSettingsCore",
+        "kind": "enum",
+        "descriptor_offset": 42636136,
+        "descriptor_address": 4337603432,
+        "fields_or_cases": [
+          {
+            "name": "failedToParseJson",
+            "record_offset": 42636152,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "failedToUpdate",
+            "record_offset": 42636164,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "generic",
+            "record_offset": 42636176,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      },
+      {
+        "name": "UserSettingsCore.ChatInsightsOptOutStatus",
+        "module": "UserSettingsCore",
+        "kind": "struct",
+        "descriptor_offset": 42635848,
+        "descriptor_address": 4337603144,
+        "fields_or_cases": [
+          {
+            "name": "optedOut",
+            "record_offset": 42635864,
+            "flags": 2,
+            "type": "Swift.Bool?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40217774,
+            "type_reference_raw_hex": "53625367",
+            "symbolic_type": "SbSg",
+            "demangling_substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "VerificationsCore.Verification",
+        "module": "VerificationsCore",
+        "kind": "struct",
+        "descriptor_offset": 42598556,
+        "descriptor_address": 4337565852,
+        "fields_or_cases": [
+          {
+            "name": "requestId",
+            "record_offset": 42598572,
+            "flags": 0,
+            "type": "Swift.String",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40191120,
+            "type_reference_raw_hex": "5353",
+            "symbolic_type": "SS",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "type",
+            "record_offset": 42598584,
+            "flags": 0,
+            "type": "VerificationsCore.Verification.VerificationType",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40191124,
+            "type_reference_raw_hex": "01fbbd1300",
+            "symbolic_type": "<VerificationsCore.Verification.VerificationType>",
+            "demangling_substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "VerificationsCore.Verification.VerificationType",
+        "module": "VerificationsCore",
+        "kind": "enum",
+        "descriptor_offset": 42598596,
+        "descriptor_address": 4337565892,
+        "fields_or_cases": [
+          {
+            "name": "idv",
+            "record_offset": 42598612,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      },
+      {
+        "name": "VerificationsCore.VerificationRepositoryError",
+        "module": "VerificationsCore",
+        "kind": "enum",
+        "descriptor_offset": 42598740,
+        "descriptor_address": 4337566036,
+        "fields_or_cases": [
+          {
+            "name": "serializationError",
+            "record_offset": 42598756,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      },
+      {
+        "name": "VerificationsCore.Verifications",
+        "module": "VerificationsCore",
+        "kind": "struct",
+        "descriptor_offset": 42598624,
+        "descriptor_address": 4337565920,
+        "fields_or_cases": [
+          {
+            "name": "pendingVerifications",
+            "record_offset": 42598640,
+            "flags": 0,
+            "type": "[VerificationsCore.Verification]",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40191168,
+            "type_reference_raw_hex": "536179021c7d640047",
+            "symbolic_type": "Say<VerificationsCore.Verification>G",
+            "demangling_substitution_sensitive": false
+          }
+        ]
+      }
+    ],
+    "removed": [
+      {
+        "name": "NudgeCore.BottomSheetV2Schema",
+        "module": "NudgeCore",
+        "kind": "struct",
+        "descriptor_offset": 42260308,
+        "descriptor_address": 4337227604,
+        "fields_or_cases": [
+          {
+            "name": "bodyText",
+            "record_offset": 42260324,
+            "flags": 0,
+            "type": "Localization.LocalizedString?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40611322,
+            "type_reference_raw_hex": "022de641005f705367",
+            "symbolic_type": "<Localization.LocalizedString>_pSg",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "dismissMetric",
+            "record_offset": 42260336,
+            "flags": 0,
+            "type": "NudgeCore.MetricsV1Schema?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40611422,
+            "type_reference_raw_hex": "02214b42005367",
+            "symbolic_type": "<NudgeCore.MetricsV1Schema>Sg",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "headlineText",
+            "record_offset": 42260348,
+            "flags": 0,
+            "type": "Localization.LocalizedString",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40611390,
+            "type_reference_raw_hex": "02e9e541005f70",
+            "symbolic_type": "<Localization.LocalizedString>_p",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "heroComponent",
+            "record_offset": 42260360,
+            "flags": 0,
+            "type": "NudgeCore.HeroComponentV1Schema?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40611014,
+            "type_reference_raw_hex": "02f14c42005367",
+            "symbolic_type": "<NudgeCore.HeroComponentV1Schema>Sg",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "pillButtons",
+            "record_offset": 42260372,
+            "flags": 0,
+            "type": "[NudgeCore.PillButtonV2Schema]",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40611398,
+            "type_reference_raw_hex": "536179024e4b420047",
+            "symbolic_type": "Say<NudgeCore.PillButtonV2Schema>G",
+            "demangling_substitution_sensitive": false
+          },
+          {
+            "name": "type",
+            "record_offset": 42260384,
+            "flags": 0,
+            "type": "Swift.String",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40610638,
+            "type_reference_raw_hex": "5353",
+            "symbolic_type": "SS",
+            "demangling_substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "PaywallCore.PersonalizedTierRepositoryError",
+        "module": "PaywallCore",
+        "kind": "enum",
+        "descriptor_offset": 42264384,
+        "descriptor_address": 4337231680,
+        "fields_or_cases": [
+          {
+            "name": "invalidResponse",
+            "record_offset": 42264400,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "name": "ChatCore.ChatManagerReaction",
+        "added_fields_or_cases": [],
+        "removed_fields_or_cases": [
+          {
+            "name": "emoji",
+            "record_offset": 42125108,
+            "flags": 0,
+            "type": "Swift.String",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40517000,
+            "type_reference_raw_hex": "5353",
+            "symbolic_type": "SS",
+            "demangling_substitution_sensitive": false
+          }
+        ],
+        "changed_field_types": []
+      },
+      {
+        "name": "ChatCore.ChatManagerReactionType",
+        "added_fields_or_cases": [],
+        "removed_fields_or_cases": [],
+        "changed_field_types": [
+          {
+            "name": "emoji",
+            "old_type": null,
+            "new_type": "Swift.String",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "ChatCore.ChatManagerSendReaction",
+        "added_fields_or_cases": [
+          {
+            "name": "replacesReaction",
+            "record_offset": 42477752,
+            "flags": 0,
+            "type": "ChatCore.ChatManagerReactionType?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40102542,
+            "type_reference_raw_hex": "02692c66005367",
+            "symbolic_type": "<ChatCore.ChatManagerReactionType>Sg",
+            "demangling_substitution_sensitive": false
+          }
+        ],
+        "removed_fields_or_cases": [
+          {
+            "name": "emoji",
+            "record_offset": 42125620,
+            "flags": 0,
+            "type": "Swift.String?",
+            "type_fully_rendered": true,
+            "type_reference_offset": 40517084,
+            "type_reference_raw_hex": "53535367",
+            "symbolic_type": "SSSg",
+            "demangling_substitution_sensitive": false
+          }
+        ],
+        "changed_field_types": []
+      },
+      {
+        "name": "EducationCore.EducationContent",
+        "added_fields_or_cases": [
+          {
+            "name": "pressAndHoldToReact",
+            "record_offset": 42623968,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [],
+        "changed_field_types": []
+      },
+      {
+        "name": "FlowServiceCore.FlowStep.Name",
+        "added_fields_or_cases": [
+          {
+            "name": "friendsTake",
+            "record_offset": 42465324,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "fullProfileAnswers",
+            "record_offset": 42465336,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "fullProfileMedia",
+            "record_offset": 42465348,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "missingInfoInterstitial",
+            "record_offset": 42465528,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "profileDetailsReview",
+            "record_offset": 42465636,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "requiredVerifications",
+            "record_offset": 42465300,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [],
+        "changed_field_types": []
+      },
+      {
+        "name": "NudgeCore.Nudge.LegacyLocalNudge",
+        "added_fields_or_cases": [
+          {
+            "name": "alcDDMOffer",
+            "record_offset": 42612900,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "subscriptionDDMOffer",
+            "record_offset": 42613044,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [
+          {
+            "name": "boostDDMOffer",
+            "record_offset": 42259736,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "changed_field_types": []
+      },
+      {
+        "name": "NudgeCore.NudgeTemplate",
+        "added_fields_or_cases": [],
+        "removed_fields_or_cases": [],
+        "changed_field_types": [
+          {
+            "name": "bottomSheet",
+            "old_type": "NudgeCore.BottomSheetV2Schema",
+            "new_type": "NudgeCore.BottomSheetV3Schema",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "name": "NudgeCore.NudgeTemplate.TemplateId",
+        "added_fields_or_cases": [
+          {
+            "name": "bottomSheetV3Template",
+            "record_offset": 42614080,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [],
+        "changed_field_types": []
+      },
+      {
+        "name": "PaywallCore.PersonalizedInterventionName",
+        "added_fields_or_cases": [
+          {
+            "name": "paywallFrequency",
+            "record_offset": 42617944,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [],
+        "changed_field_types": []
+      },
+      {
+        "name": "PreferencesCore.Vital.GenderIdentity",
+        "added_fields_or_cases": [
+          {
+            "name": "intersexNonBinary",
+            "record_offset": 42563720,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "nonBinaryTransfeminine",
+            "record_offset": 42563696,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "nonBinaryTransmasculine",
+            "record_offset": 42563708,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [],
+        "changed_field_types": []
+      },
+      {
+        "name": "PreferencesCore.Vital.SexualOrientations",
+        "added_fields_or_cases": [
+          {
+            "name": "sapphic",
+            "record_offset": 42566620,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "t4t",
+            "record_offset": 42566608,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [],
+        "changed_field_types": []
+      },
+      {
+        "name": "ReportCore.Report.Entry",
+        "added_fields_or_cases": [
+          {
+            "name": "orbit",
+            "record_offset": 42625796,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "passingThoughts",
+            "record_offset": 42625808,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [],
+        "changed_field_types": []
+      },
+      {
+        "name": "ReportCore.Report.ScreenId",
+        "added_fields_or_cases": [
+          {
+            "name": "orbit",
+            "record_offset": 42626212,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [],
+        "changed_field_types": []
+      },
+      {
+        "name": "SelfieVerificationCore.VerificationType",
+        "added_fields_or_cases": [
+          {
+            "name": "id",
+            "record_offset": 42449260,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [],
+        "changed_field_types": []
+      },
+      {
+        "name": "UserProfileCore.UserProfile.GenderId",
+        "added_fields_or_cases": [
+          {
+            "name": "intersexNonBinary",
+            "record_offset": 42442872,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "nonBinaryTransfeminine",
+            "record_offset": 42442848,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "nonBinaryTransmasculine",
+            "record_offset": 42442860,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [],
+        "changed_field_types": []
+      },
+      {
+        "name": "UserProfileCore.UserProfile.SexualOrientation",
+        "added_fields_or_cases": [
+          {
+            "name": "sapphic",
+            "record_offset": 42445144,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          },
+          {
+            "name": "t4t",
+            "record_offset": 42445132,
+            "flags": 0,
+            "type": null,
+            "type_fully_rendered": false,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "symbolic_type": null,
+            "demangling_substitution_sensitive": null
+          }
+        ],
+        "removed_fields_or_cases": [],
+        "changed_field_types": []
+      }
+    ]
+  },
+  "selected_model_delta_summary": {
+    "added": 23,
+    "removed": 2,
+    "shared_types_with_named_field_or_type_changes": 16,
+    "normalization": "Only anonymous context relocation addresses @hex normalized; field order/raw pointer bytes not used to infer semantic changes. Raw old/new offsets remain in records.",
+    "limit": "Swift storage/cases are not automatically wire properties or original raw enum values."
+  },
+  "all_reflection_name_inventory": {
+    "old_unique_normalized_names": 9409,
+    "current_unique_normalized_names": 9717,
+    "added": [
+      "<ChatCore.<context:2@OFFSET>.BundleFinder>",
+      "<ChatCore.Emoji.<context:2@OFFSET>.CodingKeys>",
+      "<Hinge.<context:2@OFFSET>.AlertCardScrollView>",
+      "<Hinge.<context:2@OFFSET>.AlertPagerView>",
+      "<Hinge.<context:2@OFFSET>.BlurCutoutMaskView>",
+      "<Hinge.<context:2@OFFSET>.ChatRow>",
+      "<Hinge.<context:2@OFFSET>.EmailVerificationPagerView>",
+      "<Hinge.<context:2@OFFSET>.FriendsTakeChatBubbleView>",
+      "<Hinge.<context:2@OFFSET>.HiddenLikesGridLayout>",
+      "<Hinge.<context:2@OFFSET>.LikesYouGridCollectionView>",
+      "<Hinge.<context:2@OFFSET>.LikesYouGridLayout>",
+      "<Hinge.<context:2@OFFSET>.LiveContentHost>",
+      "<Hinge.<context:2@OFFSET>.PayloadAttributedMetric>",
+      "<Hinge.<context:2@OFFSET>.RecommendationsState>",
+      "<Hinge.OrbitPlacesPresenter.<context:2@OFFSET>.Cover>",
+      "<Hinge.OrbitProfileInfoPresenter.<context:2@OFFSET>.Cover>",
+      "<Hinge.PassingThoughtsFeedMockProfile.<context:2@OFFSET>.Persona>",
+      "<Hinge.PassingThoughtsFeedViewController.<context:2@OFFSET>.ExpandOverlayView>",
+      "<Hinge.ReactionBubbleView.<context:2@OFFSET>.ShapeInputs>",
+      "<Hinge.TabBarBadge.<context:2@OFFSET>.Content>",
+      "<Telemetry.DuplicateImageDownloadDetector.<context:2@OFFSET>.State>",
+      "ApiCore.ChatInsightsOptOutEndpoint",
+      "ApiCore.IdVerificationSubmitEndpoint",
+      "ApiCore.PendingVerificationsEndpoint",
+      "ApiCore.PersonalizedEndpoint.Intervention",
+      "ApiCore.PersonalizedViewEndpoint",
+      "ApiCore.VerificationStateConsentEndpoint",
+      "ChatCore.ChatGRPCClientWrapper",
+      "ChatCore.ChatGRPCClientWrapperType",
+      "ChatCore.Emoji",
+      "ChatCore.EmojiCategory",
+      "ChatCore.EmojiRepository",
+      "ChatCore.EmojiRepositoryType",
+      "ConsentsCore.VerificationOnDemandConsent",
+      "ConsentsCore.VerificationOnDemandConsentRepository",
+      "ConsentsCore.VerificationOnDemandConsentRepositoryError",
+      "ConsentsCore.VerificationOnDemandConsentRepositoryType",
+      "ConsentsCore.VerificationOnDemandConsentType",
+      "EphemeralPromptsCore.PassingThoughtsRecommendation",
+      "ExperimentationCore.CentralizedNudgesUnifiedSubscriptionDDM",
+      "ExperimentationCore.ClientTelemetryPerformanceMetrics",
+      "ExperimentationCore.ConvoQualityOptOut",
+      "ExperimentationCore.DynamicProfiles",
+      "ExperimentationCore.FriendsTakeTopBanner",
+      "ExperimentationCore.IXNGRPCHTTPSPort",
+      "ExperimentationCore.MonetizationContextualPaywalls",
+      "ExperimentationCore.MonetizationThirdTierGlobal",
+      "ExperimentationCore.MultiReactEmojiPicker",
+      "ExperimentationCore.PersonalizedImagery",
+      "ExperimentationCore.ReligionOnProfile",
+      "ExperimentationCore.ThirdTierExperience",
+      "GRPCModule.ChatGRPCClient",
+      "GRPCModule.ChatGRPCClientType",
+      "GRPCModule.GRPCConnectionTelemetry",
+      "GRPCModule.GRPCNetworkMonitor",
+      "GRPCModule.GRPCNetworkMonitorType",
+      "GRPCModule.GRPCNetworkType",
+      "GRPCModule.GRPCPort",
+      "Hinge.ALCDDMOfferAnnouncementEntry",
+      "Hinge.ALCDDMOfferCTAActionMetric",
+      "Hinge.ALCDDMOfferHeaderBannerViewData",
+      "Hinge.AddContactBlockListViewController",
+      "Hinge.AddContactInfoBannerViewData",
+      "Hinge.AddContactManualEntryViewController",
+      "Hinge.AddContactRowCellViewData",
+      "Hinge.AddContactSearchHeaderView",
+      "Hinge.AddContactSectionHeaderView",
+      "Hinge.AddContactSyncPromptView",
+      "Hinge.AddContactSyncPromptViewData",
+      "Hinge.AddContactViewController",
+      "Hinge.AddContactViewController.Tab",
+      "Hinge.AppLaunchCoordinator",
+      "Hinge.AppWindowTask",
+      "Hinge.ChatFocusOverlayViewData",
+      "Hinge.CheckboxAlertDialogViewData",
+      "Hinge.CheckboxAlertRow",
+      "Hinge.ContextualPaywallHeaderContext",
+      "Hinge.ContextualPaywallHeaderContext.Purpose",
+      "Hinge.ContextualPaywallHeaderPresenter",
+      "Hinge.ContextualPaywallHeaderPresenterType",
+      "Hinge.ContextualPaywallHeaderProfileViewData",
+      "Hinge.ContextualPaywallHeaderProvider",
+      "Hinge.ContextualPaywallHeaderViewController",
+      "Hinge.ContextualPaywallHeaderViewControllerType",
+      "Hinge.ContextualPaywallProfile",
+      "Hinge.DashedBorderView",
+      "Hinge.DecisionBarButtonType",
+      "Hinge.Deeplink.DebugCommand",
+      "Hinge.EmojiPickerCategoryChipsView",
+      "Hinge.EmojiPickerCategoryViewData",
+      "Hinge.EmojiPickerGridCell",
+      "Hinge.EmojiPickerGridLayout",
+      "Hinge.EmojiPickerGridView",
+      "Hinge.EmojiPickerInteractor",
+      "Hinge.EmojiPickerInteractorType",
+      "Hinge.EmojiPickerPresenter",
+      "Hinge.EmojiPickerPresenterType",
+      "Hinge.EmojiPickerViewController",
+      "Hinge.EmojiPickerViewControllerType",
+      "Hinge.EmojiPickerWireframe",
+      "Hinge.EmojiReactionSlotView",
+      "Hinge.EmojiReactionTrayView",
+      "Hinge.EphemeralAnswerCardCell",
+      "Hinge.EphemeralAnswerCardCellDelegate",
+      "Hinge.EphemeralAnswerCarouselCell",
+      "Hinge.EphemeralAnswerCarouselView",
+      "Hinge.EphemeralAnswerCarouselViewDelegate",
+      "Hinge.EphemeralAnswerViewedContent",
+      "Hinge.FaceScanProcess",
+      "Hinge.FaceTecAnimationDelegate",
+      "Hinge.FilterTipBanner",
+      "Hinge.FiltersEduBannerViewData",
+      "Hinge.FiltersEducationAgeExitedMetric",
+      "Hinge.FiltersEducationAgeExitedMetric.Action",
+      "Hinge.FiltersEducationAgeExitedMetric.Snapshot",
+      "Hinge.FiltersEducationAgeViewedMetric",
+      "Hinge.FiltersEducationBannerClickedMetric",
+      "Hinge.FiltersEducationBannerClickedMetric.Action",
+      "Hinge.FiltersEducationBannerViewedMetric",
+      "Hinge.FiltersEducationFiltersState",
+      "Hinge.FiltersEducationHalfSheetClickedMetric",
+      "Hinge.FiltersEducationHalfSheetClickedMetric.Action",
+      "Hinge.FiltersEducationHalfSheetViewedMetric",
+      "Hinge.FiltersEducationMaxDistanceExitedMetric",
+      "Hinge.FiltersEducationMaxDistanceExitedMetric.Action",
+      "Hinge.FiltersEducationMaxDistanceExitedMetric.Snapshot",
+      "Hinge.FiltersEducationMaxDistanceViewedMetric",
+      "Hinge.FloatingActionButton",
+      "Hinge.FloatingActionButton.Kind",
+      "Hinge.FriendsTakeCardPresenter",
+      "Hinge.FriendsTakeCardPresenterDelegate",
+      "Hinge.FriendsTakeCellV2",
+      "Hinge.FriendsTakePhotoCardViewV2",
+      "Hinge.FriendsTakeSuggestion",
+      "Hinge.FriendsTakeSuggestionCardViewData",
+      "Hinge.FriendsTakeTextCardViewV2",
+      "Hinge.FriendsTakeVideoCardViewV2",
+      "Hinge.FriendsTakeViewV2",
+      "Hinge.FriendsTakeVoiceCardViewV2",
+      "Hinge.FullOnboardingMediaCardPresenter",
+      "Hinge.FullOnboardingProfileAnswersCardPresenter",
+      "Hinge.GyroscopicCardStackView",
+      "Hinge.GyroscopicCardStackView.CardInteraction",
+      "Hinge.GyroscopicCardStackView.Config",
+      "Hinge.IDVScanStatusMetric",
+      "Hinge.InteractivePopHandlingType",
+      "Hinge.MetricKitService",
+      "Hinge.OfferExpiredViewedMetric",
+      "Hinge.OfferInterstitialAction",
+      "Hinge.OnboardingFooterButtonConfiguration",
+      "Hinge.OnboardingFriendsTakeIllustrationView",
+      "Hinge.OnboardingFriendsTakePresenter",
+      "Hinge.OnboardingFriendsTakePresenterType",
+      "Hinge.OnboardingFriendsTakeViewController",
+      "Hinge.OnboardingFriendsTakeViewController.ViewData",
+      "Hinge.OnboardingFriendsTakeViewControllerType",
+      "Hinge.OnboardingInputCardEntranceAnimating",
+      "Hinge.OnboardingLivenessMetric.Challenge",
+      "Hinge.OnboardingLivenessMetric.Entry",
+      "Hinge.OnboardingMediaFlowLayout",
+      "Hinge.OnboardingProfileDetailRowView",
+      "Hinge.OnboardingProfileDetailRowViewData",
+      "Hinge.OnboardingProfileDetailsReviewCardPresenter",
+      "Hinge.OnboardingProfileDetailsReviewCardView",
+      "Hinge.OnboardingRequiredVerificationsPresenter",
+      "Hinge.OnboardingRequiredVerificationsPresenterType",
+      "Hinge.OnboardingRequiredVerificationsViewController",
+      "Hinge.OnboardingRequiredVerificationsViewController.BodyItemViewData",
+      "Hinge.OnboardingRequiredVerificationsViewController.BottomSheetViewData",
+      "Hinge.OnboardingRequiredVerificationsViewControllerType",
+      "Hinge.OrbitBubbleViewData",
+      "Hinge.OrbitBubbleViewData.Style",
+      "Hinge.OrbitCoincidenceSource.Kind",
+      "Hinge.OrbitConstellationViewData",
+      "Hinge.OrbitCoordinateCell",
+      "Hinge.OrbitCoordinateCellViewData",
+      "Hinge.OrbitDiscoverBannerClickedMetric",
+      "Hinge.OrbitDiscoverBannerClickedMetric.Action",
+      "Hinge.OrbitDiscoverBannerViewedMetric",
+      "Hinge.OrbitInsufficientProfileInputsWarningClickedMetric",
+      "Hinge.OrbitInsufficientProfileInputsWarningClickedMetric.Action",
+      "Hinge.OrbitInsufficientProfileInputsWarningViewedMetric",
+      "Hinge.OrbitInsufficientProfileInputsWarningViewedMetric.Entry",
+      "Hinge.OrbitIntroInteractor",
+      "Hinge.OrbitIntroInteractorType",
+      "Hinge.OrbitLearnMoreClickedMetric",
+      "Hinge.OrbitLocationSharingBannerClickedMetric",
+      "Hinge.OrbitLocationSharingBannerClickedMetric.Action",
+      "Hinge.OrbitLocationSharingBannerClickedMetric.Entry",
+      "Hinge.OrbitLocationSharingBannerViewedMetric",
+      "Hinge.OrbitLocationSharingBannerViewedMetric.Entry",
+      "Hinge.OrbitManualLocationScreenViewedMetric",
+      "Hinge.OrbitManualLocationScreenViewedMetric.Entry",
+      "Hinge.OrbitNodeBubbleView",
+      "Hinge.OrbitOpenerScreenClickedMetric",
+      "Hinge.OrbitOpenerScreenClickedMetric.Action",
+      "Hinge.OrbitOpenerScreenViewedMetric",
+      "Hinge.OrbitOpenerScreenViewedMetric.Entry",
+      "Hinge.OrbitPlacesEditViewData.SearchRegion",
+      "Hinge.OrbitPostSkipScreenClickedMetric",
+      "Hinge.OrbitPostSkipScreenClickedMetric.Action",
+      "Hinge.OrbitPostSkipScreenViewedMetric",
+      "Hinge.OrbitPostSkipScreenViewedMetric.Entry",
+      "Hinge.OrbitProfileInputScreenViewedMetric",
+      "Hinge.OrbitProfileInputScreenViewedMetric.Entry",
+      "Hinge.OrbitRevealScreenClickedMetric",
+      "Hinge.OrbitRevealScreenClickedMetric.Action",
+      "Hinge.OrbitRevealScreenViewedMetric",
+      "Hinge.OrbitRevealScreenViewedMetric.Entry",
+      "Hinge.OrbitSupportedDateIdea",
+      "Hinge.OrbitYourConnectionsConfirmationClickedMetric",
+      "Hinge.OrbitYourConnectionsConfirmationClickedMetric.Action",
+      "Hinge.OrbitYourConnectionsConfirmationViewedMetric",
+      "Hinge.OrbitYourConnectionsConfirmationViewedMetric.Entry",
+      "Hinge.OrbitYourConnectionsScreenClickedMetric",
+      "Hinge.OrbitYourConnectionsScreenClickedMetric.Action",
+      "Hinge.OrbitYourConnectionsScreenViewedMetric",
+      "Hinge.OrbitYourConnectionsScreenViewedMetric.Entry",
+      "Hinge.OrbitYourCoordinatesConfirmationClickedMetric",
+      "Hinge.OrbitYourCoordinatesConfirmationClickedMetric.Action",
+      "Hinge.OrbitYourCoordinatesConfirmationViewedMetric",
+      "Hinge.OrbitYourCoordinatesConfirmationViewedMetric.Entry",
+      "Hinge.OrbitYourCoordinatesScreenClickedMetric",
+      "Hinge.OrbitYourCoordinatesScreenClickedMetric.Action",
+      "Hinge.OrbitYourCoordinatesScreenViewedMetric",
+      "Hinge.OrbitYourCoordinatesScreenViewedMetric.Entry",
+      "Hinge.PassingThoughtsFeedActionMenuButtonViewData",
+      "Hinge.PassingThoughtsFeedActionMenuButtonViewData.Role",
+      "Hinge.PassingThoughtsFeedAnswerCardViewData",
+      "Hinge.PassingThoughtsFeedAvatarData",
+      "Hinge.PassingThoughtsFeedCard",
+      "Hinge.PassingThoughtsFeedCardCell",
+      "Hinge.PassingThoughtsFeedCardViewData",
+      "Hinge.PassingThoughtsFeedCarouselAnswerCardView",
+      "Hinge.PassingThoughtsFeedCarouselCardViewData",
+      "Hinge.PassingThoughtsFeedCarouselCell",
+      "Hinge.PassingThoughtsFeedCarouselEndCardView",
+      "Hinge.PassingThoughtsFeedCarouselHeaderView",
+      "Hinge.PassingThoughtsFeedEmptyStateActionViewData",
+      "Hinge.PassingThoughtsFeedEmptyStateView",
+      "Hinge.PassingThoughtsFeedEmptyStateViewData",
+      "Hinge.PassingThoughtsFeedEndCardViewData",
+      "Hinge.PassingThoughtsFeedInteractor",
+      "Hinge.PassingThoughtsFeedInteractorType",
+      "Hinge.PassingThoughtsFeedItem",
+      "Hinge.PassingThoughtsFeedMockProfile",
+      "Hinge.PassingThoughtsFeedPresenter",
+      "Hinge.PassingThoughtsFeedPresenterType",
+      "Hinge.PassingThoughtsFeedProfileData",
+      "Hinge.PassingThoughtsFeedProfileInfoView",
+      "Hinge.PassingThoughtsFeedProfilePresenterType",
+      "Hinge.PassingThoughtsFeedProfileViewController",
+      "Hinge.PassingThoughtsFeedSection",
+      "Hinge.PassingThoughtsFeedSectionViewData",
+      "Hinge.PassingThoughtsFeedStatusCell",
+      "Hinge.PassingThoughtsFeedStatusViewData",
+      "Hinge.PassingThoughtsFeedTitleCell",
+      "Hinge.PassingThoughtsFeedViewController",
+      "Hinge.PassingThoughtsFeedViewControllerType",
+      "Hinge.PassingThoughtsFeedWireframe",
+      "Hinge.PaywallImagery",
+      "Hinge.PaywallImagery.Gender",
+      "Hinge.PaywallImagery.GenderPreference",
+      "Hinge.PaywallMLAttributedMetric",
+      "Hinge.PaywallMLIntervention",
+      "Hinge.ProfileDetailsReviewField",
+      "Hinge.ProfileDetailsReviewMissingAnswerDialogViewedMetric",
+      "Hinge.ProfileHubALCDDMOfferCell",
+      "Hinge.ProfileHubALCDDMOfferCellDelegate",
+      "Hinge.ProfileHubALCDDMOfferCellViewData",
+      "Hinge.ProfileHubPaidOfferingsTabPresenter.FeatureRow",
+      "Hinge.ProfileHubPaidOfferingsTabPresenter.OfferingsRow",
+      "Hinge.ProfileHubPaidOfferingsTabPresenter.PaidRow",
+      "Hinge.ReactionBubbleStackView",
+      "Hinge.ReactionBubbleView",
+      "Hinge.ReactionBubbleView.BubbleStyle",
+      "Hinge.ReactionBubbleView.Content",
+      "Hinge.ReactionBubbleView.TailSide",
+      "Hinge.ReactionPileContent",
+      "Hinge.RequiredContentIdentifiable",
+      "Hinge.ReviewProfileDetailsActionMetric",
+      "Hinge.ReviewProfileDetailsActionMetric.Action",
+      "Hinge.SceneCoordinator",
+      "Hinge.SceneDelegate",
+      "Hinge.StandoutsRoseButtonViewData",
+      "Hinge.SubscriptionPaidOfferingBackgroundImageView",
+      "Hinge.TabBarBadge",
+      "Hinge.ThoughtStartersCarouselLayout",
+      "Hinge.VerificationOnDemandConsentView",
+      "Hinge.VerificationOnDemandErrorView",
+      "Hinge.VerificationOnDemandInteractor",
+      "Hinge.VerificationOnDemandInteractorType",
+      "Hinge.VerificationOnDemandLoadingView",
+      "Hinge.VerificationOnDemandPresenter",
+      "Hinge.VerificationOnDemandPresenterType",
+      "Hinge.VerificationOnDemandTipCardBulletRowView",
+      "Hinge.VerificationOnDemandTipCardBulletViewData",
+      "Hinge.VerificationOnDemandTipCardBulletViewData.Action",
+      "Hinge.VerificationOnDemandTipCardView",
+      "Hinge.VerificationOnDemandViewController",
+      "Hinge.VerificationOnDemandViewControllerType",
+      "Hinge.VerificationOnDemandWireframe",
+      "Hinge.Vital.Zodiac",
+      "Hinge.WaitlistDeleteReminderPresenter",
+      "Hinge.WaitlistDeleteReminderPresenterType",
+      "Hinge.WaitlistDeleteReminderViewController",
+      "Hinge.WaitlistDeleteReminderViewControllerType",
+      "Hinge.WaitlistDeleteReminderViewData",
+      "Hinge.WidthInvalidatingFlowLayout",
+      "HingeUIKit.ActionMenuButton.ContentAlignment",
+      "HingeUIKit.ContentWidth",
+      "HingeUIKit.Icons.RoundedHeavier",
+      "HingeUIKit.SearchField",
+      "HingeUIKit.SearchField.TestCases",
+      "HingeUIKit.TabBarGlowView",
+      "HingeUIKit.TabBarGlowView.TestCases",
+      "Localization.VitalOptionStrings",
+      "Localization.VitalOptionStrings.GenderIdentity",
+      "Localization.VitalOptionStrings.SexualOrientation",
+      "NIOPosix.ControlMessageParser",
+      "Networking.HingeRetryScheme",
+      "Networking.LegacyRetryScheme",
+      "Networking.RetryScheme",
+      "Networking.RetryState",
+      "NudgeCore.BottomSheetV3Schema",
+      "PaymentsCore.StripePaymentProvider.SessionType",
+      "PaywallCore.PaywallFrequencyDecision",
+      "PaywallCore.PaywallFrequencyDecision.InterventionError",
+      "PaywallCore.PaywallFrequencyEntryPoint",
+      "PaywallCore.PersonalizedInterventionsRepository",
+      "PaywallCore.PersonalizedInterventionsRepositoryError",
+      "PaywallCore.PersonalizedInterventionsRepositoryType",
+      "PreferencesCore.PreferencesRepository.Constants",
+      "Telemetry.AppExitCounter",
+      "Telemetry.AppExitReason",
+      "Telemetry.AppExitRunState",
+      "Telemetry.AppLaunchResumeTimeHistogram",
+      "Telemetry.AppLaunchTimeToFirstDrawHistogram",
+      "Telemetry.AppRunTimeCounter",
+      "Telemetry.AppRunTimeKind",
+      "Telemetry.DeviceCPUTimeHistogram",
+      "Telemetry.DeviceDiskWritesCounter",
+      "Telemetry.DeviceDisplayLuminanceHistogram",
+      "Telemetry.DeviceGPUTimeHistogram",
+      "Telemetry.DeviceNetworkTransferCounter",
+      "Telemetry.DevicePeakMemoryHistogram",
+      "Telemetry.DeviceSuspendedMemoryHistogram",
+      "Telemetry.DuplicateImageDownloadDetector",
+      "Telemetry.MediaImageDuplicateDownloadCounter",
+      "Telemetry.MediaImageDuplicateKind",
+      "Telemetry.MediaImageKilobytesHistogram",
+      "Telemetry.MediaImageLookupCounter",
+      "Telemetry.MediaImageLookupSource",
+      "Telemetry.MediaImageResolution",
+      "Telemetry.MediaImageTrigger",
+      "Telemetry.MediaPipeline",
+      "Telemetry.MediaTelemetry",
+      "Telemetry.MetricKitDroppedSamplesCounter",
+      "Telemetry.MetricKitPayloadReceivedCounter",
+      "Telemetry.NetworkTransferKind",
+      "Telemetry.OSApplicationHangTimeHistogram",
+      "Telemetry.PaywallGatewayPersonalizedViewCounter",
+      "Telemetry.PaywallGatewayPersonalizedViewCounter.Outcome",
+      "Telemetry.PaywallGatewayRefreshDurationHistogram",
+      "Telemetry.PaywallGatewayRefreshDurationHistogram.Outcome",
+      "Telemetry.PaywallGatewayRefreshErrorCounter",
+      "Telemetry.ScrollHitchRatioHistogram",
+      "Ube.NoOpEventTracker",
+      "UserProfileCore.UserProfile.Religion.Importance",
+      "UserSettingsCore.ChatInsightsOptOutRepository",
+      "UserSettingsCore.ChatInsightsOptOutRepository.Event",
+      "UserSettingsCore.ChatInsightsOptOutRepositoryError",
+      "UserSettingsCore.ChatInsightsOptOutRepositoryType",
+      "UserSettingsCore.ChatInsightsOptOutStatus",
+      "VerificationsCore.Verification",
+      "VerificationsCore.Verification.VerificationType",
+      "VerificationsCore.VerificationRepositoryError",
+      "VerificationsCore.Verifications",
+      "VerificationsCore.VerificationsRepository",
+      "VerificationsCore.VerificationsRepositoryType",
+      "__C.MKPointOfInterestCategory"
+    ],
+    "removed": [
+      "<Hinge.<context:2@OFFSET>.AccessibleStackView>",
+      "<Hinge.ProfileHubPaidOfferingsTabPresenter.<context:2@OFFSET>.FeatureRow>",
+      "<Hinge.ProfileHubPaidOfferingsTabPresenter.<context:2@OFFSET>.OfferingsRow>",
+      "<Hinge.ProfileHubPaidOfferingsTabPresenter.<context:2@OFFSET>.PaidRow>",
+      "<NIOPosix.<context:2@OFFSET>.PendingDatagramWritesState.FlushedDatagramWriteSequence>",
+      "ChatCore.ChatManager",
+      "ChatCore.ChatManagerType",
+      "ExperimentationCore.ChatReplies",
+      "ExperimentationCore.ConvoStartersInChat",
+      "ExperimentationCore.DynamicFaceCheckDisclaimer",
+      "ExperimentationCore.OnboardingIDVerification",
+      "ExperimentationCore.ReplyNudge",
+      "GRPCModule.ChatService",
+      "GRPCModule.ChatServiceType",
+      "Hinge.BlockListViewController",
+      "Hinge.BoostDDMOfferHeaderBannerViewData",
+      "Hinge.ChatConvoTip",
+      "Hinge.ChatConvoTipsViewData",
+      "Hinge.CheckboxAlertViewController",
+      "Hinge.ContactCell",
+      "Hinge.ContactsEmptyStateView",
+      "Hinge.ContactsFooterView",
+      "Hinge.ContactsFooterViewDelegate",
+      "Hinge.ContactsListHeaderView",
+      "Hinge.ContactsListTabbedViewController",
+      "Hinge.ContactsListViewController",
+      "Hinge.ContentRemovedBanner",
+      "Hinge.EphemeralAnswerCell",
+      "Hinge.EphemeralAnswerCell.ViewedContent",
+      "Hinge.FaceTecConfiguration",
+      "Hinge.OnboardingCollectionEntranceAnimating",
+      "Hinge.OnboardingContentEntranceAnimating",
+      "Hinge.OnboardingInterstitialContent.PrimaryButtonAction",
+      "Hinge.OnboardingInterstitialOverlayView.Configuration",
+      "Hinge.OnboardingLivenessRemoteCopyPresenter",
+      "Hinge.OnboardingLivenessRemoteCopyPresenterType",
+      "Hinge.OnboardingLivenessRemoteCopyViewController",
+      "Hinge.OnboardingLivenessRemoteCopyViewController.BodyItemViewData",
+      "Hinge.OnboardingLivenessRemoteCopyViewController.BottomSheetViewData",
+      "Hinge.OnboardingLivenessRemoteCopyViewControllerType",
+      "Hinge.OnboardingLivenessViewController.BodyText",
+      "Hinge.OnboardingLivenessViewController.LinkedText",
+      "Hinge.OnboardingLivenessViewController.LinkedText.Action",
+      "Hinge.OnboardingLivenessViewController.ViewData",
+      "Hinge.OnboardingTableViewEntranceAnimating",
+      "Hinge.OrbitCoverViewData",
+      "Hinge.OrbitCoverViewData.PillButtonViewData",
+      "Hinge.OrbitNodeViewData.Style",
+      "Hinge.OrbitPlacesCell",
+      "Hinge.OrbitPlacesCellViewData",
+      "Hinge.OrbitProfileInfoCell",
+      "Hinge.OrbitProfileInfoCellViewData",
+      "Hinge.PreferencesListHeaderView",
+      "Hinge.PreferencesPresenterV2",
+      "Hinge.PreferencesViewControllerV2",
+      "Hinge.ProfileHubBoostDDMOfferCell",
+      "Hinge.ProfileHubBoostDDMOfferCellDelegate",
+      "Hinge.ProfileHubBoostDDMOfferCellViewData",
+      "Hinge.ReactionNest",
+      "Hinge.ReactionView",
+      "Hinge.SuccessStoryStackView.CardInteraction",
+      "HingeUIKit.KeyboardAccessoryViewControllerType",
+      "HingeUIKit.StickyBottomBannerView",
+      "HingeUIKit.TabNavigationController",
+      "HingeUIKit.TabNavigationControllerDelegate",
+      "HingeUIKit.TabNavigationControllerItem",
+      "NudgeCore.BottomSheetV2Schema",
+      "PaywallCore.PersonalizedTierRepository",
+      "PaywallCore.PersonalizedTierRepositoryError",
+      "PaywallCore.PersonalizedTierRepositoryType",
+      "Telemetry.PersonalizedSubDefaultsRefreshDurationHistogram",
+      "Telemetry.PersonalizedSubDefaultsRefreshDurationHistogram.Outcome",
+      "Telemetry.PersonalizedSubDefaultsRefreshErrorCounter"
+    ],
+    "limit": "Unique normalized rendered names, not counts of declarations or runtime-used features; unnamed/duplicate descriptors are not separately counted in these sets."
+  },
+  "architecture_delta": {
+    "scope_modules": [
+      "GRPCModule.",
+      "Networking.",
+      "ApiCore.",
+      "ChatCore.",
+      "AppAttestationCore.",
+      "UserSettingsCore.",
+      "VerificationsCore.",
+      "ConsentsCore."
+    ],
+    "added": [
+      {
+        "type": "ApiCore.ChatInsightsOptOutEndpoint",
+        "descriptor_offset": 42383408,
+        "descriptor_address": 4337350704,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "authScheme",
+            "record_offset": 42383424,
+            "flags": 0,
+            "type": "Networking.AuthScheme",
+            "symbolic_type": "<Networking.AuthScheme>_p",
+            "type_reference_offset": 40039688,
+            "type_reference_raw_hex": "0237b366005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "domain",
+            "record_offset": 42383436,
+            "flags": 0,
+            "type": "Networking.Domain",
+            "symbolic_type": "<Networking.Domain>_p",
+            "type_reference_offset": 40039696,
+            "type_reference_raw_hex": "0277b366005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "path",
+            "record_offset": 42383448,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40039704,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ApiCore.IdVerificationSubmitEndpoint",
+        "descriptor_offset": 42386372,
+        "descriptor_address": 4337353668,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "authScheme",
+            "record_offset": 42386388,
+            "flags": 0,
+            "type": "Networking.AuthScheme",
+            "symbolic_type": "<Networking.AuthScheme>_p",
+            "type_reference_offset": 40039688,
+            "type_reference_raw_hex": "0237b366005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "domain",
+            "record_offset": 42386400,
+            "flags": 0,
+            "type": "Networking.Domain",
+            "symbolic_type": "<Networking.Domain>_p",
+            "type_reference_offset": 40039696,
+            "type_reference_raw_hex": "0277b366005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "path",
+            "record_offset": 42386412,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40039704,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ApiCore.PendingVerificationsEndpoint",
+        "descriptor_offset": 42387776,
+        "descriptor_address": 4337355072,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "authScheme",
+            "record_offset": 42387792,
+            "flags": 0,
+            "type": "Networking.AuthScheme",
+            "symbolic_type": "<Networking.AuthScheme>_p",
+            "type_reference_offset": 40039688,
+            "type_reference_raw_hex": "0237b366005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "domain",
+            "record_offset": 42387804,
+            "flags": 0,
+            "type": "Networking.Domain",
+            "symbolic_type": "<Networking.Domain>_p",
+            "type_reference_offset": 40039696,
+            "type_reference_raw_hex": "0277b366005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "path",
+            "record_offset": 42387816,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40039704,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ApiCore.PersonalizedEndpoint.Intervention",
+        "descriptor_offset": 42387932,
+        "descriptor_address": 4337355228,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "entryPointOverrides",
+            "record_offset": 42387948,
+            "flags": 0,
+            "type": "[Swift.String : [Swift.Int]]",
+            "symbolic_type": "SDySSSaySiGG",
+            "type_reference_offset": 40041390,
+            "type_reference_raw_hex": "534479535353617953694747",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "flagName",
+            "record_offset": 42387960,
+            "flags": 0,
+            "type": "Swift.String?",
+            "symbolic_type": "SSSg",
+            "type_reference_offset": 40041404,
+            "type_reference_raw_hex": "53535367",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "name",
+            "record_offset": 42387972,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40039704,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "variant",
+            "record_offset": 42387984,
+            "flags": 0,
+            "type": "Swift.String?",
+            "symbolic_type": "SSSg",
+            "type_reference_offset": 40041404,
+            "type_reference_raw_hex": "53535367",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ApiCore.PersonalizedViewEndpoint",
+        "descriptor_offset": 42387996,
+        "descriptor_address": 4337355292,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "authScheme",
+            "record_offset": 42388012,
+            "flags": 0,
+            "type": "Networking.AuthScheme",
+            "symbolic_type": "<Networking.AuthScheme>_p",
+            "type_reference_offset": 40039688,
+            "type_reference_raw_hex": "0237b366005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "domain",
+            "record_offset": 42388024,
+            "flags": 0,
+            "type": "Networking.Domain",
+            "symbolic_type": "<Networking.Domain>_p",
+            "type_reference_offset": 40039696,
+            "type_reference_raw_hex": "0277b366005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "path",
+            "record_offset": 42388036,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40039704,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ApiCore.VerificationStateConsentEndpoint",
+        "descriptor_offset": 42390960,
+        "descriptor_address": 4337358256,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "authScheme",
+            "record_offset": 42390976,
+            "flags": 0,
+            "type": "Networking.AuthScheme",
+            "symbolic_type": "<Networking.AuthScheme>_p",
+            "type_reference_offset": 40039688,
+            "type_reference_raw_hex": "0237b366005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "domain",
+            "record_offset": 42390988,
+            "flags": 0,
+            "type": "Networking.Domain",
+            "symbolic_type": "<Networking.Domain>_p",
+            "type_reference_offset": 40039696,
+            "type_reference_raw_hex": "0277b366005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "path",
+            "record_offset": 42391000,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40039704,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ChatCore.ChatGRPCClientWrapper",
+        "descriptor_offset": 42478188,
+        "descriptor_address": 4337445484,
+        "kind": 1,
+        "fields": [
+          {
+            "name": "onMessageReceived",
+            "record_offset": 42478204,
+            "flags": 2,
+            "type": "((ChatCore.ChatManagerMessage) -> ())?",
+            "symbolic_type": "y<ChatCore.ChatManagerMessage>cSg",
+            "type_reference_offset": 40102824,
+            "type_reference_raw_hex": "79022e2b6600635367",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "chatGRPCClient",
+            "record_offset": 42478216,
+            "flags": 2,
+            "type": "GRPCModule.ChatGRPCClientType",
+            "symbolic_type": "<GRPCModule.ChatGRPCClientType>_p",
+            "type_reference_offset": 40102834,
+            "type_reference_raw_hex": "026db565005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "keychain",
+            "record_offset": 42478228,
+            "flags": 0,
+            "type": "DataStores.SecureDataStore?",
+            "symbolic_type": "<DataStores.SecureDataStore>_pSg",
+            "type_reference_offset": 40102686,
+            "type_reference_raw_hex": "0261b565005f705367",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "lifeCycleRepo",
+            "record_offset": 42478240,
+            "flags": 0,
+            "type": "LifecycleModule.LifecycleRepositoryType",
+            "symbolic_type": "<LifecycleModule.LifecycleRepositoryType>_p",
+            "type_reference_offset": 40102842,
+            "type_reference_raw_hex": "0225cd65005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "playerRepo",
+            "record_offset": 42478252,
+            "flags": 0,
+            "type": "PlayerCore.PlayerRepositoryType",
+            "symbolic_type": "<PlayerCore.PlayerRepositoryType>_p",
+            "type_reference_offset": 40102850,
+            "type_reference_raw_hex": "0235bd65005f70",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ChatCore.ChatGRPCClientWrapperType",
+        "descriptor_offset": 42478264,
+        "descriptor_address": 4337445560,
+        "kind": 5,
+        "fields": []
+      },
+      {
+        "type": "ChatCore.Emoji",
+        "descriptor_offset": 42477984,
+        "descriptor_address": 4337445280,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "category",
+            "record_offset": 42478000,
+            "flags": 0,
+            "type": "ChatCore.EmojiCategory",
+            "symbolic_type": "<ChatCore.EmojiCategory>",
+            "type_reference_offset": 40102556,
+            "type_reference_raw_hex": "02bb2c6600",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "character",
+            "record_offset": 42478012,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40102252,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ChatCore.EmojiCategory",
+        "descriptor_offset": 42478064,
+        "descriptor_address": 4337445360,
+        "kind": 2,
+        "fields": [
+          {
+            "name": "smileys",
+            "record_offset": 42478080,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "people",
+            "record_offset": 42478092,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "nature",
+            "record_offset": 42478104,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "food",
+            "record_offset": 42478116,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "travel",
+            "record_offset": 42478128,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "activities",
+            "record_offset": 42478140,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "objects",
+            "record_offset": 42478152,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "symbols",
+            "record_offset": 42478164,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "flags",
+            "record_offset": 42478176,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ChatCore.EmojiRepository",
+        "descriptor_offset": 42478320,
+        "descriptor_address": 4337445616,
+        "kind": 0,
+        "fields": []
+      },
+      {
+        "type": "ChatCore.EmojiRepositoryType",
+        "descriptor_offset": 42478336,
+        "descriptor_address": 4337445632,
+        "kind": 4,
+        "fields": []
+      },
+      {
+        "type": "ConsentsCore.VerificationOnDemandConsent",
+        "descriptor_offset": 42568640,
+        "descriptor_address": 4337535936,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "id",
+            "record_offset": 42568656,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40172718,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ConsentsCore.VerificationOnDemandConsentRepository",
+        "descriptor_offset": 42568668,
+        "descriptor_address": 4337535964,
+        "kind": 1,
+        "fields": [
+          {
+            "name": "filesystem",
+            "record_offset": 42568684,
+            "flags": 0,
+            "type": "DataStores.DataStore",
+            "symbolic_type": "<DataStores.DataStore>_p",
+            "type_reference_offset": 40173004,
+            "type_reference_raw_hex": "02c3a264005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "network",
+            "record_offset": 42568696,
+            "flags": 0,
+            "type": "Networking.NetworkType",
+            "symbolic_type": "<Networking.NetworkType>_p",
+            "type_reference_offset": 40173012,
+            "type_reference_raw_hex": "027baa64005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "accessQueue",
+            "record_offset": 42568708,
+            "flags": 0,
+            "type": "__C.OS_dispatch_queue",
+            "symbolic_type": "So17OS_dispatch_queueC",
+            "type_reference_offset": 40173028,
+            "type_reference_raw_hex": "536f31374f535f64697370617463685f717565756543",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "giveConsentTasks",
+            "record_offset": 42568720,
+            "flags": 0,
+            "type": "[ConsentsCore.VerificationOnDemandConsentType : Utilities.DeduplicatedTask<()>]",
+            "symbolic_type": "SDy<ConsentsCore.VerificationOnDemandConsentType><Utilities.DeduplicatedTask>yytGG",
+            "type_reference_offset": 40173856,
+            "type_reference_raw_hex": "534479025cb0640002e71d65007979744747",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "_consents",
+            "record_offset": 42568732,
+            "flags": 2,
+            "type": "[ConsentsCore.VerificationOnDemandConsentType : ConsentsCore.VerificationOnDemandConsent]",
+            "symbolic_type": "SDy<ConsentsCore.VerificationOnDemandConsentType><ConsentsCore.VerificationOnDemandConsent>G",
+            "type_reference_offset": 40173876,
+            "type_reference_raw_hex": "5344790248b064000233b0640047",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ConsentsCore.VerificationOnDemandConsentRepositoryError",
+        "descriptor_offset": 42568760,
+        "descriptor_address": 4337536056,
+        "kind": 2,
+        "fields": [
+          {
+            "name": "generic",
+            "record_offset": 42568776,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ConsentsCore.VerificationOnDemandConsentRepositoryType",
+        "descriptor_offset": 42568744,
+        "descriptor_address": 4337536040,
+        "kind": 4,
+        "fields": []
+      },
+      {
+        "type": "ConsentsCore.VerificationOnDemandConsentType",
+        "descriptor_offset": 42568788,
+        "descriptor_address": 4337536084,
+        "kind": 2,
+        "fields": [
+          {
+            "name": "idv",
+            "record_offset": 42568804,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "GRPCModule.ChatGRPCClient",
+        "descriptor_offset": 42479884,
+        "descriptor_address": 4337447180,
+        "kind": 1,
+        "fields": [
+          {
+            "name": "client",
+            "record_offset": 42479900,
+            "flags": 0,
+            "type": "GRPCModule.GRPCClientWrapper<HingeClientServices.Chat_V1_ChatServiceNIOClient, GRPC.ServerStreamingCall<HingeClientServices.Chat_V1_SubscribeRequest, HingeClientServices.Chat_V1_SubscribeResponse>>",
+            "symbolic_type": "<GRPCModule.GRPCClientWrapper>y<HingeClientServices.Chat_V1_ChatServiceNIOClient><GRPC.ServerStreamingCall>y<HingeClientServices.Chat_V1_SubscribeRequest><HingeClientServices.Chat_V1_SubscribeResponse>GG",
+            "type_reference_offset": 40104160,
+            "type_reference_raw_hex": "021fb06500790261d2650002e4d865007902bed2650002c9d265004747",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "host",
+            "record_offset": 42479912,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40103130,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "port",
+            "record_offset": 42479924,
+            "flags": 0,
+            "type": "Swift.Int",
+            "symbolic_type": "Si",
+            "type_reference_offset": 40103460,
+            "type_reference_raw_hex": "5369",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "GRPCModule.ChatGRPCClientType",
+        "descriptor_offset": 42479936,
+        "descriptor_address": 4337447232,
+        "kind": 4,
+        "fields": []
+      },
+      {
+        "type": "GRPCModule.GRPCConnectionTelemetry",
+        "descriptor_offset": 42480480,
+        "descriptor_address": 4337447776,
+        "kind": 1,
+        "fields": [
+          {
+            "name": "networkMonitor",
+            "record_offset": 42480496,
+            "flags": 0,
+            "type": "GRPCModule.GRPCNetworkMonitorType",
+            "symbolic_type": "<GRPCModule.GRPCNetworkMonitorType>_p",
+            "type_reference_offset": 40106232,
+            "type_reference_raw_hex": "0277a865005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "port",
+            "record_offset": 42480508,
+            "flags": 0,
+            "type": "Swift.Int",
+            "symbolic_type": "Si",
+            "type_reference_offset": 40103460,
+            "type_reference_raw_hex": "5369",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "serviceName",
+            "record_offset": 42480520,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40103130,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "lastTransportError",
+            "record_offset": 42480532,
+            "flags": 0,
+            "type": "NIOConcurrencyHelpers.NIOLockedValueBox<Swift.Error?>",
+            "symbolic_type": "<NIOConcurrencyHelpers.NIOLockedValueBox>y<Swift.Error>_pSgG",
+            "type_reference_offset": 40106240,
+            "type_reference_raw_hex": "028fcd65007902a18366005f70536747",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "GRPCModule.GRPCNetworkMonitor",
+        "descriptor_offset": 42480588,
+        "descriptor_address": 4337447884,
+        "kind": 1,
+        "fields": [
+          {
+            "name": "monitor",
+            "record_offset": 42480604,
+            "flags": 0,
+            "type": "Network.NWPathMonitor",
+            "symbolic_type": "<Network.NWPathMonitor>",
+            "type_reference_offset": 40106380,
+            "type_reference_raw_hex": "02e3676600",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "currentNetworkType",
+            "record_offset": 42480616,
+            "flags": 0,
+            "type": "NIOConcurrencyHelpers.NIOLockedValueBox<GRPCModule.GRPCNetworkType>",
+            "symbolic_type": "<NIOConcurrencyHelpers.NIOLockedValueBox>y<GRPCModule.GRPCNetworkType>G",
+            "type_reference_offset": 40106386,
+            "type_reference_raw_hex": "02fdcc650079024fa7650047",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "GRPCModule.GRPCNetworkMonitorType",
+        "descriptor_offset": 42480628,
+        "descriptor_address": 4337447924,
+        "kind": 4,
+        "fields": []
+      },
+      {
+        "type": "GRPCModule.GRPCNetworkType",
+        "descriptor_offset": 42480644,
+        "descriptor_address": 4337447940,
+        "kind": 2,
+        "fields": [
+          {
+            "name": "cellular",
+            "record_offset": 42480660,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "disconnected",
+            "record_offset": 42480672,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "other",
+            "record_offset": 42480684,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "wifi",
+            "record_offset": 42480696,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "GRPCModule.GRPCPort",
+        "descriptor_offset": 42480708,
+        "descriptor_address": 4337448004,
+        "kind": 2,
+        "fields": [
+          {
+            "name": "https",
+            "record_offset": 42480724,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "legacy",
+            "record_offset": 42480736,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "Networking.HingeRetryScheme",
+        "descriptor_offset": 42380368,
+        "descriptor_address": 4337347664,
+        "kind": 0,
+        "fields": []
+      },
+      {
+        "type": "Networking.LegacyRetryScheme",
+        "descriptor_offset": 42380384,
+        "descriptor_address": 4337347680,
+        "kind": 0,
+        "fields": []
+      },
+      {
+        "type": "Networking.RetryScheme",
+        "descriptor_offset": 42380476,
+        "descriptor_address": 4337347772,
+        "kind": 4,
+        "fields": []
+      },
+      {
+        "type": "Networking.RetryState",
+        "descriptor_offset": 42380400,
+        "descriptor_address": 4337347696,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "clientRetriesLeft",
+            "record_offset": 42380416,
+            "flags": 0,
+            "type": "Swift.Int",
+            "symbolic_type": "Si",
+            "type_reference_offset": 40037278,
+            "type_reference_raw_hex": "5369",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "clientDelay",
+            "record_offset": 42380428,
+            "flags": 0,
+            "type": "Swift.Double",
+            "symbolic_type": "Sd",
+            "type_reference_offset": 40037282,
+            "type_reference_raw_hex": "5364",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "serverAttempt",
+            "record_offset": 42380440,
+            "flags": 0,
+            "type": "Swift.Int",
+            "symbolic_type": "Si",
+            "type_reference_offset": 40037278,
+            "type_reference_raw_hex": "5369",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "requestId",
+            "record_offset": 42380452,
+            "flags": 0,
+            "type": "Foundation.UUID",
+            "symbolic_type": "<Foundation.UUID>",
+            "type_reference_offset": 40037152,
+            "type_reference_raw_hex": "029f546700",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "delay",
+            "record_offset": 42380464,
+            "flags": 0,
+            "type": "Swift.Double",
+            "symbolic_type": "Sd",
+            "type_reference_offset": 40037282,
+            "type_reference_raw_hex": "5364",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "UserSettingsCore.ChatInsightsOptOutRepository",
+        "descriptor_offset": 42636008,
+        "descriptor_address": 4337603304,
+        "kind": 1,
+        "fields": [
+          {
+            "name": "filesystem",
+            "record_offset": 42636024,
+            "flags": 0,
+            "type": "DataStores.DataStore",
+            "symbolic_type": "<DataStores.DataStore>_p",
+            "type_reference_offset": 40217876,
+            "type_reference_raw_hex": "027bf363005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "network",
+            "record_offset": 42636036,
+            "flags": 0,
+            "type": "Networking.NetworkType",
+            "symbolic_type": "<Networking.NetworkType>_p",
+            "type_reference_offset": 40217926,
+            "type_reference_raw_hex": "0209fb63005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "registry",
+            "record_offset": 42636048,
+            "flags": 0,
+            "type": "Registry.RegistryType",
+            "symbolic_type": "<Registry.RegistryType>_p",
+            "type_reference_offset": 40217934,
+            "type_reference_raw_hex": "02b16d64005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "accessQueue",
+            "record_offset": 42636060,
+            "flags": 0,
+            "type": "__C.OS_dispatch_queue",
+            "symbolic_type": "So17OS_dispatch_queueC",
+            "type_reference_offset": 40217942,
+            "type_reference_raw_hex": "536f31374f535f64697370617463685f717565756543",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "cachingQueue",
+            "record_offset": 42636072,
+            "flags": 0,
+            "type": "__C.OS_dispatch_queue",
+            "symbolic_type": "So17OS_dispatch_queueC",
+            "type_reference_offset": 40217942,
+            "type_reference_raw_hex": "536f31374f535f64697370617463685f717565756543",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "fetchStatusTask",
+            "record_offset": 42636084,
+            "flags": 0,
+            "type": "Utilities.DeduplicatedTask<()>",
+            "symbolic_type": "<Utilities.DeduplicatedTask>yytG",
+            "type_reference_offset": 40217718,
+            "type_reference_raw_hex": "029972640079797447",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "_status",
+            "record_offset": 42636096,
+            "flags": 2,
+            "type": "UserSettingsCore.ChatInsightsOptOutStatus",
+            "symbolic_type": "<UserSettingsCore.ChatInsightsOptOutStatus>",
+            "type_reference_offset": 40217746,
+            "type_reference_raw_hex": "01b9b91300",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "_modifiedStatus",
+            "record_offset": 42636108,
+            "flags": 2,
+            "type": "UserSettingsCore.ChatInsightsOptOutStatus",
+            "symbolic_type": "<UserSettingsCore.ChatInsightsOptOutStatus>",
+            "type_reference_offset": 40217746,
+            "type_reference_raw_hex": "01b9b91300",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "UserSettingsCore.ChatInsightsOptOutRepository.Event",
+        "descriptor_offset": 42635980,
+        "descriptor_address": 4337603276,
+        "kind": 2,
+        "fields": [
+          {
+            "name": "statusFetched",
+            "record_offset": 42635996,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "UserSettingsCore.ChatInsightsOptOutRepositoryError",
+        "descriptor_offset": 42636136,
+        "descriptor_address": 4337603432,
+        "kind": 2,
+        "fields": [
+          {
+            "name": "failedToParseJson",
+            "record_offset": 42636152,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "failedToUpdate",
+            "record_offset": 42636164,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          },
+          {
+            "name": "generic",
+            "record_offset": 42636176,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "UserSettingsCore.ChatInsightsOptOutRepositoryType",
+        "descriptor_offset": 42636120,
+        "descriptor_address": 4337603416,
+        "kind": 5,
+        "fields": []
+      },
+      {
+        "type": "UserSettingsCore.ChatInsightsOptOutStatus",
+        "descriptor_offset": 42635848,
+        "descriptor_address": 4337603144,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "optedOut",
+            "record_offset": 42635864,
+            "flags": 2,
+            "type": "Swift.Bool?",
+            "symbolic_type": "SbSg",
+            "type_reference_offset": 40217774,
+            "type_reference_raw_hex": "53625367",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "VerificationsCore.Verification",
+        "descriptor_offset": 42598556,
+        "descriptor_address": 4337565852,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "requestId",
+            "record_offset": 42598572,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40191120,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "type",
+            "record_offset": 42598584,
+            "flags": 0,
+            "type": "VerificationsCore.Verification.VerificationType",
+            "symbolic_type": "<VerificationsCore.Verification.VerificationType>",
+            "type_reference_offset": 40191124,
+            "type_reference_raw_hex": "01fbbd1300",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "VerificationsCore.Verification.VerificationType",
+        "descriptor_offset": 42598596,
+        "descriptor_address": 4337565892,
+        "kind": 2,
+        "fields": [
+          {
+            "name": "idv",
+            "record_offset": 42598612,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "VerificationsCore.VerificationRepositoryError",
+        "descriptor_offset": 42598740,
+        "descriptor_address": 4337566036,
+        "kind": 2,
+        "fields": [
+          {
+            "name": "serializationError",
+            "record_offset": 42598756,
+            "flags": 0,
+            "type": null,
+            "symbolic_type": null,
+            "type_reference_offset": null,
+            "type_reference_raw_hex": null,
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "VerificationsCore.Verifications",
+        "descriptor_offset": 42598624,
+        "descriptor_address": 4337565920,
+        "kind": 0,
+        "fields": [
+          {
+            "name": "pendingVerifications",
+            "record_offset": 42598640,
+            "flags": 0,
+            "type": "[VerificationsCore.Verification]",
+            "symbolic_type": "Say<VerificationsCore.Verification>G",
+            "type_reference_offset": 40191168,
+            "type_reference_raw_hex": "536179021c7d640047",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "VerificationsCore.VerificationsRepository",
+        "descriptor_offset": 42598652,
+        "descriptor_address": 4337565948,
+        "kind": 1,
+        "fields": [
+          {
+            "name": "filesystem",
+            "record_offset": 42598668,
+            "flags": 0,
+            "type": "DataStores.DataStore",
+            "symbolic_type": "<DataStores.DataStore>_p",
+            "type_reference_offset": 40191294,
+            "type_reference_raw_hex": "02515b64005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "network",
+            "record_offset": 42598680,
+            "flags": 0,
+            "type": "Networking.NetworkType",
+            "symbolic_type": "<Networking.NetworkType>_p",
+            "type_reference_offset": 40191302,
+            "type_reference_raw_hex": "02096364005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "registry",
+            "record_offset": 42598692,
+            "flags": 0,
+            "type": "Registry.RegistryType",
+            "symbolic_type": "<Registry.RegistryType>_p",
+            "type_reference_offset": 40191310,
+            "type_reference_raw_hex": "02b1d564005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "accessQueue",
+            "record_offset": 42598704,
+            "flags": 0,
+            "type": "__C.OS_dispatch_queue",
+            "symbolic_type": "So17OS_dispatch_queueC",
+            "type_reference_offset": 40191318,
+            "type_reference_raw_hex": "536f31374f535f64697370617463685f717565756543",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "dedupedRefresh",
+            "record_offset": 42598716,
+            "flags": 0,
+            "type": "Utilities.DeduplicatedTask<()>",
+            "symbolic_type": "<Utilities.DeduplicatedTask>yytG",
+            "type_reference_offset": 40191056,
+            "type_reference_raw_hex": "02bfda640079797447",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "_verifications",
+            "record_offset": 42598728,
+            "flags": 2,
+            "type": "VerificationsCore.Verifications?",
+            "symbolic_type": "<VerificationsCore.Verifications>Sg",
+            "type_reference_offset": 40191262,
+            "type_reference_raw_hex": "02b17c64005367",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "VerificationsCore.VerificationsRepositoryType",
+        "descriptor_offset": 42598768,
+        "descriptor_address": 4337566064,
+        "kind": 4,
+        "fields": []
+      }
+    ],
+    "removed": [
+      {
+        "type": "ChatCore.ChatManager",
+        "descriptor_offset": 42125864,
+        "descriptor_address": 4337093160,
+        "kind": 1,
+        "fields": [
+          {
+            "name": "onMessageReceived",
+            "record_offset": 42125880,
+            "flags": 2,
+            "type": "((ChatCore.ChatManagerMessage) -> ())?",
+            "symbolic_type": "y<ChatCore.ChatManagerMessage>cSg",
+            "type_reference_offset": 40517456,
+            "type_reference_raw_hex": "7902eeb34300635367",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "chatService",
+            "record_offset": 42125892,
+            "flags": 2,
+            "type": "GRPCModule.ChatServiceType",
+            "symbolic_type": "<GRPCModule.ChatServiceType>_p",
+            "type_reference_offset": 40517466,
+            "type_reference_raw_hex": "02254143005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "keychain",
+            "record_offset": 42125904,
+            "flags": 0,
+            "type": "DataStores.SecureDataStore?",
+            "symbolic_type": "<DataStores.SecureDataStore>_pSg",
+            "type_reference_offset": 40517318,
+            "type_reference_raw_hex": "02594143005f705367",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "lifeCycleRepo",
+            "record_offset": 42125916,
+            "flags": 0,
+            "type": "LifecycleModule.LifecycleRepositoryType",
+            "symbolic_type": "<LifecycleModule.LifecycleRepositoryType>_p",
+            "type_reference_offset": 40517474,
+            "type_reference_raw_hex": "02ad5943005f70",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "playerRepo",
+            "record_offset": 42125928,
+            "flags": 0,
+            "type": "PlayerCore.PlayerRepositoryType",
+            "symbolic_type": "<PlayerCore.PlayerRepositoryType>_p",
+            "type_reference_offset": 40517482,
+            "type_reference_raw_hex": "02054943005f70",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "ChatCore.ChatManagerType",
+        "descriptor_offset": 42125940,
+        "descriptor_address": 4337093236,
+        "kind": 5,
+        "fields": []
+      },
+      {
+        "type": "GRPCModule.ChatService",
+        "descriptor_offset": 42127540,
+        "descriptor_address": 4337094836,
+        "kind": 1,
+        "fields": [
+          {
+            "name": "client",
+            "record_offset": 42127556,
+            "flags": 0,
+            "type": "GRPCModule.GRPCClientWrapper<HingeClientServices.Chat_V1_ChatServiceNIOClient, GRPC.ServerStreamingCall<HingeClientServices.Chat_V1_SubscribeRequest, HingeClientServices.Chat_V1_SubscribeResponse>>",
+            "symbolic_type": "<GRPCModule.GRPCClientWrapper>y<HingeClientServices.Chat_V1_ChatServiceNIOClient><GRPC.ServerStreamingCall>y<HingeClientServices.Chat_V1_SubscribeRequest><HingeClientServices.Chat_V1_SubscribeResponse>GG",
+            "type_reference_offset": 40518116,
+            "type_reference_raw_hex": "02bb3e430079026561430002f06743007902c261430002d56143004747",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "host",
+            "record_offset": 42127568,
+            "flags": 0,
+            "type": "Swift.String",
+            "symbolic_type": "SS",
+            "type_reference_offset": 40517658,
+            "type_reference_raw_hex": "5353",
+            "substitution_sensitive": false
+          },
+          {
+            "name": "port",
+            "record_offset": 42127580,
+            "flags": 0,
+            "type": "Swift.Int",
+            "symbolic_type": "Si",
+            "type_reference_offset": 40517988,
+            "type_reference_raw_hex": "5369",
+            "substitution_sensitive": false
+          }
+        ]
+      },
+      {
+        "type": "GRPCModule.ChatServiceType",
+        "descriptor_offset": 42127592,
+        "descriptor_address": 4337094888,
+        "kind": 4,
+        "fields": []
+      }
+    ],
+    "changed": [
+      {
+        "name": "ChatCore.ChatManagerReaction",
+        "old": {
+          "type": "ChatCore.ChatManagerReaction",
+          "descriptor_offset": 42125080,
+          "descriptor_address": 4337092376,
+          "kind": 0,
+          "fields": [
+            {
+              "name": "action",
+              "record_offset": 42125096,
+              "flags": 0,
+              "type": "ChatCore.ChatManagerReactionAction",
+              "symbolic_type": "<ChatCore.ChatManagerReactionAction>",
+              "type_reference_offset": 40517260,
+              "type_reference_raw_hex": "019f440800",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "emoji",
+              "record_offset": 42125108,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40517000,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "messageID",
+              "record_offset": 42125120,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40517000,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "type",
+              "record_offset": 42125132,
+              "flags": 0,
+              "type": "ChatCore.ChatManagerReactionType",
+              "symbolic_type": "<ChatCore.ChatManagerReactionType>",
+              "type_reference_offset": 40517266,
+              "type_reference_raw_hex": "01b5440800",
+              "substitution_sensitive": false
+            }
+          ]
+        },
+        "new": {
+          "type": "ChatCore.ChatManagerReaction",
+          "descriptor_offset": 42477212,
+          "descriptor_address": 4337444508,
+          "kind": 0,
+          "fields": [
+            {
+              "name": "action",
+              "record_offset": 42477228,
+              "flags": 0,
+              "type": "ChatCore.ChatManagerReactionAction",
+              "symbolic_type": "<ChatCore.ChatManagerReactionAction>",
+              "type_reference_offset": 40102484,
+              "type_reference_raw_hex": "01873d1300",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "messageID",
+              "record_offset": 42477240,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40102252,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "type",
+              "record_offset": 42477252,
+              "flags": 0,
+              "type": "ChatCore.ChatManagerReactionType",
+              "symbolic_type": "<ChatCore.ChatManagerReactionType>",
+              "type_reference_offset": 40102490,
+              "type_reference_raw_hex": "019d3d1300",
+              "substitution_sensitive": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "ChatCore.ChatManagerReactionType",
+        "old": {
+          "type": "ChatCore.ChatManagerReactionType",
+          "descriptor_offset": 42125208,
+          "descriptor_address": 4337092504,
+          "kind": 2,
+          "fields": [
+            {
+              "name": "unrecognized",
+              "record_offset": 42125224,
+              "flags": 0,
+              "type": "Swift.Int",
+              "symbolic_type": "Si",
+              "type_reference_offset": 40517272,
+              "type_reference_raw_hex": "5369",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "emoji",
+              "record_offset": 42125236,
+              "flags": 0,
+              "type": null,
+              "symbolic_type": null,
+              "type_reference_offset": null,
+              "type_reference_raw_hex": null,
+              "substitution_sensitive": false
+            },
+            {
+              "name": "hingeLike",
+              "record_offset": 42125248,
+              "flags": 0,
+              "type": null,
+              "symbolic_type": null,
+              "type_reference_offset": null,
+              "type_reference_raw_hex": null,
+              "substitution_sensitive": false
+            },
+            {
+              "name": "unspecified",
+              "record_offset": 42125260,
+              "flags": 0,
+              "type": null,
+              "symbolic_type": null,
+              "type_reference_offset": null,
+              "type_reference_raw_hex": null,
+              "substitution_sensitive": false
+            }
+          ]
+        },
+        "new": {
+          "type": "ChatCore.ChatManagerReactionType",
+          "descriptor_offset": 42477328,
+          "descriptor_address": 4337444624,
+          "kind": 3,
+          "fields": [
+            {
+              "name": "emoji",
+              "record_offset": 42477344,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40102252,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "unrecognized",
+              "record_offset": 42477356,
+              "flags": 0,
+              "type": "Swift.Int",
+              "symbolic_type": "Si",
+              "type_reference_offset": 40102496,
+              "type_reference_raw_hex": "5369",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "hingeLike",
+              "record_offset": 42477368,
+              "flags": 0,
+              "type": null,
+              "symbolic_type": null,
+              "type_reference_offset": null,
+              "type_reference_raw_hex": null,
+              "substitution_sensitive": false
+            },
+            {
+              "name": "unspecified",
+              "record_offset": 42477380,
+              "flags": 0,
+              "type": null,
+              "symbolic_type": null,
+              "type_reference_offset": null,
+              "type_reference_raw_hex": null,
+              "substitution_sensitive": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "ChatCore.ChatManagerSendReaction",
+        "old": {
+          "type": "ChatCore.ChatManagerSendReaction",
+          "descriptor_offset": 42125592,
+          "descriptor_address": 4337092888,
+          "kind": 0,
+          "fields": [
+            {
+              "name": "action",
+              "record_offset": 42125608,
+              "flags": 0,
+              "type": "ChatCore.ChatManagerReactionAction",
+              "symbolic_type": "<ChatCore.ChatManagerReactionAction>",
+              "type_reference_offset": 40517260,
+              "type_reference_raw_hex": "019f440800",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "emoji",
+              "record_offset": 42125620,
+              "flags": 0,
+              "type": "Swift.String?",
+              "symbolic_type": "SSSg",
+              "type_reference_offset": 40517084,
+              "type_reference_raw_hex": "53535367",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "messageID",
+              "record_offset": 42125632,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40517000,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "type",
+              "record_offset": 42125644,
+              "flags": 0,
+              "type": "ChatCore.ChatManagerReactionType",
+              "symbolic_type": "<ChatCore.ChatManagerReactionType>",
+              "type_reference_offset": 40517266,
+              "type_reference_raw_hex": "01b5440800",
+              "substitution_sensitive": false
+            }
+          ]
+        },
+        "new": {
+          "type": "ChatCore.ChatManagerSendReaction",
+          "descriptor_offset": 42477712,
+          "descriptor_address": 4337445008,
+          "kind": 0,
+          "fields": [
+            {
+              "name": "action",
+              "record_offset": 42477728,
+              "flags": 0,
+              "type": "ChatCore.ChatManagerReactionAction",
+              "symbolic_type": "<ChatCore.ChatManagerReactionAction>",
+              "type_reference_offset": 40102484,
+              "type_reference_raw_hex": "01873d1300",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "messageID",
+              "record_offset": 42477740,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40102252,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "replacesReaction",
+              "record_offset": 42477752,
+              "flags": 0,
+              "type": "ChatCore.ChatManagerReactionType?",
+              "symbolic_type": "<ChatCore.ChatManagerReactionType>Sg",
+              "type_reference_offset": 40102542,
+              "type_reference_raw_hex": "02692c66005367",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "type",
+              "record_offset": 42477764,
+              "flags": 0,
+              "type": "ChatCore.ChatManagerReactionType",
+              "symbolic_type": "<ChatCore.ChatManagerReactionType>",
+              "type_reference_offset": 40102490,
+              "type_reference_raw_hex": "019d3d1300",
+              "substitution_sensitive": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "GRPCModule.ChatServiceReaction",
+        "old": {
+          "type": "GRPCModule.ChatServiceReaction",
+          "descriptor_offset": 42126676,
+          "descriptor_address": 4337093972,
+          "kind": 0,
+          "fields": [
+            {
+              "name": "messageID",
+              "record_offset": 42126692,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40517658,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "type",
+              "record_offset": 42126704,
+              "flags": 0,
+              "type": "GRPCModule.ChatServiceReactionType",
+              "symbolic_type": "<GRPCModule.ChatServiceReactionType>",
+              "type_reference_offset": 40517976,
+              "type_reference_raw_hex": "0173450800",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "action",
+              "record_offset": 42126716,
+              "flags": 0,
+              "type": "GRPCModule.ChatServiceReactionAction",
+              "symbolic_type": "<GRPCModule.ChatServiceReactionAction>",
+              "type_reference_offset": 40517982,
+              "type_reference_raw_hex": "0189450800",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "emoji",
+              "record_offset": 42126728,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40517658,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            }
+          ]
+        },
+        "new": {
+          "type": "GRPCModule.ChatServiceReaction",
+          "descriptor_offset": 42479032,
+          "descriptor_address": 4337446328,
+          "kind": 0,
+          "fields": [
+            {
+              "name": "messageID",
+              "record_offset": 42479048,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40103130,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "type",
+              "record_offset": 42479060,
+              "flags": 0,
+              "type": "GRPCModule.ChatServiceReactionType",
+              "symbolic_type": "<GRPCModule.ChatServiceReactionType>",
+              "type_reference_offset": 40103448,
+              "type_reference_raw_hex": "01fb3d1300",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "action",
+              "record_offset": 42479072,
+              "flags": 0,
+              "type": "GRPCModule.ChatServiceReactionAction",
+              "symbolic_type": "<GRPCModule.ChatServiceReactionAction>",
+              "type_reference_offset": 40103454,
+              "type_reference_raw_hex": "01113e1300",
+              "substitution_sensitive": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "GRPCModule.ChatServiceReactionType",
+        "old": {
+          "type": "GRPCModule.ChatServiceReactionType",
+          "descriptor_offset": 42126740,
+          "descriptor_address": 4337094036,
+          "kind": 2,
+          "fields": [
+            {
+              "name": "unrecognized",
+              "record_offset": 42126756,
+              "flags": 0,
+              "type": "Swift.Int",
+              "symbolic_type": "Si",
+              "type_reference_offset": 40517988,
+              "type_reference_raw_hex": "5369",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "unspecified",
+              "record_offset": 42126768,
+              "flags": 0,
+              "type": null,
+              "symbolic_type": null,
+              "type_reference_offset": null,
+              "type_reference_raw_hex": null,
+              "substitution_sensitive": false
+            },
+            {
+              "name": "hingeLike",
+              "record_offset": 42126780,
+              "flags": 0,
+              "type": null,
+              "symbolic_type": null,
+              "type_reference_offset": null,
+              "type_reference_raw_hex": null,
+              "substitution_sensitive": false
+            },
+            {
+              "name": "emoji",
+              "record_offset": 42126792,
+              "flags": 0,
+              "type": null,
+              "symbolic_type": null,
+              "type_reference_offset": null,
+              "type_reference_raw_hex": null,
+              "substitution_sensitive": false
+            }
+          ]
+        },
+        "new": {
+          "type": "GRPCModule.ChatServiceReactionType",
+          "descriptor_offset": 42479084,
+          "descriptor_address": 4337446380,
+          "kind": 3,
+          "fields": [
+            {
+              "name": "emoji",
+              "record_offset": 42479100,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40103130,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "unrecognized",
+              "record_offset": 42479112,
+              "flags": 0,
+              "type": "Swift.Int",
+              "symbolic_type": "Si",
+              "type_reference_offset": 40103460,
+              "type_reference_raw_hex": "5369",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "unspecified",
+              "record_offset": 42479124,
+              "flags": 0,
+              "type": null,
+              "symbolic_type": null,
+              "type_reference_offset": null,
+              "type_reference_raw_hex": null,
+              "substitution_sensitive": false
+            },
+            {
+              "name": "hingeLike",
+              "record_offset": 42479136,
+              "flags": 0,
+              "type": null,
+              "symbolic_type": null,
+              "type_reference_offset": null,
+              "type_reference_raw_hex": null,
+              "substitution_sensitive": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "GRPCModule.ChatServiceSendReaction",
+        "old": {
+          "type": "GRPCModule.ChatServiceSendReaction",
+          "descriptor_offset": 42127268,
+          "descriptor_address": 4337094564,
+          "kind": 0,
+          "fields": [
+            {
+              "name": "action",
+              "record_offset": 42127284,
+              "flags": 0,
+              "type": "GRPCModule.ChatServiceReactionAction",
+              "symbolic_type": "<GRPCModule.ChatServiceReactionAction>",
+              "type_reference_offset": 40517982,
+              "type_reference_raw_hex": "0189450800",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "emoji",
+              "record_offset": 42127296,
+              "flags": 0,
+              "type": "Swift.String?",
+              "symbolic_type": "SSSg",
+              "type_reference_offset": 40517806,
+              "type_reference_raw_hex": "53535367",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "messageID",
+              "record_offset": 42127308,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40517658,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "type",
+              "record_offset": 42127320,
+              "flags": 0,
+              "type": "GRPCModule.ChatServiceReactionType",
+              "symbolic_type": "<GRPCModule.ChatServiceReactionType>",
+              "type_reference_offset": 40517976,
+              "type_reference_raw_hex": "0173450800",
+              "substitution_sensitive": false
+            }
+          ]
+        },
+        "new": {
+          "type": "GRPCModule.ChatServiceSendReaction",
+          "descriptor_offset": 42479612,
+          "descriptor_address": 4337446908,
+          "kind": 0,
+          "fields": [
+            {
+              "name": "action",
+              "record_offset": 42479628,
+              "flags": 0,
+              "type": "GRPCModule.ChatServiceReactionAction",
+              "symbolic_type": "<GRPCModule.ChatServiceReactionAction>",
+              "type_reference_offset": 40103454,
+              "type_reference_raw_hex": "01113e1300",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "messageID",
+              "record_offset": 42479640,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40103130,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "replacesReaction",
+              "record_offset": 42479652,
+              "flags": 0,
+              "type": "GRPCModule.ChatServiceReactionType?",
+              "symbolic_type": "<GRPCModule.ChatServiceReactionType>Sg",
+              "type_reference_offset": 40103568,
+              "type_reference_raw_hex": "02f7b265005367",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "type",
+              "record_offset": 42479664,
+              "flags": 0,
+              "type": "GRPCModule.ChatServiceReactionType",
+              "symbolic_type": "<GRPCModule.ChatServiceReactionType>",
+              "type_reference_offset": 40103448,
+              "type_reference_raw_hex": "01fb3d1300",
+              "substitution_sensitive": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "GRPCModule.GRPCClientWrapper",
+        "old": {
+          "type": "GRPCModule.GRPCClientWrapper",
+          "descriptor_offset": 42127704,
+          "descriptor_address": 4337095000,
+          "kind": 1,
+          "fields": [
+            {
+              "name": "callObserver",
+              "record_offset": 42127720,
+              "flags": 0,
+              "type": "GRPCModule.GRPCStreamingCallObserverType",
+              "symbolic_type": "<GRPCModule.GRPCStreamingCallObserverType>_p",
+              "type_reference_offset": 40520368,
+              "type_reference_raw_hex": "02af3643005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "lifecycleRepo",
+              "record_offset": 42127732,
+              "flags": 0,
+              "type": "LifecycleModule.LifecycleRepositoryType",
+              "symbolic_type": "<LifecycleModule.LifecycleRepositoryType>_p",
+              "type_reference_offset": 40520376,
+              "type_reference_raw_hex": "02574e43005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "unaryRetryPolicy",
+              "record_offset": 42127744,
+              "flags": 0,
+              "type": "GRPCModule.GRPCUnaryRetryPolicyType",
+              "symbolic_type": "<GRPCModule.GRPCUnaryRetryPolicyType>_p",
+              "type_reference_offset": 40520384,
+              "type_reference_raw_hex": "025f3643005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "group",
+              "record_offset": 42127756,
+              "flags": 0,
+              "type": "NIOCore.EventLoopGroup",
+              "symbolic_type": "<NIOCore.EventLoopGroup>_p",
+              "type_reference_offset": 40520392,
+              "type_reference_raw_hex": "021fa643005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "channel",
+              "record_offset": 42127768,
+              "flags": 0,
+              "type": "GRPC.GRPCChannel",
+              "symbolic_type": "<GRPC.GRPCChannel>_p",
+              "type_reference_offset": 40520400,
+              "type_reference_raw_hex": "02f75d43005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "client",
+              "record_offset": 42127780,
+              "flags": 0,
+              "type": "A",
+              "symbolic_type": "x",
+              "type_reference_offset": 40520228,
+              "type_reference_raw_hex": "78",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "healthService",
+              "record_offset": 42127792,
+              "flags": 0,
+              "type": "GRPCModule.HealthServiceType",
+              "symbolic_type": "<GRPCModule.HealthServiceType>_p",
+              "type_reference_offset": 40520408,
+              "type_reference_raw_hex": "02df3543005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "serviceName",
+              "record_offset": 42127804,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40517658,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "_call",
+              "record_offset": 42127816,
+              "flags": 2,
+              "type": "B?",
+              "symbolic_type": "q_Sg",
+              "type_reference_offset": 40520416,
+              "type_reference_raw_hex": "715f5367",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "accessQueue",
+              "record_offset": 42127828,
+              "flags": 0,
+              "type": "__C.OS_dispatch_queue",
+              "symbolic_type": "So17OS_dispatch_queueC",
+              "type_reference_offset": 40520422,
+              "type_reference_raw_hex": "536f31374f535f64697370617463685f717565756543",
+              "substitution_sensitive": false
+            }
+          ]
+        },
+        "new": {
+          "type": "GRPCModule.GRPCClientWrapper",
+          "descriptor_offset": 42480048,
+          "descriptor_address": 4337447344,
+          "kind": 1,
+          "fields": [
+            {
+              "name": "callObserver",
+              "record_offset": 42480064,
+              "flags": 0,
+              "type": "GRPCModule.GRPCStreamingCallObserverType",
+              "symbolic_type": "<GRPCModule.GRPCStreamingCallObserverType>_p",
+              "type_reference_offset": 40105590,
+              "type_reference_raw_hex": "0269ab65005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "lifecycleRepo",
+              "record_offset": 42480076,
+              "flags": 0,
+              "type": "LifecycleModule.LifecycleRepositoryType",
+              "symbolic_type": "<LifecycleModule.LifecycleRepositoryType>_p",
+              "type_reference_offset": 40105598,
+              "type_reference_raw_hex": "0261c265005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "unaryRetryPolicy",
+              "record_offset": 42480088,
+              "flags": 0,
+              "type": "GRPCModule.GRPCUnaryRetryPolicyType",
+              "symbolic_type": "<GRPCModule.GRPCUnaryRetryPolicyType>_p",
+              "type_reference_offset": 40105606,
+              "type_reference_raw_hex": "0219ab65005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "group",
+              "record_offset": 42480100,
+              "flags": 0,
+              "type": "NIOCore.EventLoopGroup",
+              "symbolic_type": "<NIOCore.EventLoopGroup>_p",
+              "type_reference_offset": 40105614,
+              "type_reference_raw_hex": "02f11d66005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "channel",
+              "record_offset": 42480112,
+              "flags": 0,
+              "type": "GRPC.GRPCChannel",
+              "symbolic_type": "<GRPC.GRPCChannel>_p",
+              "type_reference_offset": 40105622,
+              "type_reference_raw_hex": "0221d265005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "client",
+              "record_offset": 42480124,
+              "flags": 0,
+              "type": "A",
+              "symbolic_type": "x",
+              "type_reference_offset": 40105436,
+              "type_reference_raw_hex": "78",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "healthService",
+              "record_offset": 42480136,
+              "flags": 0,
+              "type": "GRPCModule.HealthServiceType",
+              "symbolic_type": "<GRPCModule.HealthServiceType>_p",
+              "type_reference_offset": 40105630,
+              "type_reference_raw_hex": "0279aa65005f70",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "telemetry",
+              "record_offset": 42480148,
+              "flags": 0,
+              "type": "GRPCModule.GRPCConnectionTelemetry",
+              "symbolic_type": "<GRPCModule.GRPCConnectionTelemetry>",
+              "type_reference_offset": 40105638,
+              "type_reference_raw_hex": "02f1aa6500",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "serviceName",
+              "record_offset": 42480160,
+              "flags": 0,
+              "type": "Swift.String",
+              "symbolic_type": "SS",
+              "type_reference_offset": 40103130,
+              "type_reference_raw_hex": "5353",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "_call",
+              "record_offset": 42480172,
+              "flags": 2,
+              "type": "B?",
+              "symbolic_type": "q_Sg",
+              "type_reference_offset": 40105644,
+              "type_reference_raw_hex": "715f5367",
+              "substitution_sensitive": false
+            },
+            {
+              "name": "accessQueue",
+              "record_offset": 42480184,
+              "flags": 0,
+              "type": "__C.OS_dispatch_queue",
+              "symbolic_type": "So17OS_dispatch_queueC",
+              "type_reference_offset": 40105650,
+              "type_reference_raw_hex": "536f31374f535f64697370617463685f717565756543",
+              "substitution_sensitive": false
+            }
+          ]
+        }
+      },
+      {
+        "name": "GRPCModule.GRPCHostProvider",
+        "old": {
+          "type": "GRPCModule.GRPCHostProvider",
+          "descriptor_offset": 42128124,
+          "descriptor_address": 4337095420,
+          "kind": 1,
+          "fields": []
+        },
+        "new": {
+          "type": "GRPCModule.GRPCHostProvider",
+          "descriptor_offset": 42480544,
+          "descriptor_address": 4337447840,
+          "kind": 1,
+          "fields": [
+            {
+              "name": "grpcPort",
+              "record_offset": 42480560,
+              "flags": 0,
+              "type": "GRPCModule.GRPCPort",
+              "symbolic_type": "<GRPCModule.GRPCPort>",
+              "type_reference_offset": 40106330,
+              "type_reference_raw_hex": "02b5a86500",
+              "substitution_sensitive": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "http_delta": {
+    "old_like_for_like_summary": {
+      "function_starts": 261678,
+      "networking_conformances": 408,
+      "endpoint_types": 187,
+      "explicit_method_capabilities": 191,
+      "route_candidates": 190,
+      "route_like_literals_excluding_ambiguous_prefixes_and_sdk_error_names": 162,
+      "endpoint_types_with_code_route_association": 139,
+      "rust_documented_operations": 42,
+      "rust_http_operations_with_ipa_literal_or_prefix": 37,
+      "rust_http_operations_without_ipa_literal_or_prefix": 1,
+      "android_operations_without_documented_rust_operation": 151,
+      "android_undocumented_operations_with_ipa_literal_or_prefix": 123
+    },
+    "current_summary": {
+      "function_starts": 263911,
+      "networking_conformances": 420,
+      "endpoint_types": 192,
+      "explicit_method_capabilities": 197,
+      "route_candidates": 194,
+      "route_like_literals_excluding_ambiguous_prefixes_and_sdk_error_names": 167,
+      "endpoint_types_with_code_route_association": 142,
+      "rust_documented_operations": 42,
+      "rust_http_operations_with_ipa_literal_or_prefix": 37,
+      "rust_http_operations_without_ipa_literal_or_prefix": 1,
+      "android_operations_without_documented_rust_operation": 151,
+      "android_undocumented_operations_with_ipa_literal_or_prefix": 130
+    },
+    "added_endpoint_types": [
+      {
+        "type": "ApiCore.ChatInsightsOptOutEndpoint",
+        "type_descriptor_offset": 41253496,
+        "endpoint_conformance_offset": 37937008,
+        "endpoint_witness_offset": 45453288,
+        "method_capabilities": [
+          {
+            "method": "GET",
+            "protocol": "Networking.Gettable",
+            "conformance_offset": 37937024,
+            "witness_offset": 45453328
+          },
+          {
+            "method": "POST",
+            "protocol": "Networking.Postable",
+            "conformance_offset": 37937040,
+            "witness_offset": 49312824
+          }
+        ],
+        "route_associations": [
+          {
+            "path": "/user/v3/chat_insights_opt_out",
+            "endpoint": "ApiCore.ChatInsightsOptOutEndpoint",
+            "kind": "unique_caller_witness_colocation",
+            "route_function_address": 4312674848,
+            "witness_function_address": 4328755824
+          },
+          {
+            "path": "/user/v3/chat_insights_opt_out",
+            "endpoint": "ApiCore.ChatInsightsOptOutEndpoint",
+            "kind": "following_caller_witness_within_96_bytes",
+            "route_function_address": 4312674848,
+            "witness_function_address": 4328755824,
+            "route_constructor_call_address": 4328755876,
+            "witness_reference_address": 4328755900
+          },
+          {
+            "path": "/user/v3/chat_insights_opt_out",
+            "endpoint": "ApiCore.ChatInsightsOptOutEndpoint",
+            "kind": "unique_caller_witness_colocation",
+            "route_function_address": 4312674848,
+            "witness_function_address": 4328758716
+          },
+          {
+            "path": "/user/v3/chat_insights_opt_out",
+            "endpoint": "ApiCore.ChatInsightsOptOutEndpoint",
+            "kind": "following_caller_witness_within_96_bytes",
+            "route_function_address": 4312674848,
+            "witness_function_address": 4328758716,
+            "route_constructor_call_address": 4328758852,
+            "witness_reference_address": 4328758876
+          }
+        ],
+        "rust_status": "no_automatically_established_documented_rust_route_binding"
+      },
+      {
+        "type": "ApiCore.IdVerificationSubmitEndpoint",
+        "type_descriptor_offset": 41255092,
+        "endpoint_conformance_offset": 37941632,
+        "endpoint_witness_offset": 45466360,
+        "method_capabilities": [
+          {
+            "method": "POST",
+            "protocol": "Networking.Postable",
+            "conformance_offset": 37941648,
+            "witness_offset": 49314448
+          }
+        ],
+        "route_associations": [
+          {
+            "path": "/idverification/v2",
+            "endpoint": "ApiCore.IdVerificationSubmitEndpoint",
+            "kind": "following_caller_witness_within_96_bytes",
+            "route_function_address": 4312687140,
+            "witness_function_address": 4315297788,
+            "route_constructor_call_address": 4315298028,
+            "witness_reference_address": 4315298052
+          }
+        ],
+        "rust_status": "no_automatically_established_documented_rust_route_binding"
+      },
+      {
+        "type": "ApiCore.PendingVerificationsEndpoint",
+        "type_descriptor_offset": 41255848,
+        "endpoint_conformance_offset": 37943760,
+        "endpoint_witness_offset": 45472560,
+        "method_capabilities": [
+          {
+            "method": "GET",
+            "protocol": "Networking.Gettable",
+            "conformance_offset": 37943776,
+            "witness_offset": 45472600
+          }
+        ],
+        "route_associations": [
+          {
+            "path": "/verificationstate/pending",
+            "endpoint": "ApiCore.PendingVerificationsEndpoint",
+            "kind": "unique_caller_witness_colocation",
+            "route_function_address": 4312692024,
+            "witness_function_address": 4326071808
+          },
+          {
+            "path": "/verificationstate/pending",
+            "endpoint": "ApiCore.PendingVerificationsEndpoint",
+            "kind": "following_caller_witness_within_96_bytes",
+            "route_function_address": 4312692024,
+            "witness_function_address": 4326071808,
+            "route_constructor_call_address": 4326071900,
+            "witness_reference_address": 4326071924
+          }
+        ],
+        "rust_status": "no_automatically_established_documented_rust_route_binding"
+      },
+      {
+        "type": "ApiCore.PersonalizedViewEndpoint",
+        "type_descriptor_offset": 41255960,
+        "endpoint_conformance_offset": 37944096,
+        "endpoint_witness_offset": 45473400,
+        "method_capabilities": [
+          {
+            "method": "POST",
+            "protocol": "Networking.Postable",
+            "conformance_offset": 37944112,
+            "witness_offset": 49315192
+          }
+        ],
+        "route_associations": [],
+        "rust_status": "no_automatically_established_documented_rust_route_binding"
+      },
+      {
+        "type": "ApiCore.VerificationStateConsentEndpoint",
+        "type_descriptor_offset": 41257556,
+        "endpoint_conformance_offset": 37948624,
+        "endpoint_witness_offset": 45486336,
+        "method_capabilities": [
+          {
+            "method": "POST",
+            "protocol": "Networking.Postable",
+            "conformance_offset": 37948640,
+            "witness_offset": 49316688
+          }
+        ],
+        "route_associations": [
+          {
+            "path": "/verificationstate/consent",
+            "endpoint": "ApiCore.VerificationStateConsentEndpoint",
+            "kind": "unique_caller_witness_colocation",
+            "route_function_address": 4312701928,
+            "witness_function_address": 4323974252
+          },
+          {
+            "path": "/verificationstate/consent",
+            "endpoint": "ApiCore.VerificationStateConsentEndpoint",
+            "kind": "following_caller_witness_within_96_bytes",
+            "route_function_address": 4312701928,
+            "witness_function_address": 4323974252,
+            "route_constructor_call_address": 4323974336,
+            "witness_reference_address": 4323974360
+          }
+        ],
+        "rust_status": "no_automatically_established_documented_rust_route_binding"
+      }
+    ],
+    "removed_endpoint_types": [],
+    "changed_shared_method_capabilities": [
+      {
+        "type": "ApiCore.PoolHealthEndpoint",
+        "old": {
+          "type": "ApiCore.PoolHealthEndpoint",
+          "type_descriptor_offset": 40952332,
+          "endpoint_conformance_offset": 38391776,
+          "endpoint_witness_offset": 45800600,
+          "method_capabilities": [
+            {
+              "method": "GET",
+              "protocol": "Networking.Gettable",
+              "conformance_offset": 38391792,
+              "witness_offset": 45800632
+            }
+          ],
+          "route_associations": [
+            {
+              "path": "/preferences/v2/pool-health",
+              "endpoint": "ApiCore.PoolHealthEndpoint",
+              "kind": "unique_caller_witness_colocation",
+              "route_function_address": 4312614508,
+              "witness_function_address": 4323944748
+            },
+            {
+              "path": "/preferences/v2/pool-health",
+              "endpoint": "ApiCore.PoolHealthEndpoint",
+              "kind": "following_caller_witness_within_96_bytes",
+              "route_function_address": 4312614508,
+              "witness_function_address": 4323944748,
+              "route_constructor_call_address": 4323944824,
+              "witness_reference_address": 4323944848
+            }
+          ],
+          "rust_status": "no_automatically_established_documented_rust_route_binding"
+        },
+        "new": {
+          "type": "ApiCore.PoolHealthEndpoint",
+          "type_descriptor_offset": 41256156,
+          "endpoint_conformance_offset": 37944624,
+          "endpoint_witness_offset": 45474896,
+          "method_capabilities": [
+            {
+              "method": "POST",
+              "protocol": "Networking.Postable",
+              "conformance_offset": 37944640,
+              "witness_offset": 49315312
+            }
+          ],
+          "route_associations": [
+            {
+              "path": "/preference/v2/pool-health",
+              "endpoint": "ApiCore.PoolHealthEndpoint",
+              "kind": "unique_caller_witness_colocation",
+              "route_function_address": 4312693288,
+              "witness_function_address": 4323785256
+            },
+            {
+              "path": "/preference/v2/pool-health",
+              "endpoint": "ApiCore.PoolHealthEndpoint",
+              "kind": "following_caller_witness_within_96_bytes",
+              "route_function_address": 4312693288,
+              "witness_function_address": 4323785256,
+              "route_constructor_call_address": 4323785332,
+              "witness_reference_address": 4323785356
+            }
+          ],
+          "rust_status": "no_automatically_established_documented_rust_route_binding"
+        }
+      }
+    ],
+    "new_route_candidates": [
+      "/idverification/v2",
+      "/preference/v2/pool-health",
+      "/user/v3/chat_insights_opt_out",
+      "/v1/personalized/viewed",
+      "/verificationstate/consent",
+      "/verificationstate/pending"
+    ],
+    "absent_old_route_candidates": [
+      "/block",
+      "/preferences/v2/pool-health"
+    ],
+    "filter_adjustment": "Old catalogue originally used189 candidates/161 route-like; same bounded expanded filter now recognizes existing /v1/personalized too, giving190/162. Release differences above use the same recognition filter in both builds.",
+    "cross_platform_reference": "Both like-for-like HTTP runs use current Android10.12.0; typed Rust reference remains the42 documented operation rows, independently hashed in each HTTP catalogue.",
+    "unbound_new_candidate": {
+      "endpoint_type": "ApiCore.PersonalizedViewEndpoint",
+      "method_capability": "POST",
+      "literal": "/v1/personalized/viewed",
+      "status": "Endpoint witness path getter0x1010cd414 loads an instance-stored String, not a constant; no complete constructor-to-endpoint binding established."
+    }
+  },
+  "chat_delta": {
+    "same_rpc_path_and_call_type_set": true,
+    "same_all53_name_maps_and152_tag_name_entries": true,
+    "same_contract_count": 55,
+    "reaction_tag5": "Optional string replaces_reaction is retained in both builds and already represented by Rust; new native domain replacesReaction storage does not establish a newly added protobuf field.",
+    "exact_reaction_transformation": "Domain emoji now has an associated String; actual previous-reaction enum to replaces_reaction string mapping and all runtime replacement branches remain unverified.",
+    "new_chat_ownership": "Old ChatManager/Type and GRPCModule.ChatService/Type reflection names disappear. Current ChatCore.ChatGRPCClientWrapper/Type composes GRPCModule.ChatGRPCClient/Type, whose generated NIO client wrapper retains Subscribe server-streaming type.",
+    "telemetry": "Generic GRPCClientWrapper adds GRPCConnectionTelemetry; GRPCHostProvider adds GRPCPort. Source fields and offsets in architecture_delta.",
+    "android_comparison_provenance": {
+      "in_catalogue_label_and_schema_join": "Earlier reconstructed android-2026-11-06.chat-paths.json, explicitly listed and hashed by the chat extractor.",
+      "latest_android_audit": "docs/captures/android-10.12.0-2026-11-07.chat-contracts.json",
+      "latest_android_scope": "30 custom message adapters /99 forward-encoder fields compare unchanged tag/codec/repetition signatures; three custom enum value checks. Not full decoder/default/oneof or all health models."
+    }
+  },
+  "request_body_review": "All three older manually reviewed families rebound to fresh current instruction ranges; retained named-key/count behavior agrees, but no complete response/payload/default coverage is certified.",
+  "security_evidence_reference": "ios-10.11.0-2026-11-07.transport-security.json",
+  "framework_evidence_reference": "ios-10.11.0-2026-11-07.frameworks.json",
+  "validation": {
+    "method": "Independent standard-library struct/pointer/byte comparisons; no app execution",
+    "binary_sha256": "ded83a063d44881594e3fc05ce856d0b96d5c9fd8d4de129c506c7b662f0a7e3",
+    "archive_member_matches_extracted_main": true,
+    "selected_model_descriptors": 639,
+    "selected_model_names_and_flags": 3251,
+    "selected_model_type_reference_bytes": 1425,
+    "proto_maps": 53,
+    "proto_number_entries": 152,
+    "proto_name_strings": 152,
+    "rpc_path_cstrings": 11,
+    "rpc_type_stores": 11,
+    "endpoint_type_name_and_conformance_records": 192,
+    "method_conformance_records": 197,
+    "fresh_manually_reviewed_byte_ranges": 12,
+    "request_dictionary_entry_count_instructions": 3,
+    "same_proto_maps_as_10_6": true,
+    "same_rpc_paths_and_types_as_10_6": true,
+    "scope_limit": "Exact byte agreement verifies retained evidence and selected code patterns, not activation, complete serialization, response decoding or server acceptance."
+  },
+  "architecture_additional_field_bytes_checked": 121,
+  "reproduction_validation": {
+    "reflection": {
+      "exit_code": 0,
+      "byte_identical": true,
+      "output_sha256": "6e904c979be98025f2bdf9a7cf3f5647a8d7d6e501e8850aab6f6232c6331e48"
+    },
+    "models": {
+      "exit_code": 0,
+      "byte_identical": true,
+      "output_sha256": "a0afdd1d3b44ade53d7fe1210fd41ba062fe24c44a04e3e6cbea0bf3b12629c9",
+      "old_build_guard_rejected": true
+    },
+    "chat": {
+      "exit_code": 0,
+      "byte_identical": true,
+      "output_sha256": "0b3800bc07a05850bd14a12759264bf0bae181bfb82de9019f52fbc7b68f6a4b",
+      "old_build_guard_rejected": true
+    },
+    "http": {
+      "exit_code": 0,
+      "byte_identical": true,
+      "output_sha256": "745f2f415a566e7c1aba37a779d48d7edc772c87f08a21e2c87fa65a57b3be65",
+      "old_build_guard_rejected": true,
+      "old_report_writer_rejected": true
+    }
+  },
+  "self_tests_passed": [
+    "extract_ios_swift",
+    "audit_ios_models",
+    "extract_ios_chat",
+    "extract_ios_http"
+  ],
+  "limits": [
+    "Supplied decrypted binary has invalid strict code signature; evidence describes these actual files, not proof of pristine App Store origin.",
+    "No runtime code was changed and no Hinge requests or proof issuance occurred.",
+    "Only bounded constructor and direct-caller paths are classified; generic/dynamic routes and SDK internals are not exhausted.",
+    "HTTP input-body/response-model bindings, treatment defaults, account/server acceptance, Android-vs-iOS proof requirements and stream lifecycle require further evidence.",
+    "No blanket sequence, universal request retry, complete native parity, or restriction cause is inferred."
+  ],
+  "independent_security_source_ranges_rehashed": 94,
+  "pre_offline_validation_2026_11_08_source_references": [
+    {
+      "path": "docs/captures/ios-10.11.0-2026-11-07.models.json",
+      "sha256": "a0afdd1d3b44ade53d7fe1210fd41ba062fe24c44a04e3e6cbea0bf3b12629c9"
+    },
+    {
+      "path": "docs/captures/ios-10.11.0-2026-11-07.chat-contracts.json",
+      "sha256": "0b3800bc07a05850bd14a12759264bf0bae181bfb82de9019f52fbc7b68f6a4b"
+    },
+    {
+      "path": "docs/captures/ios-10.11.0-2026-11-07.http-api.json",
+      "sha256": "745f2f415a566e7c1aba37a779d48d7edc772c87f08a21e2c87fa65a57b3be65"
+    },
+    {
+      "path": "docs/captures/ios-10.11.0-2026-11-07.extractor-adaptation.json",
+      "sha256": "8eaea19ea5b0ce4c9f8e2697cbbf04e4529ad5a8b14639887e60fb653084d6a4"
+    },
+    {
+      "path": "docs/captures/ios-ipa-2026-11-07.models.json",
+      "sha256": "65dabac9dc5c7444aa216c7ff9470fb998313e1c5d0ed81331ae8eb366577cc9"
+    },
+    {
+      "path": "docs/captures/ios-ipa-2026-11-07.chat-contracts.json",
+      "sha256": "10075ade1adca38db0e0c9eefcf9328aa4f531d0b7f96ad613a264509412d9d1"
+    },
+    {
+      "path": "docs/captures/android-10.12.0-2026-11-07.http-api.json",
+      "sha256": "e91a90a56fbbf6a1089902380bb5a699661b23d461a139cc72336863e15148d2"
+    },
+    {
+      "path": "docs/captures/android-10.12.0-2026-11-07.chat-contracts.json",
+      "sha256": "2938b101fed2e8c254d7ab7da62ab0844f35a8d0e8e22f00373f3314f2eb803d"
+    }
+  ],
+  "offline_validation_refresh": {
+    "date": "2026-11-08",
+    "review": "docs/captures/offline-2026-11-08.validation.json",
+    "scope": "Only the reference to the reviewed location-only extractor adaptation changed; previous references are retained."
+  }
+}

@@ -1,0 +1,4428 @@
+{
+  "10.11.0": {
+    "source_sha256": {
+      "be1.java": "7ec54e82eaf5d41f593e710d2f7f1b5f7b7b667176e179b132a5f445cc9f3107",
+      "ae1.java": "294875d40be738be30584693839fee6a1f6705bce24fa745b8d11ed6a70498ff",
+      "android-resources.txt": "276d0c7e5670ba15bcc2d075018d11ada158c38eb5380fcb4045a5832f0dc6b5",
+      "i6a.java": "e984c13af380623831c33554ed4b570d5fafb0f9c5275ed02318fa2189882621"
+    },
+    "profile_label_mappings": {
+      "EducationAttained": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "education_attained_high_school",
+          "label": "High school"
+        },
+        "2": {
+          "resource": "education_attained_undergraduate",
+          "label": "College degree"
+        },
+        "3": {
+          "resource": "education_attained_post_graduate",
+          "label": "Graduate degree"
+        }
+      },
+      "Religion": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "buddhist",
+          "label": "Buddhist"
+        },
+        "2": {
+          "resource": "catholic",
+          "label": "Catholic"
+        },
+        "3": {
+          "resource": "christian",
+          "label": "Christian"
+        },
+        "4": {
+          "resource": "hindu",
+          "label": "Hindu"
+        },
+        "5": {
+          "resource": "jewish",
+          "label": "Jewish"
+        },
+        "6": {
+          "resource": "muslim",
+          "label": "Muslim"
+        },
+        "7": {
+          "resource": "spiritual",
+          "label": "Spiritual"
+        },
+        "8": {
+          "resource": "agnostic",
+          "label": "Agnostic"
+        },
+        "9": {
+          "resource": "atheist",
+          "label": "Atheist"
+        },
+        "10": {
+          "resource": "other",
+          "label": "Other"
+        },
+        "11": {
+          "resource": "sikh",
+          "label": "Sikh"
+        }
+      },
+      "Politics": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "politics_liberal",
+          "label": "Liberal"
+        },
+        "2": {
+          "resource": "politics_moderate",
+          "label": "Moderate"
+        },
+        "3": {
+          "resource": "politics_conservative",
+          "label": "Conservative"
+        },
+        "4": {
+          "resource": "other",
+          "label": "Other"
+        },
+        "5": {
+          "resource": "not_political",
+          "label": "Not Political"
+        }
+      },
+      "DatingIntention": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "life_partner",
+          "label": "Life partner"
+        },
+        "2": {
+          "resource": "long_term",
+          "label": "Long-term relationship"
+        },
+        "3": {
+          "resource": "long_term_open_to_short_term",
+          "label": "Long-term relationship, open to short"
+        },
+        "4": {
+          "resource": "short_term_open_to_long_term",
+          "label": "Short-term relationship, open to long"
+        },
+        "5": {
+          "resource": "short_term",
+          "label": "Short-term relationship"
+        },
+        "6": {
+          "resource": "figuring_it_out",
+          "label": "Figuring out my dating goals"
+        }
+      },
+      "RelationshipType": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "monogamy",
+          "label": "Monogamy"
+        },
+        "2": {
+          "resource": "non_monogamy",
+          "label": "Non-monogamy"
+        },
+        "3": {
+          "resource": "figuring_out_my_relationship_type",
+          "label": "Figuring out my relationship type"
+        },
+        "4": {
+          "resource": "profile_relationshipTypeOptions_friendsFirst",
+          "label": "Friends first"
+        }
+      },
+      "Genders": {
+        "0": {
+          "resource": "gender_identity_man",
+          "label": "Man"
+        },
+        "1": {
+          "resource": "gender_woman",
+          "label": "Woman"
+        },
+        "2": {
+          "resource": "gender_identity_non_binary",
+          "label": "Nonbinary"
+        }
+      },
+      "GenderIdentities": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "gender_identity_androgyne",
+          "label": "Androgyne"
+        },
+        "2": {
+          "resource": "gender_identity_androgynous",
+          "label": "Androgynous"
+        },
+        "3": {
+          "resource": "gender_identity_bigender",
+          "label": "Bigender"
+        },
+        "4": {
+          "resource": "gender_identity_cisgender_man",
+          "label": "Cisgender Man"
+        },
+        "5": {
+          "resource": "gender_identity_cisgender_woman",
+          "label": "Cisgender Woman"
+        },
+        "6": {
+          "resource": "gender_identity_demiboy",
+          "label": "Demiboy"
+        },
+        "7": {
+          "resource": "gender_identity_demifemale",
+          "label": "Demifemale"
+        },
+        "8": {
+          "resource": "gender_identity_demigirl",
+          "label": "Demigirl"
+        },
+        "9": {
+          "resource": "gender_identity_demiguy",
+          "label": "Demiguy"
+        },
+        "10": {
+          "resource": "gender_identity_demimale",
+          "label": "Demimale"
+        },
+        "11": {
+          "resource": "gender_identity_demiman",
+          "label": "Demiman"
+        },
+        "12": {
+          "resource": "gender_identity_demiwoman",
+          "label": "Demiwoman"
+        },
+        "13": {
+          "resource": "Enbygender_identity_enby",
+          "label": "Enby"
+        },
+        "14": {
+          "resource": "gender_identity_female_to_male",
+          "label": "Female to Male"
+        },
+        "15": {
+          "resource": "gender_identity_gender_fluid",
+          "label": "Gender Fluid"
+        },
+        "16": {
+          "resource": "gender_identity_gender_questioning",
+          "label": "Gender Questioning"
+        },
+        "17": {
+          "resource": "gender_nonconforming",
+          "label": "Gender Nonconforming"
+        },
+        "18": {
+          "resource": "gender_identity_gender_questioning",
+          "label": "Gender Questioning"
+        },
+        "19": {
+          "resource": "gender_identity_gender_variant",
+          "label": "Gender Variant"
+        },
+        "20": {
+          "resource": "gender_identity_genderqueer",
+          "label": "Genderqueer"
+        },
+        "21": {
+          "resource": "gender_identity_intersex",
+          "label": "Intersex"
+        },
+        "22": {
+          "resource": "gender_identity_intersex_man",
+          "label": "Intersex Man"
+        },
+        "23": {
+          "resource": "gender_identity_intersex_person",
+          "label": "Intersex Person"
+        },
+        "24": {
+          "resource": "gender_identity_intersex_woman",
+          "label": "Intersex Woman"
+        },
+        "25": {
+          "resource": "gender_identity_male_to_female",
+          "label": "Male to Female"
+        },
+        "26": {
+          "resource": "gender_identity_man",
+          "label": "Man"
+        },
+        "27": {
+          "resource": "gender_identity_neither",
+          "label": "Neither"
+        },
+        "28": {
+          "resource": "gender_identity_neutrois",
+          "label": "Neutrois"
+        },
+        "29": {
+          "resource": "gender_identity_non_binary",
+          "label": "Nonbinary"
+        },
+        "30": {
+          "resource": "gender_identity_non_gendered",
+          "label": "Non-Gendered"
+        },
+        "31": {
+          "resource": "other",
+          "label": "Other"
+        },
+        "32": {
+          "resource": "gender_identity_pangender",
+          "label": "Pangender"
+        },
+        "33": {
+          "resource": "gender_identity_polygender",
+          "label": "Polygender"
+        },
+        "34": {
+          "resource": "gender_identity_third_gender",
+          "label": "Third Gender"
+        },
+        "35": {
+          "resource": "gender_identity_trans",
+          "label": "Trans"
+        },
+        "36": {
+          "resource": "gender_identity_trans_man",
+          "label": "Trans Man"
+        },
+        "37": {
+          "resource": "gender_identity_trans_person",
+          "label": "Trans Person"
+        },
+        "38": {
+          "resource": "gender_identity_trans_woman",
+          "label": "Trans Woman"
+        },
+        "39": {
+          "resource": "gender_identity_transfeminine",
+          "label": "Transfeminine"
+        },
+        "40": {
+          "resource": "gender_identity_transgender",
+          "label": "Transgender"
+        },
+        "41": {
+          "resource": "gender_identity_transgender_female",
+          "label": "Transgender Female"
+        },
+        "42": {
+          "resource": "gender_identity_transgender_male",
+          "label": "Transgender Male"
+        },
+        "43": {
+          "resource": "gender_identity_transgender_man",
+          "label": "Transgender Man"
+        },
+        "44": {
+          "resource": "gender_identity_transgender_person",
+          "label": "Transgender Person"
+        },
+        "45": {
+          "resource": "gender_identity_transgender_woman",
+          "label": "Transgender Woman"
+        },
+        "46": {
+          "resource": "gender_identity_transmasculine",
+          "label": "Transmasculine"
+        },
+        "47": {
+          "resource": "gender_identity_transsexual",
+          "label": "Transsexual"
+        },
+        "48": {
+          "resource": "gender_identity_transsexual_female",
+          "label": "Transsexual Female"
+        },
+        "49": {
+          "resource": "gender_identity_transsexual_male",
+          "label": "Transsexual Male"
+        },
+        "50": {
+          "resource": "gender_identity_transsexual_man",
+          "label": "Transsexual Man"
+        },
+        "51": {
+          "resource": "gender_identity_transsexual_person",
+          "label": "Transsexual Person"
+        },
+        "52": {
+          "resource": "gender_identity_transsexual_woman",
+          "label": "Transsexual Woman"
+        },
+        "53": {
+          "resource": "gender_identity_two_spirit",
+          "label": "Two-Spirit"
+        },
+        "54": {
+          "resource": "gender_woman",
+          "label": "Woman"
+        },
+        "55": {
+          "resource": "gender_identity_hijra",
+          "label": "Hijra"
+        },
+        "56": {
+          "resource": "gender_identity_agender",
+          "label": "Agender"
+        },
+        "57": {
+          "resource": "gender_identity_femme",
+          "label": "Femme"
+        },
+        "58": {
+          "resource": "gender_identity_masc",
+          "label": "Masc"
+        },
+        "59": {
+          "resource": "gender_identity_non_binary_man",
+          "label": "Non-binary Man"
+        },
+        "60": {
+          "resource": "gender_identity_non_binary_woman",
+          "label": "Non-binary Woman"
+        },
+        "61": {
+          "resource": "gender_identity_non_binary_transfeminine",
+          "label": "Non-binary Transfeminine"
+        },
+        "62": {
+          "resource": "gender_identity_non_binary_transmasculine",
+          "label": "Non-binary Transmasculine"
+        },
+        "63": {
+          "resource": "gender_identity_intersex_non_binary",
+          "label": "Intersex Non-binary"
+        }
+      },
+      "Pronouns": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "pronoun_she",
+          "label": "she"
+        },
+        "2": {
+          "resource": "pronoun_her",
+          "label": "her"
+        },
+        "3": {
+          "resource": "pronoun_hers",
+          "label": "hers"
+        },
+        "4": {
+          "resource": "pronoun_he",
+          "label": "he"
+        },
+        "5": {
+          "resource": "pronoun_him",
+          "label": "him"
+        },
+        "6": {
+          "resource": "pronoun_his",
+          "label": "his"
+        },
+        "7": {
+          "resource": "pronoun_they",
+          "label": "they"
+        },
+        "8": {
+          "resource": "pronoun_them",
+          "label": "them"
+        },
+        "9": {
+          "resource": "pronoun_theirs",
+          "label": "theirs"
+        },
+        "10": {
+          "resource": "pronoun_ve",
+          "label": "ve"
+        },
+        "11": {
+          "resource": "pronoun_ver",
+          "label": "ver"
+        },
+        "12": {
+          "resource": "pronoun_vis",
+          "label": "vis"
+        },
+        "13": {
+          "resource": "pronoun_ze",
+          "label": "ze"
+        },
+        "14": {
+          "resource": "pronoun_hir",
+          "label": "hir"
+        },
+        "15": {
+          "resource": "pronoun_hirs",
+          "label": "hirs"
+        },
+        "16": {
+          "resource": "pronoun_sie",
+          "label": "sie"
+        },
+        "17": {
+          "resource": "pronoun_ihr",
+          "label": "ihr"
+        },
+        "18": {
+          "resource": "pronoun_ihre",
+          "label": "ihre"
+        },
+        "19": {
+          "resource": "pronoun_er",
+          "label": "er"
+        },
+        "20": {
+          "resource": "pronoun_ihm",
+          "label": "ihm"
+        },
+        "21": {
+          "resource": "pronoun_sein",
+          "label": "sein"
+        },
+        "22": {
+          "resource": "pronoun_ihnen",
+          "label": "ihnen"
+        },
+        "23": {
+          "resource": "pronoun_ihrs",
+          "label": "ihrs"
+        },
+        "24": {
+          "resource": "pronoun_xihr",
+          "label": "xihr"
+        },
+        "25": {
+          "resource": "pronoun_xihre",
+          "label": "xihre"
+        },
+        "26": {
+          "resource": "pronoun_xein",
+          "label": "xein"
+        },
+        "27": {
+          "resource": "pronoun_sier",
+          "label": "sier"
+        },
+        "28": {
+          "resource": "pronoun_xier",
+          "label": "xier"
+        },
+        "29": {
+          "resource": "pronoun_xiere",
+          "label": "xiere"
+        },
+        "30": {
+          "resource": "pronoun_seine",
+          "label": "seine"
+        },
+        "31": {
+          "resource": "pronoun_xeine",
+          "label": "xeine"
+        },
+        "32": {
+          "resource": "pronoun_hon",
+          "label": "hon"
+        },
+        "33": {
+          "resource": "pronoun_henne",
+          "label": "henne"
+        },
+        "34": {
+          "resource": "pronoun_hennes",
+          "label": "hennes"
+        },
+        "35": {
+          "resource": "pronoun_han",
+          "label": "han"
+        },
+        "36": {
+          "resource": "pronoun_honom",
+          "label": "honom"
+        },
+        "37": {
+          "resource": "pronoun_hans",
+          "label": "hans"
+        },
+        "38": {
+          "resource": "pronoun_de",
+          "label": "de"
+        },
+        "39": {
+          "resource": "pronoun_dem",
+          "label": "dem"
+        },
+        "40": {
+          "resource": "pronoun_deras",
+          "label": "deras"
+        },
+        "41": {
+          "resource": "pronoun_hen",
+          "label": "hen"
+        },
+        "42": {
+          "resource": "pronoun_hens",
+          "label": "hens"
+        },
+        "43": {
+          "resource": "pronoun_en",
+          "label": "en"
+        },
+        "44": {
+          "resource": "pronoun_henom",
+          "label": "henom"
+        },
+        "45": {
+          "resource": "pronoun_henoms",
+          "label": "henoms"
+        },
+        "46": {
+          "resource": "pronoun_elle",
+          "label": "elle"
+        },
+        "47": {
+          "resource": "pronoun_il",
+          "label": "il"
+        },
+        "48": {
+          "resource": "pronoun_lui",
+          "label": "lui"
+        },
+        "49": {
+          "resource": "pronoun_iel",
+          "label": "iel"
+        },
+        "50": {
+          "resource": "pronoun_elleux",
+          "label": "elleux"
+        },
+        "51": {
+          "resource": "pronoun_ael",
+          "label": "ael"
+        },
+        "52": {
+          "resource": "pronoun_aelle",
+          "label": "aelle"
+        },
+        "53": {
+          "resource": "pronoun_ol",
+          "label": "ol"
+        },
+        "54": {
+          "resource": "pronoun_lo",
+          "label": "lo"
+        },
+        "55": {
+          "resource": "pronoun_ul",
+          "label": "ul"
+        },
+        "56": {
+          "resource": "pronoun_lu",
+          "label": "lu"
+        },
+        "57": {
+          "resource": "pronoun_al",
+          "label": "al"
+        },
+        "58": {
+          "resource": "pronoun_lan",
+          "label": "lan"
+        },
+        "59": {
+          "resource": "pronoun_aem",
+          "label": "aem"
+        },
+        "60": {
+          "resource": "pronoun_ae",
+          "label": "ae"
+        },
+        "61": {
+          "resource": "pronoun_ille",
+          "label": "ille"
+        },
+        "62": {
+          "resource": "pronoun_ex",
+          "label": "ex"
+        },
+        "63": {
+          "resource": "pronoun_exe",
+          "label": "exe"
+        },
+        "64": {
+          "resource": "pronoun_lei",
+          "label": "lei"
+        },
+        "65": {
+          "resource": "pronoun_la",
+          "label": "la"
+        },
+        "66": {
+          "resource": "pronoun_le",
+          "label": "le"
+        },
+        "67": {
+          "resource": "pronoun_lu",
+          "label": "lu"
+        },
+        "68": {
+          "resource": "pronoun_lo",
+          "label": "lo"
+        },
+        "69": {
+          "resource": "pronoun_gli",
+          "label": "gli"
+        },
+        "70": {
+          "resource": "pronoun_loro",
+          "label": "loro"
+        },
+        "71": {
+          "resource": "pronoun_l\u0259i",
+          "label": "l\u0259i"
+        },
+        "72": {
+          "resource": "pronoun_l\u0259",
+          "label": "l\u0259"
+        },
+        "73": {
+          "resource": "pronoun_ella",
+          "label": "ella"
+        },
+        "74": {
+          "resource": "pronoun_la",
+          "label": "la"
+        },
+        "75": {
+          "resource": "pronoun_\u00e9l",
+          "label": "\u00e9l"
+        },
+        "76": {
+          "resource": "pronoun_lo",
+          "label": "lo"
+        },
+        "77": {
+          "resource": "pronoun_ellxs",
+          "label": "ellxs"
+        },
+        "78": {
+          "resource": "pronoun_lxs",
+          "label": "lxs"
+        },
+        "79": {
+          "resource": "pronoun_elle",
+          "label": "elle"
+        },
+        "80": {
+          "resource": "pronoun_elles",
+          "label": "elles"
+        },
+        "81": {
+          "resource": "pronoun_hun",
+          "label": "hun"
+        },
+        "82": {
+          "resource": "pronoun_hende",
+          "label": "hende"
+        },
+        "83": {
+          "resource": "pronoun_hendes",
+          "label": "hendes"
+        },
+        "84": {
+          "resource": "pronoun_han",
+          "label": "han"
+        },
+        "85": {
+          "resource": "pronoun_ham",
+          "label": "ham"
+        },
+        "86": {
+          "resource": "pronoun_hans",
+          "label": "hans"
+        },
+        "87": {
+          "resource": "pronoun_de",
+          "label": "de"
+        },
+        "88": {
+          "resource": "pronoun_dem",
+          "label": "dem"
+        },
+        "89": {
+          "resource": "pronoun_deres",
+          "label": "deres"
+        },
+        "90": {
+          "resource": "pronoun_hen",
+          "label": "hen"
+        },
+        "91": {
+          "resource": "pronoun_hens",
+          "label": "hens"
+        },
+        "92": {
+          "resource": "pronoun_h\u00f8n",
+          "label": "h\u00f8n"
+        },
+        "93": {
+          "resource": "pronoun_h\u00f8ns",
+          "label": "h\u00f8ns"
+        },
+        "94": {
+          "resource": "pronoun_zij",
+          "label": "zij"
+        },
+        "95": {
+          "resource": "pronoun_har",
+          "label": "har"
+        },
+        "96": {
+          "resource": "pronoun_hij",
+          "label": "hij"
+        },
+        "97": {
+          "resource": "pronoun_hem",
+          "label": "hem"
+        },
+        "98": {
+          "resource": "pronoun_zijn",
+          "label": "zijn"
+        },
+        "99": {
+          "resource": "pronoun_hen",
+          "label": "hen"
+        },
+        "100": {
+          "resource": "pronoun_hun",
+          "label": "hun"
+        },
+        "101": {
+          "resource": "pronoun_die",
+          "label": "die"
+        },
+        "102": {
+          "resource": "pronoun_diens",
+          "label": "diens"
+        },
+        "103": {
+          "resource": "pronoun_ze",
+          "label": "ze"
+        },
+        "104": {
+          "resource": "pronoun_h\u00e4n",
+          "label": "h\u00e4n"
+        },
+        "105": {
+          "resource": "pronoun_h\u00e4nt\u00e4",
+          "label": "h\u00e4nt\u00e4"
+        },
+        "106": {
+          "resource": "pronoun_h\u00e4net",
+          "label": "h\u00e4net"
+        },
+        "107": {
+          "resource": "pronoun_h\u00e4nen",
+          "label": "h\u00e4nen"
+        },
+        "108": {
+          "resource": "pronoun_he",
+          "label": "he"
+        },
+        "109": {
+          "resource": "pronoun_heit\u00e4",
+          "label": "heit\u00e4"
+        },
+        "110": {
+          "resource": "pronoun_heit\u00e4t",
+          "label": "heit\u00e4t"
+        },
+        "111": {
+          "resource": "pronoun_heid\u00e4n",
+          "label": "heid\u00e4n"
+        },
+        "112": {
+          "resource": "pronoun_hun",
+          "label": "hun"
+        },
+        "113": {
+          "resource": "pronoun_henne",
+          "label": "henne"
+        },
+        "114": {
+          "resource": "pronoun_hennes",
+          "label": "hennes"
+        },
+        "115": {
+          "resource": "pronoun_han",
+          "label": "han"
+        },
+        "116": {
+          "resource": "pronoun_ham",
+          "label": "ham"
+        },
+        "117": {
+          "resource": "pronoun_hans",
+          "label": "hans"
+        },
+        "118": {
+          "resource": "pronoun_de",
+          "label": "de"
+        },
+        "119": {
+          "resource": "pronoun_dem",
+          "label": "dem"
+        },
+        "120": {
+          "resource": "pronoun_deres",
+          "label": "deres"
+        },
+        "121": {
+          "resource": "pronoun_le",
+          "label": "le"
+        },
+        "122": {
+          "resource": "pronoun_ae",
+          "label": "ae"
+        },
+        "123": {
+          "resource": "pronoun_aer",
+          "label": "aer"
+        },
+        "124": {
+          "resource": "pronoun_aers",
+          "label": "aers"
+        },
+        "125": {
+          "resource": "pronoun_ey",
+          "label": "ey"
+        },
+        "126": {
+          "resource": "pronoun_em",
+          "label": "em"
+        },
+        "127": {
+          "resource": "pronoun_eirs",
+          "label": "eirs"
+        },
+        "128": {
+          "resource": "pronoun_fae",
+          "label": "fae"
+        },
+        "129": {
+          "resource": "pronoun_faer",
+          "label": "faer"
+        },
+        "130": {
+          "resource": "pronoun_faers",
+          "label": "faers"
+        },
+        "131": {
+          "resource": "pronoun_xe",
+          "label": "xe"
+        },
+        "132": {
+          "resource": "pronoun_xem",
+          "label": "xem"
+        },
+        "133": {
+          "resource": "pronoun_xyrs",
+          "label": "xyrs"
+        },
+        "134": {
+          "resource": "pronoun_zir",
+          "label": "zir"
+        },
+        "135": {
+          "resource": "pronoun_zirs",
+          "label": "zirs"
+        },
+        "136": {
+          "resource": "pronoun_ela",
+          "label": "ela"
+        },
+        "137": {
+          "resource": "pronoun_lhe",
+          "label": "lhe"
+        },
+        "138": {
+          "resource": "pronoun_la",
+          "label": "la"
+        },
+        "139": {
+          "resource": "pronoun_a",
+          "label": "a"
+        },
+        "140": {
+          "resource": "pronoun_dela",
+          "label": "dela"
+        },
+        "141": {
+          "resource": "pronoun_ele",
+          "label": "ele"
+        },
+        "142": {
+          "resource": "pronoun_lo",
+          "label": "lo"
+        },
+        "143": {
+          "resource": "pronoun_o",
+          "label": "o"
+        },
+        "144": {
+          "resource": "pronoun_dele",
+          "label": "dele"
+        },
+        "145": {
+          "resource": "pronoun_eles",
+          "label": "eles"
+        },
+        "146": {
+          "resource": "pronoun_elas",
+          "label": "elas"
+        },
+        "147": {
+          "resource": "pronoun_deles",
+          "label": "deles"
+        },
+        "148": {
+          "resource": "pronoun_delas",
+          "label": "delas"
+        },
+        "149": {
+          "resource": "pronoun_elu",
+          "label": "elu"
+        },
+        "150": {
+          "resource": "pronoun_delu",
+          "label": "delu"
+        }
+      },
+      "SexualOrientations": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "sexual_orientation_straight",
+          "label": "Straight"
+        },
+        "2": {
+          "resource": "sexual_orientation_gay",
+          "label": "Gay"
+        },
+        "3": {
+          "resource": "sexual_orientation_lesbian",
+          "label": "Lesbian"
+        },
+        "4": {
+          "resource": "sexual_orientation_bisexual",
+          "label": "Bisexual"
+        },
+        "5": {
+          "resource": "sexual_orientation_allosexual",
+          "label": "Allosexual"
+        },
+        "6": {
+          "resource": "sexual_orientation_androsexual",
+          "label": "Androsexual"
+        },
+        "7": {
+          "resource": "sexual_orientation_asexual",
+          "label": "Asexual"
+        },
+        "8": {
+          "resource": "sexual_orientation_autosexual",
+          "label": "Autosexual"
+        },
+        "9": {
+          "resource": "sexual_orientation_bicurious",
+          "label": "Bicurious"
+        },
+        "10": {
+          "resource": "sexual_orientation_demisexual",
+          "label": "Demisexual"
+        },
+        "11": {
+          "resource": "sexual_orientation_fluid",
+          "label": "Fluid"
+        },
+        "12": {
+          "resource": "sexual_orientation_graysexual",
+          "label": "Graysexual"
+        },
+        "13": {
+          "resource": "sexual_orientation_gynesexual",
+          "label": "Gynesexual"
+        },
+        "14": {
+          "resource": "sexual_orientation_monosexual",
+          "label": "Monosexual"
+        },
+        "15": {
+          "resource": "sexual_orientation_omnisexual",
+          "label": "Omnisexual"
+        },
+        "16": {
+          "resource": "sexual_orientation_pansexual",
+          "label": "Pansexual"
+        },
+        "17": {
+          "resource": "sexual_orientation_polysexual",
+          "label": "Polysexual"
+        },
+        "18": {
+          "resource": "sexual_orientation_queer",
+          "label": "Queer"
+        },
+        "19": {
+          "resource": "sexual_orientation_questioning",
+          "label": "Questioning"
+        },
+        "20": {
+          "resource": "sexual_orientation_skoliosexual",
+          "label": "Skoliosexual"
+        },
+        "21": {
+          "resource": "sexual_orientation_spectrasexual",
+          "label": "Spectrasexual"
+        },
+        "22": {
+          "resource": "sexual_orientation_t4t",
+          "label": "T4T"
+        },
+        "23": {
+          "resource": "sexual_orientation_sapphic",
+          "label": "Sapphic"
+        }
+      },
+      "Ethnicities": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "native_american",
+          "label": "Native American"
+        },
+        "2": {
+          "resource": "black_african_descent",
+          "label": "Black/African Descent"
+        },
+        "3": {
+          "resource": "east_asian",
+          "label": "East Asian"
+        },
+        "4": {
+          "resource": "hispanic_latino",
+          "label": "Hispanic/Latino"
+        },
+        "5": {
+          "resource": "middle_eastern",
+          "label": "Middle Eastern"
+        },
+        "6": {
+          "resource": "pacific_islander",
+          "label": "Pacific Islander"
+        },
+        "7": {
+          "resource": "south_asian",
+          "label": "South Asian"
+        },
+        "8": {
+          "resource": "white_caucasian",
+          "label": "White/Caucasian"
+        },
+        "9": {
+          "resource": "other",
+          "label": "Other"
+        },
+        "10": {
+          "resource": "southeast_asian",
+          "label": "Southeast Asian"
+        }
+      },
+      "Children": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "children_dont_have_children",
+          "label": "Don't have children"
+        },
+        "2": {
+          "resource": "children_have_children",
+          "label": "Have children"
+        }
+      },
+      "FamilyPlans": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "family_plans_dont_want_children",
+          "label": "Don't want children"
+        },
+        "2": {
+          "resource": "family_plans_want_children",
+          "label": "Want children"
+        },
+        "3": {
+          "resource": "family_plans_open_to_children",
+          "label": "Open to children"
+        },
+        "4": {
+          "resource": "not_sure_yet",
+          "label": "Not sure yet"
+        }
+      },
+      "Pets": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "pets_dog",
+          "label": "Dog"
+        },
+        "2": {
+          "resource": "pets_cat",
+          "label": "Cat"
+        },
+        "3": {
+          "resource": "pets_bird",
+          "label": "Bird"
+        },
+        "4": {
+          "resource": "pets_fish",
+          "label": "Fish"
+        },
+        "5": {
+          "resource": "pets_reptile",
+          "label": "Reptile"
+        }
+      },
+      "ZodiacSign": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "zodiac_sign_aries",
+          "label": "Aries"
+        },
+        "2": {
+          "resource": "zodiac_sign_taurus",
+          "label": "Taurus"
+        },
+        "3": {
+          "resource": "zodiac_sign_gemini",
+          "label": "Gemini"
+        },
+        "4": {
+          "resource": "zodiac_sign_cancer",
+          "label": "Cancer"
+        },
+        "5": {
+          "resource": "zodiac_sign_leo",
+          "label": "Leo"
+        },
+        "6": {
+          "resource": "zodiac_sign_virgo",
+          "label": "Virgo"
+        },
+        "7": {
+          "resource": "zodiac_sign_libra",
+          "label": "Libra"
+        },
+        "8": {
+          "resource": "zodiac_sign_scorpio",
+          "label": "Scorpio"
+        },
+        "9": {
+          "resource": "zodiac_sign_sagittarius",
+          "label": "Sagittarius"
+        },
+        "10": {
+          "resource": "zodiac_sign_capricorn",
+          "label": "Capricorn"
+        },
+        "11": {
+          "resource": "zodiac_sign_aquarius",
+          "label": "Aquarius"
+        },
+        "12": {
+          "resource": "zodiac_sign_pisces",
+          "label": "Pisces"
+        }
+      },
+      "Drinking": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "yes",
+          "label": "Yes"
+        },
+        "2": {
+          "resource": "onboarding_sometimes",
+          "label": "Sometimes"
+        },
+        "3": {
+          "resource": "no",
+          "label": "No"
+        }
+      },
+      "Smoking": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "yes",
+          "label": "Yes"
+        },
+        "2": {
+          "resource": "onboarding_sometimes",
+          "label": "Sometimes"
+        },
+        "3": {
+          "resource": "no",
+          "label": "No"
+        }
+      },
+      "Marijuana": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "yes",
+          "label": "Yes"
+        },
+        "2": {
+          "resource": "onboarding_sometimes",
+          "label": "Sometimes"
+        },
+        "3": {
+          "resource": "no",
+          "label": "No"
+        }
+      },
+      "Drugs": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "yes",
+          "label": "Yes"
+        },
+        "2": {
+          "resource": "onboarding_sometimes",
+          "label": "Sometimes"
+        },
+        "3": {
+          "resource": "no",
+          "label": "No"
+        }
+      },
+      "GenderPreferences": {
+        "0": {
+          "resource": "basics_gender_men",
+          "label": "Men"
+        },
+        "1": {
+          "resource": "basics_gender_women",
+          "label": "Women"
+        },
+        "2": {
+          "resource": "basics_gender_everyone",
+          "label": "Everyone"
+        },
+        "3": {
+          "resource": "non_binary_people",
+          "label": "Nonbinary people"
+        }
+      },
+      "LanguagesSpoken": {
+        "1": {
+          "resource": "languages_spoken_afr",
+          "label": "Afrikaans"
+        },
+        "2": {
+          "resource": "languages_spoken_sqi",
+          "label": "Albanian"
+        },
+        "3": {
+          "resource": "languages_spoken_amh",
+          "label": "Amharic"
+        },
+        "4": {
+          "resource": "languages_spoken_ara",
+          "label": "Arabic"
+        },
+        "5": {
+          "resource": "languages_spoken_hye",
+          "label": "Armenian"
+        },
+        "6": {
+          "resource": "languages_spoken_asm",
+          "label": "Assamese"
+        },
+        "7": {
+          "resource": "languages_spoken_aym",
+          "label": "Aymara"
+        },
+        "8": {
+          "resource": "languages_spoken_aze",
+          "label": "Azerbaijani"
+        },
+        "9": {
+          "resource": "languages_spoken_bam",
+          "label": "Bambara"
+        },
+        "10": {
+          "resource": "languages_spoken_eus",
+          "label": "Basque"
+        },
+        "11": {
+          "resource": "languages_spoken_bel",
+          "label": "Belarusian"
+        },
+        "12": {
+          "resource": "languages_spoken_ben",
+          "label": "Bengali"
+        },
+        "13": {
+          "resource": "languages_spoken_bho",
+          "label": "Bhojpuri"
+        },
+        "14": {
+          "resource": "languages_spoken_bos",
+          "label": "Bosnian"
+        },
+        "15": {
+          "resource": "languages_spoken_bul",
+          "label": "Bulgarian"
+        },
+        "16": {
+          "resource": "languages_spoken_cat",
+          "label": "Catalan"
+        },
+        "17": {
+          "resource": "languages_spoken_ceb",
+          "label": "Cebuano"
+        },
+        "18": {
+          "resource": "languages_spoken_nya",
+          "label": "Chichewa"
+        },
+        "19": {
+          "resource": "languages_spoken_cos",
+          "label": "Corsican"
+        },
+        "20": {
+          "resource": "languages_spoken_hrv",
+          "label": "Croatian"
+        },
+        "21": {
+          "resource": "languages_spoken_ces",
+          "label": "Czech"
+        },
+        "22": {
+          "resource": "languages_spoken_dan",
+          "label": "Danish"
+        },
+        "23": {
+          "resource": "languages_spoken_div",
+          "label": "Dhivehi"
+        },
+        "24": {
+          "resource": "languages_spoken_doi",
+          "label": "Dogri"
+        },
+        "25": {
+          "resource": "languages_spoken_nld",
+          "label": "Dutch"
+        },
+        "26": {
+          "resource": "languages_spoken_eng",
+          "label": "English"
+        },
+        "27": {
+          "resource": "languages_spoken_epo",
+          "label": "Esperanto"
+        },
+        "28": {
+          "resource": "languages_spoken_est",
+          "label": "Estonian"
+        },
+        "29": {
+          "resource": "languages_spoken_ewe",
+          "label": "Ewe"
+        },
+        "30": {
+          "resource": "languages_spoken_fil",
+          "label": "Filipino"
+        },
+        "31": {
+          "resource": "languages_spoken_fin",
+          "label": "Finnish"
+        },
+        "32": {
+          "resource": "languages_spoken_fra",
+          "label": "French"
+        },
+        "33": {
+          "resource": "languages_spoken_fry",
+          "label": "Frisian"
+        },
+        "34": {
+          "resource": "languages_spoken_glg",
+          "label": "Galician"
+        },
+        "35": {
+          "resource": "languages_spoken_kat",
+          "label": "Georgian"
+        },
+        "36": {
+          "resource": "languages_spoken_deu",
+          "label": "German"
+        },
+        "37": {
+          "resource": "languages_spoken_ell",
+          "label": "Greek"
+        },
+        "38": {
+          "resource": "languages_spoken_grn",
+          "label": "Guarani"
+        },
+        "39": {
+          "resource": "languages_spoken_guj",
+          "label": "Gujarati"
+        },
+        "40": {
+          "resource": "languages_spoken_hat",
+          "label": "Haitian Creole"
+        },
+        "41": {
+          "resource": "languages_spoken_hau",
+          "label": "Hausa"
+        },
+        "42": {
+          "resource": "languages_spoken_haw",
+          "label": "Hawaiian"
+        },
+        "43": {
+          "resource": "languages_spoken_heb",
+          "label": "Hebrew"
+        },
+        "44": {
+          "resource": "languages_spoken_hin",
+          "label": "Hindi"
+        },
+        "45": {
+          "resource": "languages_spoken_hmn",
+          "label": "Hmong"
+        },
+        "46": {
+          "resource": "languages_spoken_hun",
+          "label": "Hungarian"
+        },
+        "47": {
+          "resource": "languages_spoken_isl",
+          "label": "Icelandic"
+        },
+        "48": {
+          "resource": "languages_spoken_ibo",
+          "label": "Igbo"
+        },
+        "49": {
+          "resource": "languages_spoken_ilo",
+          "label": "Ilocano"
+        },
+        "50": {
+          "resource": "languages_spoken_ind",
+          "label": "Indonesian"
+        },
+        "51": {
+          "resource": "languages_spoken_gle",
+          "label": "Irish"
+        },
+        "52": {
+          "resource": "languages_spoken_ita",
+          "label": "Italian"
+        },
+        "53": {
+          "resource": "languages_spoken_jpn",
+          "label": "Japanese"
+        },
+        "54": {
+          "resource": "languages_spoken_jav",
+          "label": "Javanese"
+        },
+        "55": {
+          "resource": "languages_spoken_kan",
+          "label": "Kannada"
+        },
+        "56": {
+          "resource": "languages_spoken_kaz",
+          "label": "Kazakh"
+        },
+        "57": {
+          "resource": "languages_spoken_khm",
+          "label": "Khmer"
+        },
+        "58": {
+          "resource": "languages_spoken_kin",
+          "label": "Kinyarwanda"
+        },
+        "59": {
+          "resource": "languages_spoken_kok",
+          "label": "Konkani"
+        },
+        "60": {
+          "resource": "languages_spoken_kor",
+          "label": "Korean"
+        },
+        "61": {
+          "resource": "languages_spoken_kri",
+          "label": "Krio"
+        },
+        "62": {
+          "resource": "languages_spoken_kur",
+          "label": "Kurdish"
+        },
+        "63": {
+          "resource": "languages_spoken_kir",
+          "label": "Kyrgyz"
+        },
+        "64": {
+          "resource": "languages_spoken_lao",
+          "label": "Lao"
+        },
+        "65": {
+          "resource": "languages_spoken_lat",
+          "label": "Latin"
+        },
+        "66": {
+          "resource": "languages_spoken_lav",
+          "label": "Latvian"
+        },
+        "67": {
+          "resource": "languages_spoken_lin",
+          "label": "Lingala"
+        },
+        "68": {
+          "resource": "languages_spoken_lit",
+          "label": "Lithuanian"
+        },
+        "69": {
+          "resource": "languages_spoken_lug",
+          "label": "Luganda"
+        },
+        "70": {
+          "resource": "languages_spoken_ltz",
+          "label": "Luxembourgish"
+        },
+        "71": {
+          "resource": "languages_spoken_mkd",
+          "label": "Macedonian"
+        },
+        "72": {
+          "resource": "languages_spoken_mai",
+          "label": "Maithili"
+        },
+        "73": {
+          "resource": "languages_spoken_mlg",
+          "label": "Malagasy"
+        },
+        "74": {
+          "resource": "languages_spoken_msa",
+          "label": "Malay"
+        },
+        "75": {
+          "resource": "languages_spoken_mal",
+          "label": "Malayalam"
+        },
+        "76": {
+          "resource": "languages_spoken_mlt",
+          "label": "Maltese"
+        },
+        "77": {
+          "resource": "languages_spoken_cmn",
+          "label": "Mandarin Chinese"
+        },
+        "78": {
+          "resource": "languages_spoken_mri",
+          "label": "Maori"
+        },
+        "79": {
+          "resource": "languages_spoken_mar",
+          "label": "Marathi"
+        },
+        "80": {
+          "resource": "languages_spoken_mni",
+          "label": "Meiteilon (Manipuri)"
+        },
+        "81": {
+          "resource": "languages_spoken_lus",
+          "label": "Mizo"
+        },
+        "82": {
+          "resource": "languages_spoken_mon",
+          "label": "Mongolian"
+        },
+        "83": {
+          "resource": "languages_spoken_mya",
+          "label": "Myanmar (Burmese)"
+        },
+        "84": {
+          "resource": "languages_spoken_nep",
+          "label": "Nepali"
+        },
+        "85": {
+          "resource": "languages_spoken_nor",
+          "label": "Norwegian"
+        },
+        "86": {
+          "resource": "languages_spoken_ori",
+          "label": "Odia (Oriya)"
+        },
+        "87": {
+          "resource": "languages_spoken_orm",
+          "label": "Oromo"
+        },
+        "88": {
+          "resource": "languages_spoken_pus",
+          "label": "Pashto"
+        },
+        "89": {
+          "resource": "languages_spoken_fas",
+          "label": "Persian"
+        },
+        "90": {
+          "resource": "languages_spoken_pol",
+          "label": "Polish"
+        },
+        "91": {
+          "resource": "languages_spoken_por",
+          "label": "Portuguese"
+        },
+        "92": {
+          "resource": "languages_spoken_pan",
+          "label": "Punjabi"
+        },
+        "93": {
+          "resource": "languages_spoken_que",
+          "label": "Quechua"
+        },
+        "94": {
+          "resource": "languages_spoken_ron",
+          "label": "Romanian"
+        },
+        "95": {
+          "resource": "languages_spoken_rus",
+          "label": "Russian"
+        },
+        "96": {
+          "resource": "languages_spoken_smo",
+          "label": "Samoan"
+        },
+        "97": {
+          "resource": "languages_spoken_san",
+          "label": "Sanskrit"
+        },
+        "98": {
+          "resource": "languages_spoken_gla",
+          "label": "Scots Gaelic"
+        },
+        "99": {
+          "resource": "languages_spoken_nso",
+          "label": "Sepedi"
+        },
+        "100": {
+          "resource": "languages_spoken_srp",
+          "label": "Serbian"
+        },
+        "101": {
+          "resource": "languages_spoken_sot",
+          "label": "Sesotho"
+        },
+        "102": {
+          "resource": "languages_spoken_sna",
+          "label": "Shona"
+        },
+        "103": {
+          "resource": "languages_spoken_snd",
+          "label": "Sindhi"
+        },
+        "104": {
+          "resource": "languages_spoken_sin",
+          "label": "Sinhala"
+        },
+        "105": {
+          "resource": "languages_spoken_slk",
+          "label": "Slovak"
+        },
+        "106": {
+          "resource": "languages_spoken_slv",
+          "label": "Slovenian"
+        },
+        "107": {
+          "resource": "languages_spoken_som",
+          "label": "Somali"
+        },
+        "108": {
+          "resource": "languages_spoken_spa",
+          "label": "Spanish"
+        },
+        "109": {
+          "resource": "languages_spoken_sun",
+          "label": "Sundanese"
+        },
+        "110": {
+          "resource": "languages_spoken_swa",
+          "label": "Swahili"
+        },
+        "111": {
+          "resource": "languages_spoken_swe",
+          "label": "Swedish"
+        },
+        "112": {
+          "resource": "languages_spoken_tgk",
+          "label": "Tajik"
+        },
+        "113": {
+          "resource": "languages_spoken_tam",
+          "label": "Tamil"
+        },
+        "114": {
+          "resource": "languages_spoken_tat",
+          "label": "Tatar"
+        },
+        "115": {
+          "resource": "languages_spoken_tel",
+          "label": "Telugu"
+        },
+        "116": {
+          "resource": "languages_spoken_tha",
+          "label": "Thai"
+        },
+        "117": {
+          "resource": "languages_spoken_tir",
+          "label": "Tigrinya"
+        },
+        "118": {
+          "resource": "languages_spoken_tso",
+          "label": "Tsonga"
+        },
+        "119": {
+          "resource": "languages_spoken_tur",
+          "label": "Turkish"
+        },
+        "120": {
+          "resource": "languages_spoken_tuk",
+          "label": "Turkmen"
+        },
+        "121": {
+          "resource": "languages_spoken_twi",
+          "label": "Twi"
+        },
+        "122": {
+          "resource": "languages_spoken_ukr",
+          "label": "Ukrainian"
+        },
+        "123": {
+          "resource": "languages_spoken_urd",
+          "label": "Urdu"
+        },
+        "124": {
+          "resource": "languages_spoken_uig",
+          "label": "Uyghur"
+        },
+        "125": {
+          "resource": "languages_spoken_uzb",
+          "label": "Uzbek"
+        },
+        "126": {
+          "resource": "languages_spoken_vie",
+          "label": "Vietnamese"
+        },
+        "127": {
+          "resource": "languages_spoken_cym",
+          "label": "Welsh"
+        },
+        "128": {
+          "resource": "languages_spoken_xho",
+          "label": "Xhosa"
+        },
+        "129": {
+          "resource": "languages_spoken_yid",
+          "label": "Yiddish"
+        },
+        "130": {
+          "resource": "languages_spoken_yor",
+          "label": "Yoruba"
+        },
+        "131": {
+          "resource": "languages_spoken_yue",
+          "label": "Yue Chinese (Cantonese)"
+        },
+        "132": {
+          "resource": "languages_spoken_zul",
+          "label": "Zulu"
+        },
+        "133": {
+          "resource": "languages_spoken_american_sign_language",
+          "label": "American Sign Language"
+        },
+        "134": {
+          "resource": "languages_spoken_black_american_sign_language",
+          "label": "Black American Sign Language"
+        },
+        "135": {
+          "resource": "languages_spoken_british_sign_language",
+          "label": "British Sign Language"
+        },
+        "136": {
+          "resource": "languages_spoken_auslan",
+          "label": "Auslan"
+        },
+        "137": {
+          "resource": "languages_spoken_austrian_sign_language",
+          "label": "Austrian Sign Language"
+        },
+        "138": {
+          "resource": "languages_spoken_german_sign_language",
+          "label": "German Sign Language"
+        },
+        "139": {
+          "resource": "languages_spoken_swiss_german_sign_language",
+          "label": "Swiss-German Sign Language"
+        },
+        "140": {
+          "resource": "languages_spoken_swedish_sign_language",
+          "label": "Swedish Sign Language"
+        },
+        "141": {
+          "resource": "languages_spoken_french_sign_language",
+          "label": "French Sign Language"
+        },
+        "142": {
+          "resource": "languages_spoken_spanish_sign_language",
+          "label": "Spanish Sign Language"
+        },
+        "143": {
+          "resource": "languages_spoken_italian_sign_language",
+          "label": "Italian Sign Language"
+        },
+        "144": {
+          "resource": "languages_spoken_klingon",
+          "label": "Klingon"
+        }
+      }
+    }
+  },
+  "10.12.0": {
+    "source_sha256": {
+      "ie1.java": "5f7e160320eaddad4fd7e9912103d41df54d65a44e92beeca9919cb653e33f8e",
+      "he1.java": "c0aaaedea5eda9a2e89d9042cceeb2d2b27e32553a7705c1463cac8ed6342ace",
+      "android-10.12-resources.txt": "6b63c062ba90fa4c34798d10472eb29f707f5b53ec4cf86e70f1d2b451200b57",
+      "p8a.java": "11de5ba551a881a146fb51fb8f4ed8fac55e0ff14a7919e5d6ed66faacc73466"
+    },
+    "profile_label_mappings": {
+      "EducationAttained": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "education_attained_high_school",
+          "label": "High school"
+        },
+        "2": {
+          "resource": "education_attained_undergraduate",
+          "label": "College degree"
+        },
+        "3": {
+          "resource": "education_attained_post_graduate",
+          "label": "Graduate degree"
+        }
+      },
+      "Religion": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "buddhist",
+          "label": "Buddhist"
+        },
+        "2": {
+          "resource": "catholic",
+          "label": "Catholic"
+        },
+        "3": {
+          "resource": "christian",
+          "label": "Christian"
+        },
+        "4": {
+          "resource": "hindu",
+          "label": "Hindu"
+        },
+        "5": {
+          "resource": "jewish",
+          "label": "Jewish"
+        },
+        "6": {
+          "resource": "muslim",
+          "label": "Muslim"
+        },
+        "7": {
+          "resource": "spiritual",
+          "label": "Spiritual"
+        },
+        "8": {
+          "resource": "agnostic",
+          "label": "Agnostic"
+        },
+        "9": {
+          "resource": "atheist",
+          "label": "Atheist"
+        },
+        "10": {
+          "resource": "other",
+          "label": "Other"
+        },
+        "11": {
+          "resource": "sikh",
+          "label": "Sikh"
+        }
+      },
+      "Politics": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "politics_liberal",
+          "label": "Liberal"
+        },
+        "2": {
+          "resource": "politics_moderate",
+          "label": "Moderate"
+        },
+        "3": {
+          "resource": "politics_conservative",
+          "label": "Conservative"
+        },
+        "4": {
+          "resource": "other",
+          "label": "Other"
+        },
+        "5": {
+          "resource": "not_political",
+          "label": "Not Political"
+        }
+      },
+      "DatingIntention": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "life_partner",
+          "label": "Life partner"
+        },
+        "2": {
+          "resource": "long_term",
+          "label": "Long-term relationship"
+        },
+        "3": {
+          "resource": "long_term_open_to_short_term",
+          "label": "Long-term relationship, open to short"
+        },
+        "4": {
+          "resource": "short_term_open_to_long_term",
+          "label": "Short-term relationship, open to long"
+        },
+        "5": {
+          "resource": "short_term",
+          "label": "Short-term relationship"
+        },
+        "6": {
+          "resource": "figuring_it_out",
+          "label": "Figuring out my dating goals"
+        }
+      },
+      "RelationshipType": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "monogamy",
+          "label": "Monogamy"
+        },
+        "2": {
+          "resource": "non_monogamy",
+          "label": "Non-monogamy"
+        },
+        "3": {
+          "resource": "figuring_out_my_relationship_type",
+          "label": "Figuring out my relationship type"
+        },
+        "4": {
+          "resource": "profile_relationshipTypeOptions_friendsFirst",
+          "label": "Friends first"
+        }
+      },
+      "Genders": {
+        "0": {
+          "resource": "gender_identity_man",
+          "label": "Man"
+        },
+        "1": {
+          "resource": "gender_woman",
+          "label": "Woman"
+        },
+        "2": {
+          "resource": "gender_identity_non_binary",
+          "label": "Nonbinary"
+        }
+      },
+      "GenderIdentities": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "gender_identity_androgyne",
+          "label": "Androgyne"
+        },
+        "2": {
+          "resource": "gender_identity_androgynous",
+          "label": "Androgynous"
+        },
+        "3": {
+          "resource": "gender_identity_bigender",
+          "label": "Bigender"
+        },
+        "4": {
+          "resource": "gender_identity_cisgender_man",
+          "label": "Cisgender Man"
+        },
+        "5": {
+          "resource": "gender_identity_cisgender_woman",
+          "label": "Cisgender Woman"
+        },
+        "6": {
+          "resource": "gender_identity_demiboy",
+          "label": "Demiboy"
+        },
+        "7": {
+          "resource": "gender_identity_demifemale",
+          "label": "Demifemale"
+        },
+        "8": {
+          "resource": "gender_identity_demigirl",
+          "label": "Demigirl"
+        },
+        "9": {
+          "resource": "gender_identity_demiguy",
+          "label": "Demiguy"
+        },
+        "10": {
+          "resource": "gender_identity_demimale",
+          "label": "Demimale"
+        },
+        "11": {
+          "resource": "gender_identity_demiman",
+          "label": "Demiman"
+        },
+        "12": {
+          "resource": "gender_identity_demiwoman",
+          "label": "Demiwoman"
+        },
+        "13": {
+          "resource": "Enbygender_identity_enby",
+          "label": "Enby"
+        },
+        "14": {
+          "resource": "gender_identity_female_to_male",
+          "label": "Female to Male"
+        },
+        "15": {
+          "resource": "gender_identity_gender_fluid",
+          "label": "Gender Fluid"
+        },
+        "16": {
+          "resource": "gender_identity_gender_questioning",
+          "label": "Gender Questioning"
+        },
+        "17": {
+          "resource": "gender_nonconforming",
+          "label": "Gender Nonconforming"
+        },
+        "18": {
+          "resource": "gender_identity_gender_questioning",
+          "label": "Gender Questioning"
+        },
+        "19": {
+          "resource": "gender_identity_gender_variant",
+          "label": "Gender Variant"
+        },
+        "20": {
+          "resource": "gender_identity_genderqueer",
+          "label": "Genderqueer"
+        },
+        "21": {
+          "resource": "gender_identity_intersex",
+          "label": "Intersex"
+        },
+        "22": {
+          "resource": "gender_identity_intersex_man",
+          "label": "Intersex Man"
+        },
+        "23": {
+          "resource": "gender_identity_intersex_person",
+          "label": "Intersex Person"
+        },
+        "24": {
+          "resource": "gender_identity_intersex_woman",
+          "label": "Intersex Woman"
+        },
+        "25": {
+          "resource": "gender_identity_male_to_female",
+          "label": "Male to Female"
+        },
+        "26": {
+          "resource": "gender_identity_man",
+          "label": "Man"
+        },
+        "27": {
+          "resource": "gender_identity_neither",
+          "label": "Neither"
+        },
+        "28": {
+          "resource": "gender_identity_neutrois",
+          "label": "Neutrois"
+        },
+        "29": {
+          "resource": "gender_identity_non_binary",
+          "label": "Nonbinary"
+        },
+        "30": {
+          "resource": "gender_identity_non_gendered",
+          "label": "Non-Gendered"
+        },
+        "31": {
+          "resource": "other",
+          "label": "Other"
+        },
+        "32": {
+          "resource": "gender_identity_pangender",
+          "label": "Pangender"
+        },
+        "33": {
+          "resource": "gender_identity_polygender",
+          "label": "Polygender"
+        },
+        "34": {
+          "resource": "gender_identity_third_gender",
+          "label": "Third Gender"
+        },
+        "35": {
+          "resource": "gender_identity_trans",
+          "label": "Trans"
+        },
+        "36": {
+          "resource": "gender_identity_trans_man",
+          "label": "Trans Man"
+        },
+        "37": {
+          "resource": "gender_identity_trans_person",
+          "label": "Trans Person"
+        },
+        "38": {
+          "resource": "gender_identity_trans_woman",
+          "label": "Trans Woman"
+        },
+        "39": {
+          "resource": "gender_identity_transfeminine",
+          "label": "Transfeminine"
+        },
+        "40": {
+          "resource": "gender_identity_transgender",
+          "label": "Transgender"
+        },
+        "41": {
+          "resource": "gender_identity_transgender_female",
+          "label": "Transgender Female"
+        },
+        "42": {
+          "resource": "gender_identity_transgender_male",
+          "label": "Transgender Male"
+        },
+        "43": {
+          "resource": "gender_identity_transgender_man",
+          "label": "Transgender Man"
+        },
+        "44": {
+          "resource": "gender_identity_transgender_person",
+          "label": "Transgender Person"
+        },
+        "45": {
+          "resource": "gender_identity_transgender_woman",
+          "label": "Transgender Woman"
+        },
+        "46": {
+          "resource": "gender_identity_transmasculine",
+          "label": "Transmasculine"
+        },
+        "47": {
+          "resource": "gender_identity_transsexual",
+          "label": "Transsexual"
+        },
+        "48": {
+          "resource": "gender_identity_transsexual_female",
+          "label": "Transsexual Female"
+        },
+        "49": {
+          "resource": "gender_identity_transsexual_male",
+          "label": "Transsexual Male"
+        },
+        "50": {
+          "resource": "gender_identity_transsexual_man",
+          "label": "Transsexual Man"
+        },
+        "51": {
+          "resource": "gender_identity_transsexual_person",
+          "label": "Transsexual Person"
+        },
+        "52": {
+          "resource": "gender_identity_transsexual_woman",
+          "label": "Transsexual Woman"
+        },
+        "53": {
+          "resource": "gender_identity_two_spirit",
+          "label": "Two-Spirit"
+        },
+        "54": {
+          "resource": "gender_woman",
+          "label": "Woman"
+        },
+        "55": {
+          "resource": "gender_identity_hijra",
+          "label": "Hijra"
+        },
+        "56": {
+          "resource": "gender_identity_agender",
+          "label": "Agender"
+        },
+        "57": {
+          "resource": "gender_identity_femme",
+          "label": "Femme"
+        },
+        "58": {
+          "resource": "gender_identity_masc",
+          "label": "Masc"
+        },
+        "59": {
+          "resource": "gender_identity_non_binary_man",
+          "label": "Non-binary Man"
+        },
+        "60": {
+          "resource": "gender_identity_non_binary_woman",
+          "label": "Non-binary Woman"
+        },
+        "61": {
+          "resource": "gender_identity_non_binary_transfeminine",
+          "label": "Non-binary Transfeminine"
+        },
+        "62": {
+          "resource": "gender_identity_non_binary_transmasculine",
+          "label": "Non-binary Transmasculine"
+        },
+        "63": {
+          "resource": "gender_identity_intersex_non_binary",
+          "label": "Intersex Non-binary"
+        }
+      },
+      "Pronouns": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "pronoun_she",
+          "label": "she"
+        },
+        "2": {
+          "resource": "pronoun_her",
+          "label": "her"
+        },
+        "3": {
+          "resource": "pronoun_hers",
+          "label": "hers"
+        },
+        "4": {
+          "resource": "pronoun_he",
+          "label": "he"
+        },
+        "5": {
+          "resource": "pronoun_him",
+          "label": "him"
+        },
+        "6": {
+          "resource": "pronoun_his",
+          "label": "his"
+        },
+        "7": {
+          "resource": "pronoun_they",
+          "label": "they"
+        },
+        "8": {
+          "resource": "pronoun_them",
+          "label": "them"
+        },
+        "9": {
+          "resource": "pronoun_theirs",
+          "label": "theirs"
+        },
+        "10": {
+          "resource": "pronoun_ve",
+          "label": "ve"
+        },
+        "11": {
+          "resource": "pronoun_ver",
+          "label": "ver"
+        },
+        "12": {
+          "resource": "pronoun_vis",
+          "label": "vis"
+        },
+        "13": {
+          "resource": "pronoun_ze",
+          "label": "ze"
+        },
+        "14": {
+          "resource": "pronoun_hir",
+          "label": "hir"
+        },
+        "15": {
+          "resource": "pronoun_hirs",
+          "label": "hirs"
+        },
+        "16": {
+          "resource": "pronoun_sie",
+          "label": "sie"
+        },
+        "17": {
+          "resource": "pronoun_ihr",
+          "label": "ihr"
+        },
+        "18": {
+          "resource": "pronoun_ihre",
+          "label": "ihre"
+        },
+        "19": {
+          "resource": "pronoun_er",
+          "label": "er"
+        },
+        "20": {
+          "resource": "pronoun_ihm",
+          "label": "ihm"
+        },
+        "21": {
+          "resource": "pronoun_sein",
+          "label": "sein"
+        },
+        "22": {
+          "resource": "pronoun_ihnen",
+          "label": "ihnen"
+        },
+        "23": {
+          "resource": "pronoun_ihrs",
+          "label": "ihrs"
+        },
+        "24": {
+          "resource": "pronoun_xihr",
+          "label": "xihr"
+        },
+        "25": {
+          "resource": "pronoun_xihre",
+          "label": "xihre"
+        },
+        "26": {
+          "resource": "pronoun_xein",
+          "label": "xein"
+        },
+        "27": {
+          "resource": "pronoun_sier",
+          "label": "sier"
+        },
+        "28": {
+          "resource": "pronoun_xier",
+          "label": "xier"
+        },
+        "29": {
+          "resource": "pronoun_xiere",
+          "label": "xiere"
+        },
+        "30": {
+          "resource": "pronoun_seine",
+          "label": "seine"
+        },
+        "31": {
+          "resource": "pronoun_xeine",
+          "label": "xeine"
+        },
+        "32": {
+          "resource": "pronoun_hon",
+          "label": "hon"
+        },
+        "33": {
+          "resource": "pronoun_henne",
+          "label": "henne"
+        },
+        "34": {
+          "resource": "pronoun_hennes",
+          "label": "hennes"
+        },
+        "35": {
+          "resource": "pronoun_han",
+          "label": "han"
+        },
+        "36": {
+          "resource": "pronoun_honom",
+          "label": "honom"
+        },
+        "37": {
+          "resource": "pronoun_hans",
+          "label": "hans"
+        },
+        "38": {
+          "resource": "pronoun_de",
+          "label": "de"
+        },
+        "39": {
+          "resource": "pronoun_dem",
+          "label": "dem"
+        },
+        "40": {
+          "resource": "pronoun_deras",
+          "label": "deras"
+        },
+        "41": {
+          "resource": "pronoun_hen",
+          "label": "hen"
+        },
+        "42": {
+          "resource": "pronoun_hens",
+          "label": "hens"
+        },
+        "43": {
+          "resource": "pronoun_en",
+          "label": "en"
+        },
+        "44": {
+          "resource": "pronoun_henom",
+          "label": "henom"
+        },
+        "45": {
+          "resource": "pronoun_henoms",
+          "label": "henoms"
+        },
+        "46": {
+          "resource": "pronoun_elle",
+          "label": "elle"
+        },
+        "47": {
+          "resource": "pronoun_il",
+          "label": "il"
+        },
+        "48": {
+          "resource": "pronoun_lui",
+          "label": "lui"
+        },
+        "49": {
+          "resource": "pronoun_iel",
+          "label": "iel"
+        },
+        "50": {
+          "resource": "pronoun_elleux",
+          "label": "elleux"
+        },
+        "51": {
+          "resource": "pronoun_ael",
+          "label": "ael"
+        },
+        "52": {
+          "resource": "pronoun_aelle",
+          "label": "aelle"
+        },
+        "53": {
+          "resource": "pronoun_ol",
+          "label": "ol"
+        },
+        "54": {
+          "resource": "pronoun_lo",
+          "label": "lo"
+        },
+        "55": {
+          "resource": "pronoun_ul",
+          "label": "ul"
+        },
+        "56": {
+          "resource": "pronoun_lu",
+          "label": "lu"
+        },
+        "57": {
+          "resource": "pronoun_al",
+          "label": "al"
+        },
+        "58": {
+          "resource": "pronoun_lan",
+          "label": "lan"
+        },
+        "59": {
+          "resource": "pronoun_aem",
+          "label": "aem"
+        },
+        "60": {
+          "resource": "pronoun_ae",
+          "label": "ae"
+        },
+        "61": {
+          "resource": "pronoun_ille",
+          "label": "ille"
+        },
+        "62": {
+          "resource": "pronoun_ex",
+          "label": "ex"
+        },
+        "63": {
+          "resource": "pronoun_exe",
+          "label": "exe"
+        },
+        "64": {
+          "resource": "pronoun_lei",
+          "label": "lei"
+        },
+        "65": {
+          "resource": "pronoun_la",
+          "label": "la"
+        },
+        "66": {
+          "resource": "pronoun_le",
+          "label": "le"
+        },
+        "67": {
+          "resource": "pronoun_lu",
+          "label": "lu"
+        },
+        "68": {
+          "resource": "pronoun_lo",
+          "label": "lo"
+        },
+        "69": {
+          "resource": "pronoun_gli",
+          "label": "gli"
+        },
+        "70": {
+          "resource": "pronoun_loro",
+          "label": "loro"
+        },
+        "71": {
+          "resource": "pronoun_l\u0259i",
+          "label": "l\u0259i"
+        },
+        "72": {
+          "resource": "pronoun_l\u0259",
+          "label": "l\u0259"
+        },
+        "73": {
+          "resource": "pronoun_ella",
+          "label": "ella"
+        },
+        "74": {
+          "resource": "pronoun_la",
+          "label": "la"
+        },
+        "75": {
+          "resource": "pronoun_\u00e9l",
+          "label": "\u00e9l"
+        },
+        "76": {
+          "resource": "pronoun_lo",
+          "label": "lo"
+        },
+        "77": {
+          "resource": "pronoun_ellxs",
+          "label": "ellxs"
+        },
+        "78": {
+          "resource": "pronoun_lxs",
+          "label": "lxs"
+        },
+        "79": {
+          "resource": "pronoun_elle",
+          "label": "elle"
+        },
+        "80": {
+          "resource": "pronoun_elles",
+          "label": "elles"
+        },
+        "81": {
+          "resource": "pronoun_hun",
+          "label": "hun"
+        },
+        "82": {
+          "resource": "pronoun_hende",
+          "label": "hende"
+        },
+        "83": {
+          "resource": "pronoun_hendes",
+          "label": "hendes"
+        },
+        "84": {
+          "resource": "pronoun_han",
+          "label": "han"
+        },
+        "85": {
+          "resource": "pronoun_ham",
+          "label": "ham"
+        },
+        "86": {
+          "resource": "pronoun_hans",
+          "label": "hans"
+        },
+        "87": {
+          "resource": "pronoun_de",
+          "label": "de"
+        },
+        "88": {
+          "resource": "pronoun_dem",
+          "label": "dem"
+        },
+        "89": {
+          "resource": "pronoun_deres",
+          "label": "deres"
+        },
+        "90": {
+          "resource": "pronoun_hen",
+          "label": "hen"
+        },
+        "91": {
+          "resource": "pronoun_hens",
+          "label": "hens"
+        },
+        "92": {
+          "resource": "pronoun_h\u00f8n",
+          "label": "h\u00f8n"
+        },
+        "93": {
+          "resource": "pronoun_h\u00f8ns",
+          "label": "h\u00f8ns"
+        },
+        "94": {
+          "resource": "pronoun_zij",
+          "label": "zij"
+        },
+        "95": {
+          "resource": "pronoun_har",
+          "label": "har"
+        },
+        "96": {
+          "resource": "pronoun_hij",
+          "label": "hij"
+        },
+        "97": {
+          "resource": "pronoun_hem",
+          "label": "hem"
+        },
+        "98": {
+          "resource": "pronoun_zijn",
+          "label": "zijn"
+        },
+        "99": {
+          "resource": "pronoun_hen",
+          "label": "hen"
+        },
+        "100": {
+          "resource": "pronoun_hun",
+          "label": "hun"
+        },
+        "101": {
+          "resource": "pronoun_die",
+          "label": "die"
+        },
+        "102": {
+          "resource": "pronoun_diens",
+          "label": "diens"
+        },
+        "103": {
+          "resource": "pronoun_ze",
+          "label": "ze"
+        },
+        "104": {
+          "resource": "pronoun_h\u00e4n",
+          "label": "h\u00e4n"
+        },
+        "105": {
+          "resource": "pronoun_h\u00e4nt\u00e4",
+          "label": "h\u00e4nt\u00e4"
+        },
+        "106": {
+          "resource": "pronoun_h\u00e4net",
+          "label": "h\u00e4net"
+        },
+        "107": {
+          "resource": "pronoun_h\u00e4nen",
+          "label": "h\u00e4nen"
+        },
+        "108": {
+          "resource": "pronoun_he",
+          "label": "he"
+        },
+        "109": {
+          "resource": "pronoun_heit\u00e4",
+          "label": "heit\u00e4"
+        },
+        "110": {
+          "resource": "pronoun_heit\u00e4t",
+          "label": "heit\u00e4t"
+        },
+        "111": {
+          "resource": "pronoun_heid\u00e4n",
+          "label": "heid\u00e4n"
+        },
+        "112": {
+          "resource": "pronoun_hun",
+          "label": "hun"
+        },
+        "113": {
+          "resource": "pronoun_henne",
+          "label": "henne"
+        },
+        "114": {
+          "resource": "pronoun_hennes",
+          "label": "hennes"
+        },
+        "115": {
+          "resource": "pronoun_han",
+          "label": "han"
+        },
+        "116": {
+          "resource": "pronoun_ham",
+          "label": "ham"
+        },
+        "117": {
+          "resource": "pronoun_hans",
+          "label": "hans"
+        },
+        "118": {
+          "resource": "pronoun_de",
+          "label": "de"
+        },
+        "119": {
+          "resource": "pronoun_dem",
+          "label": "dem"
+        },
+        "120": {
+          "resource": "pronoun_deres",
+          "label": "deres"
+        },
+        "121": {
+          "resource": "pronoun_le",
+          "label": "le"
+        },
+        "122": {
+          "resource": "pronoun_ae",
+          "label": "ae"
+        },
+        "123": {
+          "resource": "pronoun_aer",
+          "label": "aer"
+        },
+        "124": {
+          "resource": "pronoun_aers",
+          "label": "aers"
+        },
+        "125": {
+          "resource": "pronoun_ey",
+          "label": "ey"
+        },
+        "126": {
+          "resource": "pronoun_em",
+          "label": "em"
+        },
+        "127": {
+          "resource": "pronoun_eirs",
+          "label": "eirs"
+        },
+        "128": {
+          "resource": "pronoun_fae",
+          "label": "fae"
+        },
+        "129": {
+          "resource": "pronoun_faer",
+          "label": "faer"
+        },
+        "130": {
+          "resource": "pronoun_faers",
+          "label": "faers"
+        },
+        "131": {
+          "resource": "pronoun_xe",
+          "label": "xe"
+        },
+        "132": {
+          "resource": "pronoun_xem",
+          "label": "xem"
+        },
+        "133": {
+          "resource": "pronoun_xyrs",
+          "label": "xyrs"
+        },
+        "134": {
+          "resource": "pronoun_zir",
+          "label": "zir"
+        },
+        "135": {
+          "resource": "pronoun_zirs",
+          "label": "zirs"
+        },
+        "136": {
+          "resource": "pronoun_ela",
+          "label": "ela"
+        },
+        "137": {
+          "resource": "pronoun_lhe",
+          "label": "lhe"
+        },
+        "138": {
+          "resource": "pronoun_la",
+          "label": "la"
+        },
+        "139": {
+          "resource": "pronoun_a",
+          "label": "a"
+        },
+        "140": {
+          "resource": "pronoun_dela",
+          "label": "dela"
+        },
+        "141": {
+          "resource": "pronoun_ele",
+          "label": "ele"
+        },
+        "142": {
+          "resource": "pronoun_lo",
+          "label": "lo"
+        },
+        "143": {
+          "resource": "pronoun_o",
+          "label": "o"
+        },
+        "144": {
+          "resource": "pronoun_dele",
+          "label": "dele"
+        },
+        "145": {
+          "resource": "pronoun_eles",
+          "label": "eles"
+        },
+        "146": {
+          "resource": "pronoun_elas",
+          "label": "elas"
+        },
+        "147": {
+          "resource": "pronoun_deles",
+          "label": "deles"
+        },
+        "148": {
+          "resource": "pronoun_delas",
+          "label": "delas"
+        },
+        "149": {
+          "resource": "pronoun_elu",
+          "label": "elu"
+        },
+        "150": {
+          "resource": "pronoun_delu",
+          "label": "delu"
+        }
+      },
+      "SexualOrientations": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "sexual_orientation_straight",
+          "label": "Straight"
+        },
+        "2": {
+          "resource": "sexual_orientation_gay",
+          "label": "Gay"
+        },
+        "3": {
+          "resource": "sexual_orientation_lesbian",
+          "label": "Lesbian"
+        },
+        "4": {
+          "resource": "sexual_orientation_bisexual",
+          "label": "Bisexual"
+        },
+        "5": {
+          "resource": "sexual_orientation_allosexual",
+          "label": "Allosexual"
+        },
+        "6": {
+          "resource": "sexual_orientation_androsexual",
+          "label": "Androsexual"
+        },
+        "7": {
+          "resource": "sexual_orientation_asexual",
+          "label": "Asexual"
+        },
+        "8": {
+          "resource": "sexual_orientation_autosexual",
+          "label": "Autosexual"
+        },
+        "9": {
+          "resource": "sexual_orientation_bicurious",
+          "label": "Bicurious"
+        },
+        "10": {
+          "resource": "sexual_orientation_demisexual",
+          "label": "Demisexual"
+        },
+        "11": {
+          "resource": "sexual_orientation_fluid",
+          "label": "Fluid"
+        },
+        "12": {
+          "resource": "sexual_orientation_graysexual",
+          "label": "Graysexual"
+        },
+        "13": {
+          "resource": "sexual_orientation_gynesexual",
+          "label": "Gynesexual"
+        },
+        "14": {
+          "resource": "sexual_orientation_monosexual",
+          "label": "Monosexual"
+        },
+        "15": {
+          "resource": "sexual_orientation_omnisexual",
+          "label": "Omnisexual"
+        },
+        "16": {
+          "resource": "sexual_orientation_pansexual",
+          "label": "Pansexual"
+        },
+        "17": {
+          "resource": "sexual_orientation_polysexual",
+          "label": "Polysexual"
+        },
+        "18": {
+          "resource": "sexual_orientation_queer",
+          "label": "Queer"
+        },
+        "19": {
+          "resource": "sexual_orientation_questioning",
+          "label": "Questioning"
+        },
+        "20": {
+          "resource": "sexual_orientation_skoliosexual",
+          "label": "Skoliosexual"
+        },
+        "21": {
+          "resource": "sexual_orientation_spectrasexual",
+          "label": "Spectrasexual"
+        },
+        "22": {
+          "resource": "sexual_orientation_t4t",
+          "label": "T4T"
+        },
+        "23": {
+          "resource": "sexual_orientation_sapphic",
+          "label": "Sapphic"
+        }
+      },
+      "Ethnicities": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "native_american",
+          "label": "Native American"
+        },
+        "2": {
+          "resource": "black_african_descent",
+          "label": "Black/African Descent"
+        },
+        "3": {
+          "resource": "east_asian",
+          "label": "East Asian"
+        },
+        "4": {
+          "resource": "hispanic_latino",
+          "label": "Hispanic/Latino"
+        },
+        "5": {
+          "resource": "middle_eastern",
+          "label": "Middle Eastern"
+        },
+        "6": {
+          "resource": "pacific_islander",
+          "label": "Pacific Islander"
+        },
+        "7": {
+          "resource": "south_asian",
+          "label": "South Asian"
+        },
+        "8": {
+          "resource": "white_caucasian",
+          "label": "White/Caucasian"
+        },
+        "9": {
+          "resource": "other",
+          "label": "Other"
+        },
+        "10": {
+          "resource": "southeast_asian",
+          "label": "Southeast Asian"
+        }
+      },
+      "Children": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "children_dont_have_children",
+          "label": "Don't have children"
+        },
+        "2": {
+          "resource": "children_have_children",
+          "label": "Have children"
+        }
+      },
+      "FamilyPlans": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "family_plans_dont_want_children",
+          "label": "Don't want children"
+        },
+        "2": {
+          "resource": "family_plans_want_children",
+          "label": "Want children"
+        },
+        "3": {
+          "resource": "family_plans_open_to_children",
+          "label": "Open to children"
+        },
+        "4": {
+          "resource": "not_sure_yet",
+          "label": "Not sure yet"
+        }
+      },
+      "Pets": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "pets_dog",
+          "label": "Dog"
+        },
+        "2": {
+          "resource": "pets_cat",
+          "label": "Cat"
+        },
+        "3": {
+          "resource": "pets_bird",
+          "label": "Bird"
+        },
+        "4": {
+          "resource": "pets_fish",
+          "label": "Fish"
+        },
+        "5": {
+          "resource": "pets_reptile",
+          "label": "Reptile"
+        }
+      },
+      "ZodiacSign": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "zodiac_sign_aries",
+          "label": "Aries"
+        },
+        "2": {
+          "resource": "zodiac_sign_taurus",
+          "label": "Taurus"
+        },
+        "3": {
+          "resource": "zodiac_sign_gemini",
+          "label": "Gemini"
+        },
+        "4": {
+          "resource": "zodiac_sign_cancer",
+          "label": "Cancer"
+        },
+        "5": {
+          "resource": "zodiac_sign_leo",
+          "label": "Leo"
+        },
+        "6": {
+          "resource": "zodiac_sign_virgo",
+          "label": "Virgo"
+        },
+        "7": {
+          "resource": "zodiac_sign_libra",
+          "label": "Libra"
+        },
+        "8": {
+          "resource": "zodiac_sign_scorpio",
+          "label": "Scorpio"
+        },
+        "9": {
+          "resource": "zodiac_sign_sagittarius",
+          "label": "Sagittarius"
+        },
+        "10": {
+          "resource": "zodiac_sign_capricorn",
+          "label": "Capricorn"
+        },
+        "11": {
+          "resource": "zodiac_sign_aquarius",
+          "label": "Aquarius"
+        },
+        "12": {
+          "resource": "zodiac_sign_pisces",
+          "label": "Pisces"
+        }
+      },
+      "Drinking": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "yes",
+          "label": "Yes"
+        },
+        "2": {
+          "resource": "onboarding_sometimes",
+          "label": "Sometimes"
+        },
+        "3": {
+          "resource": "no",
+          "label": "No"
+        }
+      },
+      "Smoking": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "yes",
+          "label": "Yes"
+        },
+        "2": {
+          "resource": "onboarding_sometimes",
+          "label": "Sometimes"
+        },
+        "3": {
+          "resource": "no",
+          "label": "No"
+        }
+      },
+      "Marijuana": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "yes",
+          "label": "Yes"
+        },
+        "2": {
+          "resource": "onboarding_sometimes",
+          "label": "Sometimes"
+        },
+        "3": {
+          "resource": "no",
+          "label": "No"
+        }
+      },
+      "Drugs": {
+        "0": {
+          "resource": "onboarding_prefer_not_to_say",
+          "label": "Prefer not to say"
+        },
+        "1": {
+          "resource": "yes",
+          "label": "Yes"
+        },
+        "2": {
+          "resource": "onboarding_sometimes",
+          "label": "Sometimes"
+        },
+        "3": {
+          "resource": "no",
+          "label": "No"
+        }
+      },
+      "GenderPreferences": {
+        "0": {
+          "resource": "basics_gender_men",
+          "label": "Men"
+        },
+        "1": {
+          "resource": "basics_gender_women",
+          "label": "Women"
+        },
+        "2": {
+          "resource": "basics_gender_everyone",
+          "label": "Everyone"
+        },
+        "3": {
+          "resource": "non_binary_people",
+          "label": "Nonbinary people"
+        }
+      },
+      "LanguagesSpoken": {
+        "1": {
+          "resource": "languages_spoken_afr",
+          "label": "Afrikaans"
+        },
+        "2": {
+          "resource": "languages_spoken_sqi",
+          "label": "Albanian"
+        },
+        "3": {
+          "resource": "languages_spoken_amh",
+          "label": "Amharic"
+        },
+        "4": {
+          "resource": "languages_spoken_ara",
+          "label": "Arabic"
+        },
+        "5": {
+          "resource": "languages_spoken_hye",
+          "label": "Armenian"
+        },
+        "6": {
+          "resource": "languages_spoken_asm",
+          "label": "Assamese"
+        },
+        "7": {
+          "resource": "languages_spoken_aym",
+          "label": "Aymara"
+        },
+        "8": {
+          "resource": "languages_spoken_aze",
+          "label": "Azerbaijani"
+        },
+        "9": {
+          "resource": "languages_spoken_bam",
+          "label": "Bambara"
+        },
+        "10": {
+          "resource": "languages_spoken_eus",
+          "label": "Basque"
+        },
+        "11": {
+          "resource": "languages_spoken_bel",
+          "label": "Belarusian"
+        },
+        "12": {
+          "resource": "languages_spoken_ben",
+          "label": "Bengali"
+        },
+        "13": {
+          "resource": "languages_spoken_bho",
+          "label": "Bhojpuri"
+        },
+        "14": {
+          "resource": "languages_spoken_bos",
+          "label": "Bosnian"
+        },
+        "15": {
+          "resource": "languages_spoken_bul",
+          "label": "Bulgarian"
+        },
+        "16": {
+          "resource": "languages_spoken_cat",
+          "label": "Catalan"
+        },
+        "17": {
+          "resource": "languages_spoken_ceb",
+          "label": "Cebuano"
+        },
+        "18": {
+          "resource": "languages_spoken_nya",
+          "label": "Chichewa"
+        },
+        "19": {
+          "resource": "languages_spoken_cos",
+          "label": "Corsican"
+        },
+        "20": {
+          "resource": "languages_spoken_hrv",
+          "label": "Croatian"
+        },
+        "21": {
+          "resource": "languages_spoken_ces",
+          "label": "Czech"
+        },
+        "22": {
+          "resource": "languages_spoken_dan",
+          "label": "Danish"
+        },
+        "23": {
+          "resource": "languages_spoken_div",
+          "label": "Dhivehi"
+        },
+        "24": {
+          "resource": "languages_spoken_doi",
+          "label": "Dogri"
+        },
+        "25": {
+          "resource": "languages_spoken_nld",
+          "label": "Dutch"
+        },
+        "26": {
+          "resource": "languages_spoken_eng",
+          "label": "English"
+        },
+        "27": {
+          "resource": "languages_spoken_epo",
+          "label": "Esperanto"
+        },
+        "28": {
+          "resource": "languages_spoken_est",
+          "label": "Estonian"
+        },
+        "29": {
+          "resource": "languages_spoken_ewe",
+          "label": "Ewe"
+        },
+        "30": {
+          "resource": "languages_spoken_fil",
+          "label": "Filipino"
+        },
+        "31": {
+          "resource": "languages_spoken_fin",
+          "label": "Finnish"
+        },
+        "32": {
+          "resource": "languages_spoken_fra",
+          "label": "French"
+        },
+        "33": {
+          "resource": "languages_spoken_fry",
+          "label": "Frisian"
+        },
+        "34": {
+          "resource": "languages_spoken_glg",
+          "label": "Galician"
+        },
+        "35": {
+          "resource": "languages_spoken_kat",
+          "label": "Georgian"
+        },
+        "36": {
+          "resource": "languages_spoken_deu",
+          "label": "German"
+        },
+        "37": {
+          "resource": "languages_spoken_ell",
+          "label": "Greek"
+        },
+        "38": {
+          "resource": "languages_spoken_grn",
+          "label": "Guarani"
+        },
+        "39": {
+          "resource": "languages_spoken_guj",
+          "label": "Gujarati"
+        },
+        "40": {
+          "resource": "languages_spoken_hat",
+          "label": "Haitian Creole"
+        },
+        "41": {
+          "resource": "languages_spoken_hau",
+          "label": "Hausa"
+        },
+        "42": {
+          "resource": "languages_spoken_haw",
+          "label": "Hawaiian"
+        },
+        "43": {
+          "resource": "languages_spoken_heb",
+          "label": "Hebrew"
+        },
+        "44": {
+          "resource": "languages_spoken_hin",
+          "label": "Hindi"
+        },
+        "45": {
+          "resource": "languages_spoken_hmn",
+          "label": "Hmong"
+        },
+        "46": {
+          "resource": "languages_spoken_hun",
+          "label": "Hungarian"
+        },
+        "47": {
+          "resource": "languages_spoken_isl",
+          "label": "Icelandic"
+        },
+        "48": {
+          "resource": "languages_spoken_ibo",
+          "label": "Igbo"
+        },
+        "49": {
+          "resource": "languages_spoken_ilo",
+          "label": "Ilocano"
+        },
+        "50": {
+          "resource": "languages_spoken_ind",
+          "label": "Indonesian"
+        },
+        "51": {
+          "resource": "languages_spoken_gle",
+          "label": "Irish"
+        },
+        "52": {
+          "resource": "languages_spoken_ita",
+          "label": "Italian"
+        },
+        "53": {
+          "resource": "languages_spoken_jpn",
+          "label": "Japanese"
+        },
+        "54": {
+          "resource": "languages_spoken_jav",
+          "label": "Javanese"
+        },
+        "55": {
+          "resource": "languages_spoken_kan",
+          "label": "Kannada"
+        },
+        "56": {
+          "resource": "languages_spoken_kaz",
+          "label": "Kazakh"
+        },
+        "57": {
+          "resource": "languages_spoken_khm",
+          "label": "Khmer"
+        },
+        "58": {
+          "resource": "languages_spoken_kin",
+          "label": "Kinyarwanda"
+        },
+        "59": {
+          "resource": "languages_spoken_kok",
+          "label": "Konkani"
+        },
+        "60": {
+          "resource": "languages_spoken_kor",
+          "label": "Korean"
+        },
+        "61": {
+          "resource": "languages_spoken_kri",
+          "label": "Krio"
+        },
+        "62": {
+          "resource": "languages_spoken_kur",
+          "label": "Kurdish"
+        },
+        "63": {
+          "resource": "languages_spoken_kir",
+          "label": "Kyrgyz"
+        },
+        "64": {
+          "resource": "languages_spoken_lao",
+          "label": "Lao"
+        },
+        "65": {
+          "resource": "languages_spoken_lat",
+          "label": "Latin"
+        },
+        "66": {
+          "resource": "languages_spoken_lav",
+          "label": "Latvian"
+        },
+        "67": {
+          "resource": "languages_spoken_lin",
+          "label": "Lingala"
+        },
+        "68": {
+          "resource": "languages_spoken_lit",
+          "label": "Lithuanian"
+        },
+        "69": {
+          "resource": "languages_spoken_lug",
+          "label": "Luganda"
+        },
+        "70": {
+          "resource": "languages_spoken_ltz",
+          "label": "Luxembourgish"
+        },
+        "71": {
+          "resource": "languages_spoken_mkd",
+          "label": "Macedonian"
+        },
+        "72": {
+          "resource": "languages_spoken_mai",
+          "label": "Maithili"
+        },
+        "73": {
+          "resource": "languages_spoken_mlg",
+          "label": "Malagasy"
+        },
+        "74": {
+          "resource": "languages_spoken_msa",
+          "label": "Malay"
+        },
+        "75": {
+          "resource": "languages_spoken_mal",
+          "label": "Malayalam"
+        },
+        "76": {
+          "resource": "languages_spoken_mlt",
+          "label": "Maltese"
+        },
+        "77": {
+          "resource": "languages_spoken_cmn",
+          "label": "Mandarin Chinese"
+        },
+        "78": {
+          "resource": "languages_spoken_mri",
+          "label": "Maori"
+        },
+        "79": {
+          "resource": "languages_spoken_mar",
+          "label": "Marathi"
+        },
+        "80": {
+          "resource": "languages_spoken_mni",
+          "label": "Meiteilon (Manipuri)"
+        },
+        "81": {
+          "resource": "languages_spoken_lus",
+          "label": "Mizo"
+        },
+        "82": {
+          "resource": "languages_spoken_mon",
+          "label": "Mongolian"
+        },
+        "83": {
+          "resource": "languages_spoken_mya",
+          "label": "Myanmar (Burmese)"
+        },
+        "84": {
+          "resource": "languages_spoken_nep",
+          "label": "Nepali"
+        },
+        "85": {
+          "resource": "languages_spoken_nor",
+          "label": "Norwegian"
+        },
+        "86": {
+          "resource": "languages_spoken_ori",
+          "label": "Odia (Oriya)"
+        },
+        "87": {
+          "resource": "languages_spoken_orm",
+          "label": "Oromo"
+        },
+        "88": {
+          "resource": "languages_spoken_pus",
+          "label": "Pashto"
+        },
+        "89": {
+          "resource": "languages_spoken_fas",
+          "label": "Persian"
+        },
+        "90": {
+          "resource": "languages_spoken_pol",
+          "label": "Polish"
+        },
+        "91": {
+          "resource": "languages_spoken_por",
+          "label": "Portuguese"
+        },
+        "92": {
+          "resource": "languages_spoken_pan",
+          "label": "Punjabi"
+        },
+        "93": {
+          "resource": "languages_spoken_que",
+          "label": "Quechua"
+        },
+        "94": {
+          "resource": "languages_spoken_ron",
+          "label": "Romanian"
+        },
+        "95": {
+          "resource": "languages_spoken_rus",
+          "label": "Russian"
+        },
+        "96": {
+          "resource": "languages_spoken_smo",
+          "label": "Samoan"
+        },
+        "97": {
+          "resource": "languages_spoken_san",
+          "label": "Sanskrit"
+        },
+        "98": {
+          "resource": "languages_spoken_gla",
+          "label": "Scots Gaelic"
+        },
+        "99": {
+          "resource": "languages_spoken_nso",
+          "label": "Sepedi"
+        },
+        "100": {
+          "resource": "languages_spoken_srp",
+          "label": "Serbian"
+        },
+        "101": {
+          "resource": "languages_spoken_sot",
+          "label": "Sesotho"
+        },
+        "102": {
+          "resource": "languages_spoken_sna",
+          "label": "Shona"
+        },
+        "103": {
+          "resource": "languages_spoken_snd",
+          "label": "Sindhi"
+        },
+        "104": {
+          "resource": "languages_spoken_sin",
+          "label": "Sinhala"
+        },
+        "105": {
+          "resource": "languages_spoken_slk",
+          "label": "Slovak"
+        },
+        "106": {
+          "resource": "languages_spoken_slv",
+          "label": "Slovenian"
+        },
+        "107": {
+          "resource": "languages_spoken_som",
+          "label": "Somali"
+        },
+        "108": {
+          "resource": "languages_spoken_spa",
+          "label": "Spanish"
+        },
+        "109": {
+          "resource": "languages_spoken_sun",
+          "label": "Sundanese"
+        },
+        "110": {
+          "resource": "languages_spoken_swa",
+          "label": "Swahili"
+        },
+        "111": {
+          "resource": "languages_spoken_swe",
+          "label": "Swedish"
+        },
+        "112": {
+          "resource": "languages_spoken_tgk",
+          "label": "Tajik"
+        },
+        "113": {
+          "resource": "languages_spoken_tam",
+          "label": "Tamil"
+        },
+        "114": {
+          "resource": "languages_spoken_tat",
+          "label": "Tatar"
+        },
+        "115": {
+          "resource": "languages_spoken_tel",
+          "label": "Telugu"
+        },
+        "116": {
+          "resource": "languages_spoken_tha",
+          "label": "Thai"
+        },
+        "117": {
+          "resource": "languages_spoken_tir",
+          "label": "Tigrinya"
+        },
+        "118": {
+          "resource": "languages_spoken_tso",
+          "label": "Tsonga"
+        },
+        "119": {
+          "resource": "languages_spoken_tur",
+          "label": "Turkish"
+        },
+        "120": {
+          "resource": "languages_spoken_tuk",
+          "label": "Turkmen"
+        },
+        "121": {
+          "resource": "languages_spoken_twi",
+          "label": "Twi"
+        },
+        "122": {
+          "resource": "languages_spoken_ukr",
+          "label": "Ukrainian"
+        },
+        "123": {
+          "resource": "languages_spoken_urd",
+          "label": "Urdu"
+        },
+        "124": {
+          "resource": "languages_spoken_uig",
+          "label": "Uyghur"
+        },
+        "125": {
+          "resource": "languages_spoken_uzb",
+          "label": "Uzbek"
+        },
+        "126": {
+          "resource": "languages_spoken_vie",
+          "label": "Vietnamese"
+        },
+        "127": {
+          "resource": "languages_spoken_cym",
+          "label": "Welsh"
+        },
+        "128": {
+          "resource": "languages_spoken_xho",
+          "label": "Xhosa"
+        },
+        "129": {
+          "resource": "languages_spoken_yid",
+          "label": "Yiddish"
+        },
+        "130": {
+          "resource": "languages_spoken_yor",
+          "label": "Yoruba"
+        },
+        "131": {
+          "resource": "languages_spoken_yue",
+          "label": "Yue Chinese (Cantonese)"
+        },
+        "132": {
+          "resource": "languages_spoken_zul",
+          "label": "Zulu"
+        },
+        "133": {
+          "resource": "languages_spoken_american_sign_language",
+          "label": "American Sign Language"
+        },
+        "134": {
+          "resource": "languages_spoken_black_american_sign_language",
+          "label": "Black American Sign Language"
+        },
+        "135": {
+          "resource": "languages_spoken_british_sign_language",
+          "label": "British Sign Language"
+        },
+        "136": {
+          "resource": "languages_spoken_auslan",
+          "label": "Auslan"
+        },
+        "137": {
+          "resource": "languages_spoken_austrian_sign_language",
+          "label": "Austrian Sign Language"
+        },
+        "138": {
+          "resource": "languages_spoken_german_sign_language",
+          "label": "German Sign Language"
+        },
+        "139": {
+          "resource": "languages_spoken_swiss_german_sign_language",
+          "label": "Swiss-German Sign Language"
+        },
+        "140": {
+          "resource": "languages_spoken_swedish_sign_language",
+          "label": "Swedish Sign Language"
+        },
+        "141": {
+          "resource": "languages_spoken_french_sign_language",
+          "label": "French Sign Language"
+        },
+        "142": {
+          "resource": "languages_spoken_spanish_sign_language",
+          "label": "Spanish Sign Language"
+        },
+        "143": {
+          "resource": "languages_spoken_italian_sign_language",
+          "label": "Italian Sign Language"
+        },
+        "144": {
+          "resource": "languages_spoken_klingon",
+          "label": "Klingon"
+        }
+      }
+    }
+  },
+  "captured_ios_enabled_ids": {
+    "profile": {
+      "vices": {
+        "drinking": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "drugs": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "marijuana": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "smoking": [
+          1,
+          2,
+          3,
+          0
+        ]
+      },
+      "virtues": {
+        "educationAttained": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "politics": [
+          1,
+          2,
+          3,
+          5,
+          4,
+          0
+        ],
+        "religions": [
+          8,
+          9,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          11,
+          7,
+          10,
+          0
+        ],
+        "datingIntentions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          0
+        ],
+        "relationshipTypes": [
+          1,
+          2,
+          3
+        ],
+        "languagesSpoken": [
+          26,
+          1,
+          2,
+          133,
+          3,
+          4,
+          5,
+          6,
+          136,
+          137,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          134,
+          14,
+          135,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          141,
+          33,
+          34,
+          35,
+          36,
+          138,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          143,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          144,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          142,
+          109,
+          110,
+          111,
+          140,
+          139,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132
+        ]
+      },
+      "vitals": {
+        "children": [
+          1,
+          2,
+          0
+        ],
+        "ethnicities": [
+          2,
+          3,
+          4,
+          5,
+          1,
+          6,
+          7,
+          10,
+          8,
+          9,
+          0
+        ],
+        "familyPlans": [
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        "genderIdentities": [
+          56,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          55,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "genders": [
+          0,
+          1,
+          2
+        ],
+        "pronouns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          -2
+        ],
+        "sexualOrientations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          -2,
+          0
+        ],
+        "zodiac": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          0
+        ],
+        "pets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0
+        ]
+      }
+    },
+    "preference": {
+      "vices": {
+        "drinking": [
+          1,
+          2,
+          3,
+          -1
+        ],
+        "drugs": [
+          1,
+          2,
+          3,
+          -1
+        ],
+        "marijuana": [
+          1,
+          2,
+          3,
+          -1
+        ],
+        "smoking": [
+          1,
+          2,
+          3,
+          -1
+        ]
+      },
+      "virtues": {
+        "educationAttained": [
+          1,
+          2,
+          3,
+          -1
+        ],
+        "politics": [
+          1,
+          2,
+          3,
+          5,
+          4,
+          -1
+        ],
+        "religions": [
+          8,
+          9,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          11,
+          7,
+          10,
+          -1
+        ],
+        "datingIntentions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          -1
+        ],
+        "relationshipTypes": [
+          1,
+          2,
+          3,
+          -1
+        ]
+      },
+      "vitals": {
+        "children": [
+          1,
+          2,
+          -1
+        ],
+        "ethnicities": [
+          2,
+          3,
+          4,
+          5,
+          1,
+          6,
+          7,
+          10,
+          8,
+          9,
+          -1
+        ],
+        "familyPlans": [
+          1,
+          2,
+          3,
+          4,
+          -1
+        ],
+        "genderPreferences": [
+          0,
+          1,
+          3,
+          2
+        ]
+      }
+    }
+  },
+  "notes": [
+    "Static labels and currently enabled IDs are different evidence. Native profile gender 2 is not nonbinary preference/range key 3.",
+    "Preference -1 is the Open to all UI aggregate; profile 0 is Prefer not to say. Omitted updates remain omitted.",
+    "Spoken-language numeric IDs are unrelated to LanguageEnum locale strings.",
+    "Numeric read/update fields retain IDs not named by Rust helpers; catalog availability can vary."
+  ]
+}

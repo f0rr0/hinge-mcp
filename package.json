@@ -1,0 +1,12 @@
+{
+  "name": "hinge-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "workspaces": ["packages/hinge", "apps/hinge-mcp-ts"],
+  "scripts": {
+    "check": "bun run --filter '*' check",
+    "format": "bun run --filter '*' format",
+    "test": "bun test packages/hinge apps/hinge-mcp-ts"
+  }
+}

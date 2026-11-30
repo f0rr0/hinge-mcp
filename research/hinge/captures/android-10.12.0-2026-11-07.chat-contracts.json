@@ -1,0 +1,1125 @@
+{
+  "artifact": "co.hinge.app 10.12.0 / 168201331",
+  "bundle_sha256": "d27f4189ba45100577153adce1d44f79343dc4d1c1a1a4d038eb8ef4f1b424df",
+  "scope": "Latest downloaded APK static custom chat/presence/realtime message adapters and call paths, compared with10.11.0; no app execution or Hinge requests.",
+  "paths": [
+    {
+      "path": "/chat.v1.ChatService/Subscribe",
+      "source": {
+        "path": "defpackage/f23.java",
+        "line": 97,
+        "sha256": "3e03ab2f6083484b01e7116fadc5c577e230dbf454bd90db0dc5afed6f603b1c"
+      }
+    },
+    {
+      "path": "/chat.v1.ChatService/SendMessage",
+      "source": {
+        "path": "defpackage/f23.java",
+        "line": 132,
+        "sha256": "3e03ab2f6083484b01e7116fadc5c577e230dbf454bd90db0dc5afed6f603b1c"
+      }
+    },
+    {
+      "path": "/chat.v1.ChatService/ListMessages",
+      "source": {
+        "path": "defpackage/v13.java",
+        "line": 17,
+        "sha256": "a1b6958381bcfb69c2adb63d19b0408f9ce787f3e69293152376b58db01d7283"
+      }
+    },
+    {
+      "path": "/chat.v1.ChatService/ListConversations",
+      "source": {
+        "path": "defpackage/v13.java",
+        "line": 24,
+        "sha256": "a1b6958381bcfb69c2adb63d19b0408f9ce787f3e69293152376b58db01d7283"
+      }
+    },
+    {
+      "path": "/presence.v1.PresenceService/Connect",
+      "source": {
+        "path": "defpackage/g4f.java",
+        "line": 86,
+        "sha256": "cf7d7a832e8cb924e2215d1aa0533077718cc7079019f2d842503a271c3d6fa8"
+      }
+    },
+    {
+      "path": "/realtime.v1.RealtimeService/Open",
+      "source": {
+        "path": "defpackage/gcg.java",
+        "line": 106,
+        "sha256": "0a3df9470f3ccfbebcf40145ca9d609373c5784be6126dc638403da2fa58952a"
+      }
+    },
+    {
+      "path": "/chat.v1.ChatService/CreateConversation",
+      "source": {
+        "path": "defpackage/t99.java",
+        "line": 206,
+        "sha256": "798583de96679a02a8cea143a79d4251a1b40f1eeb31ab23eaaa69aed0db81aa"
+      }
+    },
+    {
+      "path": "/grpc.health.v1.Health/Watch",
+      "source": {
+        "path": "defpackage/i49.java",
+        "line": 42,
+        "sha256": "cb6b3591948f7e09a8d93f4644036703a8d91f59e89e404de18f9acf5747c87f"
+      }
+    }
+  ],
+  "messages": {
+    "chat.v1.SubscribeResponse": {
+      "model_class": "daj",
+      "adapter_class": "caj",
+      "model_source": {
+        "path": "defpackage/daj.java",
+        "sha256": "58a8a3a2edef7c389070e8af07a75d018fa16134359302af657172b9fe78746a"
+      },
+      "adapter_source": {
+        "path": "defpackage/caj.java",
+        "sha256": "aae8578b0a890a4f16ae0ec14745536ea99a68531c62acae3cc54a5e222269bb"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "chat.v1.Message",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 1
+    },
+    "chat.v1.TypingIndicated": {
+      "model_class": "quk",
+      "adapter_class": "puk",
+      "model_source": {
+        "path": "defpackage/quk.java",
+        "sha256": "aca9a7d859bebd1c10afb611d200b8cd861886bd46cd532bbf64505d139c6cbe"
+      },
+      "adapter_source": {
+        "path": "defpackage/puk.java",
+        "sha256": "a18c9f2f49253079abf5fc5eb393926f6544464d4de8e3fdc8edbec01ab1d3c0"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:BOOL",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 1
+    },
+    "chat.v1.UnsupportedContent": {
+      "model_class": "u1l",
+      "adapter_class": "t1l",
+      "model_source": {
+        "path": "defpackage/u1l.java",
+        "sha256": "a722e8588b325fb5914d4a7b4968c8d5387785fc2e71df583c15eb9e57e2e72a"
+      },
+      "adapter_source": {
+        "path": "defpackage/t1l.java",
+        "sha256": "b755a408ab7514e972826bb2f1e681bd12a8ed024968f115a72ea67fbb570a25"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 4,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 4
+    },
+    "realtime.v1.SubscribeError": {
+      "model_class": "x9j",
+      "adapter_class": "w9j",
+      "model_source": {
+        "path": "defpackage/x9j.java",
+        "sha256": "db38b2a7fe7ecea863c125fb958a40e6c8e6de9e343c722d1746fe7f5b814c7a"
+      },
+      "adapter_source": {
+        "path": "defpackage/w9j.java",
+        "sha256": "266acaf7bf39c14a58b5e62017a23c71ecfdf2e49662b8c8a42b5648031e719e"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "enum-or-other-adapter",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 2
+    },
+    "realtime.v1.Subscribe": {
+      "model_class": "v9j",
+      "adapter_class": "u9j",
+      "model_source": {
+        "path": "defpackage/v9j.java",
+        "sha256": "025915f7ae4c0028b379044a34f895a8152a6da31f7e0707bd6a43146793e4d8"
+      },
+      "adapter_source": {
+        "path": "defpackage/u9j.java",
+        "sha256": "bd4aa8cb72e431209548dab37c9271cebe349ab89c478cd2ff2405dad2a3f055"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "realtime.v1.ChannelSpec",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:UINT64",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "scalar:UINT64",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 3
+    },
+    "chat.v1.ListConversationsRequest": {
+      "model_class": "nxa",
+      "adapter_class": "mxa",
+      "model_source": {
+        "path": "defpackage/nxa.java",
+        "sha256": "460012cbbc2ae0965811df3a386afc747c9425e0000cb9792910243719902297"
+      },
+      "adapter_source": {
+        "path": "defpackage/mxa.java",
+        "sha256": "2ea949d7654cfb87300681d9c5ba496c0d8e44986fc437a4a5130f4b5782fc95"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:INT32",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 2
+    },
+    "realtime.v1.Envelope": {
+      "model_class": "s17",
+      "adapter_class": "r17",
+      "model_source": {
+        "path": "defpackage/s17.java",
+        "sha256": "a89f17ff7abf1ef80ede36259efc699d7f81cacb0854ed39f6c1b705303d88f3"
+      },
+      "adapter_source": {
+        "path": "defpackage/r17.java",
+        "sha256": "7fe60fb30732bf6559c5e94ab677a955d5f446e9d120019708f730bd54942ebb"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:UINT64",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "scalar:UINT64",
+          "repeated_expression": false
+        },
+        {
+          "tag": 4,
+          "codec": "scalar:BYTES",
+          "repeated_expression": false
+        },
+        {
+          "tag": 5,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 6,
+          "codec": "scalar:BOOL",
+          "repeated_expression": false
+        },
+        {
+          "tag": 7,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 7
+    },
+    "realtime.v1.Unsubscribe": {
+      "model_class": "s1l",
+      "adapter_class": "r1l",
+      "model_source": {
+        "path": "defpackage/s1l.java",
+        "sha256": "4119b9eb53da1101a3fe6c95fceec14f74bf72d4972ed4454a8f08e4da53567b"
+      },
+      "adapter_source": {
+        "path": "defpackage/r1l.java",
+        "sha256": "41c32c527e80367547c0fcf5c5b975b9e411065e46e60387d8c6160560d82297"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "realtime.v1.ChannelSpec",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 1
+    },
+    "chat.v1.SubscribeRequest": {
+      "model_class": "baj",
+      "adapter_class": "aaj",
+      "model_source": {
+        "path": "defpackage/baj.java",
+        "sha256": "7a0cdb7960b3516996ad14a46f18dcffbe9ddfe284ae2675514276f1a152d4ee"
+      },
+      "adapter_source": {
+        "path": "defpackage/aaj.java",
+        "sha256": "09d7b4c748879a6af4116b248da51873f5fe4531753ac59921624b5cff09dbb4"
+      },
+      "forward_encoder_fields": [],
+      "encoder_tag_count": 0
+    },
+    "chat.v1.ListConversationsResponse": {
+      "model_class": "pxa",
+      "adapter_class": "oxa",
+      "model_source": {
+        "path": "defpackage/pxa.java",
+        "sha256": "898af49999e7f432c910c00f59603357d0d39db605ec4661335621ee42610b6e"
+      },
+      "adapter_source": {
+        "path": "defpackage/oxa.java",
+        "sha256": "b1b32ed624925a944cb0bb554db21a7ca0f9ac00d75c7704f590c59402d687aa"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "chat.v1.Conversation",
+          "repeated_expression": true
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 2
+    },
+    "chat.v1.ReadReceiptContent": {
+      "model_class": "nag",
+      "adapter_class": "mag",
+      "model_source": {
+        "path": "defpackage/nag.java",
+        "sha256": "f03f54a2f86fb2af1aef5c0b20baf322f66715e4e1027d1468918e09a29ac5cd"
+      },
+      "adapter_source": {
+        "path": "defpackage/mag.java",
+        "sha256": "3604ae6011b9afe2f4000f7077e5ab58c7d0cfcd4b867bdb153d24744b266778"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:INT64",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 3
+    },
+    "chat.v1.MetadataList": {
+      "model_class": "gdc",
+      "adapter_class": "fdc",
+      "model_source": {
+        "path": "defpackage/gdc.java",
+        "sha256": "695cd49fba5e0b3a28b961a200cd319da2cd11597f97261097605032d92818b4"
+      },
+      "adapter_source": {
+        "path": "defpackage/fdc.java",
+        "sha256": "fbe0a956f7a601dff665a89a63289a5cb7ce8811413df4c72805e381c2fa34ed"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": true
+        }
+      ],
+      "encoder_tag_count": 1
+    },
+    "chat.v1.SendMessageResponse": {
+      "model_class": "iph",
+      "adapter_class": "hph",
+      "model_source": {
+        "path": "defpackage/iph.java",
+        "sha256": "2c0f889408884b014106a9fa2c8b44805883af0694ce90ec1f7dec0728a94da9"
+      },
+      "adapter_source": {
+        "path": "defpackage/hph.java",
+        "sha256": "2f02dd741a895ef4ce71f33fb14fb483e5e475b9a083ce4f3545212dd471299b"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:INT64",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 2
+    },
+    "chat.v1.CreateConversationResponse": {
+      "model_class": "sj4",
+      "adapter_class": "rj4",
+      "model_source": {
+        "path": "defpackage/sj4.java",
+        "sha256": "f10940f9d44c215eb60a7ee6652beb4dea452f9d058bbf83766750821b44262d"
+      },
+      "adapter_source": {
+        "path": "defpackage/rj4.java",
+        "sha256": "e207bace7af6b3b729e4e7f18d0c5666b5c9457588da9aeb39de1f6f98f0bf68"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "chat.v1.Conversation",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 1
+    },
+    "chat.v1.SendMessageError": {
+      "model_class": "eph",
+      "adapter_class": "dph",
+      "model_source": {
+        "path": "defpackage/eph.java",
+        "sha256": "07c3fe2e95beecd8e22348b3db3756d76d23b3ce0b67ab248ac6853a332d68b5"
+      },
+      "adapter_source": {
+        "path": "defpackage/dph.java",
+        "sha256": "1d90ebcc46570394bbffb1574f6f433c4d902711f65d870c5b29034a99c51d6d"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 2
+    },
+    "chat.v1.ListMessagesRequest": {
+      "model_class": "sya",
+      "adapter_class": "rya",
+      "model_source": {
+        "path": "defpackage/sya.java",
+        "sha256": "2362e076b244f380673bbe030d9ea4b0ab956b5a98dafb86e869406052e2fb5d"
+      },
+      "adapter_source": {
+        "path": "defpackage/rya.java",
+        "sha256": "a1a1a251bbe0011e0b962e462f895307072f71d6a6b659d32674588814e15fb4"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:INT64",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "scalar:INT32",
+          "repeated_expression": false
+        },
+        {
+          "tag": 4,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 5,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 6,
+          "codec": "scalar:BOOL",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 6
+    },
+    "chat.v1.FileContent": {
+      "model_class": "ri7",
+      "adapter_class": "qi7",
+      "model_source": {
+        "path": "defpackage/ri7.java",
+        "sha256": "be797045d5eefe8c0200ab68972b28fcd731b07b0c378c2bf3ea68a475439450"
+      },
+      "adapter_source": {
+        "path": "defpackage/qi7.java",
+        "sha256": "ed6605397f4cc15c5e7424f77ee24f3c82f710e748600d1b350a295063e2cf51"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "scalar:INT32",
+          "repeated_expression": false
+        },
+        {
+          "tag": 4,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 5,
+          "codec": "scalar:INT32",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 5
+    },
+    "realtime.v1.ChannelSpec": {
+      "model_class": "fr2",
+      "adapter_class": "er2",
+      "model_source": {
+        "path": "defpackage/fr2.java",
+        "sha256": "fa518757fdf208900aa4f0fbe7f6a58735e286ad7c5e6709ebfbac3b6b041dcc"
+      },
+      "adapter_source": {
+        "path": "defpackage/er2.java",
+        "sha256": "c0987b21e41efaaa094b4bef3b50555643c46df02ba56efa22e893a4c1936cb8"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "dynamic-adapter; inspected separately",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 2
+    },
+    "chat.v1.SendMessageRequest": {
+      "model_class": "gph",
+      "adapter_class": "fph",
+      "model_source": {
+        "path": "defpackage/gph.java",
+        "sha256": "145f5db4c4a39d0743f6ca93f95049ebc31e116f8c0d74107c0c9dea1756fb6b"
+      },
+      "adapter_source": {
+        "path": "defpackage/fph.java",
+        "sha256": "69ed08cc3e5092af2b0311295047db5a194d5750dab3b35c610f02a3710f2683"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 4,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 5,
+          "codec": "chat.v1.TextContent",
+          "repeated_expression": false
+        },
+        {
+          "tag": 6,
+          "codec": "chat.v1.FileContent",
+          "repeated_expression": false
+        },
+        {
+          "tag": 7,
+          "codec": "chat.v1.Reaction",
+          "repeated_expression": false
+        },
+        {
+          "tag": 8,
+          "codec": "chat.v1.ReadReceiptContent",
+          "repeated_expression": false
+        },
+        {
+          "tag": 9,
+          "codec": "chat.v1.TypingIndicated",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 9
+    },
+    "chat.v1.CreateConversationRequest": {
+      "model_class": "qj4",
+      "adapter_class": "pj4",
+      "model_source": {
+        "path": "defpackage/qj4.java",
+        "sha256": "5337667fc4675d8e3c25b279baad054a0169bb01f3afb75d88a5384a076b97fc"
+      },
+      "adapter_source": {
+        "path": "defpackage/pj4.java",
+        "sha256": "1a400beda052970db90597ac280b4a52bbb97b72b460a57032fec109f827fe10"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": true
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:BOOL",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 2
+    },
+    "presence.v1.ConnectResponse": {
+      "model_class": "yv3",
+      "adapter_class": "xv3",
+      "model_source": {
+        "path": "defpackage/yv3.java",
+        "sha256": "9d0a7c8677b695285941360da388aacdcb9c0f6ab5ffc655cff959ac1042a3d9"
+      },
+      "adapter_source": {
+        "path": "defpackage/xv3.java",
+        "sha256": "84541f0545a556937c1be458575a8e83ae2a0ce6b65fb991935800d8df824799"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "scalar:INT64",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 3
+    },
+    "chat.v1.ListMessagesResponse": {
+      "model_class": "uya",
+      "adapter_class": "tya",
+      "model_source": {
+        "path": "defpackage/uya.java",
+        "sha256": "0228bbe5dcd7473aae9fb9f95409e21b4fd53a5404f2a78b2dca097a760e48cb"
+      },
+      "adapter_source": {
+        "path": "defpackage/tya.java",
+        "sha256": "88e9df7d30ee48e2c893bedb3df5e855a8b5ad15f32d4148210bf7d5f5924dbb"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "chat.v1.Message",
+          "repeated_expression": true
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:BOOL",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 2
+    },
+    "realtime.v1.OpenRequest": {
+      "model_class": "mtd",
+      "adapter_class": "ltd",
+      "model_source": {
+        "path": "defpackage/mtd.java",
+        "sha256": "b93c0d3ce66463de0a383f107454cd02c3f4423f2b30efac62e1a6402dd5c4eb"
+      },
+      "adapter_source": {
+        "path": "defpackage/ltd.java",
+        "sha256": "4cf444c05b4744a3b9ee25eefb6b53da6964255307626df3ff8b75e098a9c690"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "realtime.v1.Subscribe",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "realtime.v1.Unsubscribe",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 2
+    },
+    "chat.v1.Reaction": {
+      "model_class": "i9g",
+      "adapter_class": "d9g",
+      "model_source": {
+        "path": "defpackage/i9g.java",
+        "sha256": "668e71dd2a208bb578437c54097574a76fa4989a7b6621d5084683f2c44189d2"
+      },
+      "adapter_source": {
+        "path": "defpackage/d9g.java",
+        "sha256": "358526dcdc4ef5aba4b5cfd6d24e0685db25cab6adbe9792f84765c8027d7776"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "enum-or-other-adapter",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "enum-or-other-adapter",
+          "repeated_expression": false
+        },
+        {
+          "tag": 4,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 5,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 5
+    },
+    "chat.v1.TextContent": {
+      "model_class": "eyj",
+      "adapter_class": "dyj",
+      "model_source": {
+        "path": "defpackage/eyj.java",
+        "sha256": "96ac5df13e6b605b58d5ca76dcbc096421d12837770f8a14e4bdbfdaf1bde90f"
+      },
+      "adapter_source": {
+        "path": "defpackage/dyj.java",
+        "sha256": "79917889dc6f48492cf70c887fee88c73e95f63acdee5b5440cca1e3f5ebe931"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:BOOL",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 4,
+          "codec": "scalar:BOOL",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 4
+    },
+    "chat.v1.Message": {
+      "model_class": "o7c",
+      "adapter_class": "m7c",
+      "model_source": {
+        "path": "defpackage/o7c.java",
+        "sha256": "a36a4279643afc0d413621f5370dc3ac13661081b4c34a07d34294119f8a7ffb"
+      },
+      "adapter_source": {
+        "path": "defpackage/m7c.java",
+        "sha256": "19a89c6d449b3a29eb73d20a40d2f3446f00d86fbb328280d0c5e08d8f1dc463"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 4,
+          "codec": "scalar:INT64",
+          "repeated_expression": false
+        },
+        {
+          "tag": 5,
+          "codec": "scalar:INT64",
+          "repeated_expression": false
+        },
+        {
+          "tag": 6,
+          "codec": "dynamic-adapter; inspected separately",
+          "repeated_expression": false
+        },
+        {
+          "tag": 7,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 10,
+          "codec": "chat.v1.TextContent",
+          "repeated_expression": false
+        },
+        {
+          "tag": 11,
+          "codec": "chat.v1.FileContent",
+          "repeated_expression": false
+        },
+        {
+          "tag": 13,
+          "codec": "chat.v1.ReadReceiptContent",
+          "repeated_expression": false
+        },
+        {
+          "tag": 14,
+          "codec": "chat.v1.Reaction",
+          "repeated_expression": false
+        },
+        {
+          "tag": 15,
+          "codec": "chat.v1.TypingIndicated",
+          "repeated_expression": false
+        },
+        {
+          "tag": 16,
+          "codec": "chat.v1.UnsupportedContent",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 13
+    },
+    "realtime.v1.OpenResponse": {
+      "model_class": "otd",
+      "adapter_class": "ntd",
+      "model_source": {
+        "path": "defpackage/otd.java",
+        "sha256": "53048bc738215be491c2f09939b54afcbf5508a17e8890eda4b0c3a6d3392d6b"
+      },
+      "adapter_source": {
+        "path": "defpackage/ntd.java",
+        "sha256": "1ffe0313b598953b002fe5b7949b3698eae2fbe32801281ed672ba7ef153a4a3"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "realtime.v1.Envelope",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "realtime.v1.Connected",
+          "repeated_expression": false
+        },
+        {
+          "tag": 3,
+          "codec": "realtime.v1.SubscribeError",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 3
+    },
+    "presence.v1.ConnectRequest": {
+      "model_class": "wv3",
+      "adapter_class": "vv3",
+      "model_source": {
+        "path": "defpackage/wv3.java",
+        "sha256": "ec440e8fee8296452b17a5c51e47f750ed6a6a2a1f21dcdf93fcbbdebc8e3006"
+      },
+      "adapter_source": {
+        "path": "defpackage/vv3.java",
+        "sha256": "c3616a39cf80ffc9ec28be7edaae2873c6b98c8ab2d1628dc1b993e6fa096098"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:INT64",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 2
+    },
+    "chat.v1.Conversation": {
+      "model_class": "na4",
+      "adapter_class": "la4",
+      "model_source": {
+        "path": "defpackage/na4.java",
+        "sha256": "4ffa4ad80a3e87424242acad2954009769c85bc7965a18c5a2ec7c987cc20b09"
+      },
+      "adapter_source": {
+        "path": "defpackage/la4.java",
+        "sha256": "161a630f9c19176f534235d314f9504914dca5666d27b4b29b36b0271615423d"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:STRING",
+          "repeated_expression": true
+        },
+        {
+          "tag": 3,
+          "codec": "chat.v1.Message",
+          "repeated_expression": false
+        },
+        {
+          "tag": 4,
+          "codec": "scalar:BOOL",
+          "repeated_expression": false
+        },
+        {
+          "tag": 5,
+          "codec": "scalar:BOOL",
+          "repeated_expression": false
+        },
+        {
+          "tag": 6,
+          "codec": "scalar:BOOL",
+          "repeated_expression": false
+        },
+        {
+          "tag": 7,
+          "codec": "scalar:INT64",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 7
+    },
+    "realtime.v1.Connected": {
+      "model_class": "qw3",
+      "adapter_class": "pw3",
+      "model_source": {
+        "path": "defpackage/qw3.java",
+        "sha256": "078d4026f14eac678ce3eba6b921b70bd2a91b209b00a6c31879b75943dc1f6f"
+      },
+      "adapter_source": {
+        "path": "defpackage/pw3.java",
+        "sha256": "b20a429401d3233a0fb38c6174fb6b30b56e84e073f2b3845f23d5965e367835"
+      },
+      "forward_encoder_fields": [
+        {
+          "tag": 1,
+          "codec": "scalar:STRING",
+          "repeated_expression": false
+        },
+        {
+          "tag": 2,
+          "codec": "scalar:UINT64",
+          "repeated_expression": false
+        }
+      ],
+      "encoder_tag_count": 2
+    }
+  },
+  "custom_enum_checks": [
+    {
+      "message": "chat.v1.Reaction",
+      "tag": 2,
+      "java_class": "h9g",
+      "name_ordinal_value": [
+        [
+          "REACTION_TYPE_UNSPECIFIED",
+          0,
+          0
+        ],
+        [
+          "REACTION_TYPE_HINGE_LIKE",
+          1,
+          1
+        ],
+        [
+          "REACTION_TYPE_EMOJI",
+          2,
+          2
+        ]
+      ],
+      "source": {
+        "path": "defpackage/h9g.java",
+        "line": 1,
+        "sha256": "538255ab9d0f0f5271c5a77a414e765e6d3374a79a992017ba040c1f16fd9506"
+      }
+    },
+    {
+      "message": "chat.v1.Reaction",
+      "tag": 3,
+      "java_class": "f9g",
+      "name_ordinal_value": [
+        [
+          "REACTION_ACTION_UNSPECIFIED",
+          0,
+          0
+        ],
+        [
+          "REACTION_ACTION_ADD",
+          1,
+          1
+        ],
+        [
+          "REACTION_ACTION_REMOVE",
+          2,
+          2
+        ]
+      ],
+      "source": {
+        "path": "defpackage/f9g.java",
+        "line": 1,
+        "sha256": "0017b92c8cbfb69b09f104c30c74b540b1b50267156182563434da16fec4a1f8"
+      }
+    },
+    {
+      "message": "realtime.v1.SubscribeError",
+      "tag": 2,
+      "java_class": "z9j",
+      "name_ordinal_value": [
+        [
+          "SUBSCRIBE_ERROR_CODE_UNSPECIFIED",
+          0,
+          0
+        ],
+        [
+          "SUBSCRIBE_ERROR_CODE_INTERNAL",
+          1,
+          1
+        ],
+        [
+          "SUBSCRIBE_ERROR_CODE_UNAUTHORIZED",
+          2,
+          2
+        ],
+        [
+          "SUBSCRIBE_ERROR_CODE_LIMIT_EXCEEDED",
+          3,
+          3
+        ]
+      ],
+      "source": {
+        "path": "defpackage/z9j.java",
+        "line": 1,
+        "sha256": "39a7a9da184381188795aea63ff665158e6dd8a4de575f9a2ec238493330010d"
+      }
+    }
+  ],
+  "comparison": {
+    "baseline": "android-2026-11-06.chat-paths.json",
+    "custom_messages_before": 30,
+    "custom_messages_after": 30,
+    "forward_encoder_fields_compared": 99,
+    "changed_tag_codec_repetition_signatures": [],
+    "all_8_prior_paths_retained": true,
+    "metadata_map_manual_check": "m7c lazy x2b case14 builds Map<String,MetadataList>; MetadataList repeated-string codec retained.",
+    "new_metadata_map_source": {
+      "path": "defpackage/x2b.java",
+      "line": 96,
+      "sha256": "d3ca29eabeaf0cfc5a59d6b35515db66f32d97af7d8ef3f16db39f401f6f9233"
+    },
+    "scope": "Field-tag/codec/repetition comparison and three custom enum name/ordinal/integer-value comparisons; not full decoder/default/oneof-control-flow equivalence or runtime stream validation. Some map adapters were separately checked; dynamic codecs are explicitly labelled."
+  },
+  "limits": [
+    "Obfuscated Java class names differ; retained protobuf type URLs supply the canonical identity.",
+    "No Android10.12 traffic; existing iOS captures are not Android validation.",
+    "Original IDL stream cardinality cannot be recovered from a generic shared streaming wrapper. Prior iOS descriptor evidence remains separately attributed."
+  ]
+}

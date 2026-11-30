@@ -1,0 +1,673 @@
+{
+  "format": 1,
+  "audit_date": "2026-11-07",
+  "artifact": "co.hinge.app Android10.11.0/168201321",
+  "bundle_sha256": "a346d8b546a999678414ffc84123cc9478ed310242a7d803f8d0daf4fdd804dd",
+  "scope": "Independent reconciliation of actual APKM/split DEX/resources, retained decompilation and current reports. No app execution, platform token issuance or Hinge request.",
+  "confidence_levels": {
+    "binary_verified": "Direct bytes/compiled-resource or DEX structural check tied to supplied artifact hash",
+    "static_call_chain": "Concrete app wiring/call/body path in hash-checked source; runtime activation and server acceptance not established",
+    "declaration_only": "Retained method/type/signature; reachability not fully established",
+    "unknown": "No sufficient evidence from these artifacts or captures"
+  },
+  "source_reference_validation": {
+    "references_checked": 1786,
+    "unique_source_paths": 1219,
+    "missing_sources": [],
+    "hash_mismatches": [],
+    "out_of_range_lines": [],
+    "apk_splits": [
+      {
+        "name": "base.apk",
+        "sha256": "e24c8ff789ef470abba8149539a54f731427049ab5accf6b99c2c1f317995d44",
+        "bytes": 43230082
+      },
+      {
+        "name": "split_config.xxxhdpi.apk",
+        "sha256": "7318325c21bcc28a7ee71942051f90f879874fd4394fc2b53b612262b2cd21ba",
+        "bytes": 35111206
+      },
+      {
+        "name": "split_config.arm64_v8a.apk",
+        "sha256": "73ba412a4aa6b14f63c5ca66c519644c6834b3da8b605a609d3a4f46a101a930",
+        "bytes": 5227560
+      },
+      {
+        "name": "split_config.xxhdpi.apk",
+        "sha256": "5528f473334f3b1a1e3187420ca3cb64f354fdd2ce42b6252657ec22fb434af8",
+        "bytes": 26464570
+      }
+    ]
+  },
+  "split_signature_validation": [
+    {
+      "split": "base.apk",
+      "exit_code": 0,
+      "certificate_sha256": "3c9e975e34b99eaab1e6ce0955bdb7f5499e36cbba56619c1eeed196c5635e5f",
+      "v2": false,
+      "v3": true
+    },
+    {
+      "split": "split_config.xxxhdpi.apk",
+      "exit_code": 0,
+      "certificate_sha256": "3c9e975e34b99eaab1e6ce0955bdb7f5499e36cbba56619c1eeed196c5635e5f",
+      "v2": false,
+      "v3": true
+    },
+    {
+      "split": "split_config.arm64_v8a.apk",
+      "exit_code": 0,
+      "certificate_sha256": "3c9e975e34b99eaab1e6ce0955bdb7f5499e36cbba56619c1eeed196c5635e5f",
+      "v2": false,
+      "v3": true
+    },
+    {
+      "split": "split_config.xxhdpi.apk",
+      "exit_code": 0,
+      "certificate_sha256": "3c9e975e34b99eaab1e6ce0955bdb7f5499e36cbba56619c1eeed196c5635e5f",
+      "v2": false,
+      "v3": true
+    }
+  ],
+  "release_identity_limit": "Four signatures agree and verify internally; independent official-release signer identity was not established.",
+  "compiled_resource_validation": {
+    "network_security_resource": "res/xml/network_security_config.xml",
+    "network_security_nodes": [
+      {
+        "tag": "network-security-config",
+        "attributes": {}
+      },
+      {
+        "tag": "base-config",
+        "attributes": {}
+      },
+      {
+        "tag": "trust-anchors",
+        "attributes": {}
+      },
+      {
+        "tag": "certificates",
+        "attributes": {
+          "src": "system"
+        }
+      }
+    ],
+    "manifest_selected": [
+      {
+        "tag": "manifest",
+        "attributes": {
+          "versionCode": 168201321,
+          "versionName": "10.11.0",
+          "compileSdkVersion": 37,
+          "package": "co.hinge.app"
+        }
+      },
+      {
+        "tag": "uses-sdk",
+        "attributes": {
+          "minSdkVersion": 29,
+          "targetSdkVersion": 36
+        }
+      },
+      {
+        "tag": "application",
+        "attributes": {
+          "networkSecurityConfig": 2132213771
+        }
+      }
+    ]
+  },
+  "inventory_reproduction": {
+    "http_catalogue_byte_identical": true,
+    "json_model_catalogue_byte_identical": true,
+    "http_report_byte_identical": true,
+    "declarations": 191,
+    "unique_method_paths": 184,
+    "interfaces": 40,
+    "json_adapters": 542,
+    "json_keys": 1941,
+    "generic_parse_errors": 0
+  },
+  "critical_adapter_checks": [
+    {
+      "source": "co/hinge/attestation/data/VerifyRequestJsonAdapter.java",
+      "sha256": "280c19d66a0bbf3d1b045e8e6e4b817a92ed4ba2dd044d0bd4bf60d4f4725880",
+      "adapter_keys": [
+        "challenge",
+        "integrityToken",
+        "clientError"
+      ],
+      "exact_declared_key_order_checked": true
+    },
+    {
+      "source": "co/hinge/attestation/data/VerifyResponseJsonAdapter.java",
+      "sha256": "c5632b6825063fd10917f24026c4c25570360846056719e05650d78f42804a5b",
+      "adapter_keys": [
+        "success",
+        "expiration"
+      ],
+      "exact_declared_key_order_checked": true
+    },
+    {
+      "source": "co/hinge/attestation/data/ClientErrorJsonAdapter.java",
+      "sha256": "1d61bacd6ce87471dd7dd69eae71f9d43654324820e1f093370cebdd79543b4d",
+      "adapter_keys": [
+        "step",
+        "code",
+        "message"
+      ],
+      "exact_declared_key_order_checked": true
+    },
+    {
+      "source": "co/hinge/auth/data/SendSmsCodeRequestJsonAdapter.java",
+      "sha256": "9afb7e8c78d63d49bbc1ca1aa6da93d6d568997c1ab7c552932629a65af15054",
+      "adapter_keys": [
+        "deviceId",
+        "phoneNumber"
+      ],
+      "exact_declared_key_order_checked": true
+    },
+    {
+      "source": "co/hinge/auth/data/VerifySmsCodeRequestJsonAdapter.java",
+      "sha256": "31de8d7b501a30b8e1757eb55b713121b015e63bc0f65f7986b0d4a359f82e75",
+      "adapter_keys": [
+        "deviceId",
+        "installId",
+        "phoneNumber",
+        "otp"
+      ],
+      "exact_declared_key_order_checked": true
+    },
+    {
+      "source": "co/hinge/user/api/models/UserTraitsResponseJsonAdapter.java",
+      "sha256": "0fa1feb484be1d67089c3f3f3180fbb74826c4c9e5e03845a5c563566b656c3b",
+      "adapter_keys": [
+        "identity",
+        "preference"
+      ],
+      "exact_declared_key_order_checked": true
+    }
+  ],
+  "dex_grpc_builder_validation": [
+    {
+      "dex": "classes.dex",
+      "dex_sha256": "5d709967fbbd4018cf7cd798bc51a65ef914e004d1ed764ba2eb7762d5ca28fd",
+      "class_descriptor": "Lcom/squareup/wire/GrpcClient$Builder;",
+      "constructors": [
+        {
+          "method_index": 23710,
+          "code_offset": 4441484,
+          "instruction_code_units": 4,
+          "only_operations": [
+            "invoke java.lang.Object.<init>",
+            "return-void"
+          ],
+          "code_sha256": "ec9e30634baa842e3f6719ae05c81af7d81031e37a69a7f5a680c5e0998c8e35"
+        }
+      ],
+      "min_message_to_compress_default": "DEX constructor leaves instance long at JVM default 0; app xv8 does not call setter"
+    }
+  ],
+  "verified_dependency_versions": [
+    {
+      "apk": "base.apk",
+      "entry": "integrity.properties",
+      "sha256": "e3d9ba4ed25412f646998764675117e347e40e416b14a0460ffc2519a7d41f42",
+      "version": "1.6.0"
+    },
+    {
+      "apk": "base.apk",
+      "entry": "firebase-auth.properties",
+      "sha256": "d8400c654ccca23b8ff6cf12dff5898064c5ecc6e7bcd6aec6c9d50048af4cc1",
+      "version": "24.2.0"
+    },
+    {
+      "apk": "base.apk",
+      "entry": "recaptcha.properties",
+      "sha256": "91e0af7da44b1e406220ec7a6cd789605645d6b442293b6bdbeedd14b834fd66",
+      "version": "18.6.1"
+    },
+    {
+      "apk": "base.apk",
+      "entry": "io/opentelemetry/api/version.properties",
+      "sha256": "a817b3ce39289f2e43c71fea46a7b350e7710a1c21a40717d77fd007a138fd77",
+      "version": "1.63.0"
+    },
+    {
+      "apk": "base.apk",
+      "entry": "io/opentelemetry/api/incubator/version.properties",
+      "sha256": "48b24dd64df80f871eb24f90f9eeb8d34727acd0506faaf38b75097b2c431140",
+      "version": "1.63.0-alpha"
+    },
+    {
+      "apk": "base.apk",
+      "entry": "io/opentelemetry/sdk/version.properties",
+      "sha256": "a817b3ce39289f2e43c71fea46a7b350e7710a1c21a40717d77fd007a138fd77",
+      "version": "1.63.0"
+    },
+    {
+      "apk": "base.apk",
+      "entry": "io/opentelemetry/exporter/otlp/version.properties",
+      "sha256": "a817b3ce39289f2e43c71fea46a7b350e7710a1c21a40717d77fd007a138fd77",
+      "version": "1.63.0"
+    },
+    {
+      "apk": "base.apk",
+      "entry": "io/opentelemetry/exporter/sender/okhttp/internal/version.properties",
+      "sha256": "a817b3ce39289f2e43c71fea46a7b350e7710a1c21a40717d77fd007a138fd77",
+      "version": "1.63.0"
+    },
+    {
+      "apk": "base.apk",
+      "entry": "io/opentelemetry/contrib/exporters/disk/version.properties",
+      "sha256": "ef6bb2c6c8f7b7aa8244e75bb1c813ba571781b084087036403501b90840b6e5",
+      "version": "1.58.0-alpha"
+    },
+    {
+      "apk": "base.apk",
+      "entry": "io/opentelemetry/contrib/processors/version.properties",
+      "sha256": "ef6bb2c6c8f7b7aa8244e75bb1c813ba571781b084087036403501b90840b6e5",
+      "version": "1.58.0-alpha"
+    },
+    {
+      "component": "Wire",
+      "version": "7.1.0",
+      "source_ref": "wire_version",
+      "evidence": "retained runtime build constant"
+    },
+    {
+      "component": "OkHttp",
+      "version": "5.5.0",
+      "source_ref": "okhttp_version",
+      "evidence": "compiled library default User-Agent; not a complete dependency lockfile"
+    }
+  ],
+  "version_limits": [
+    "Retrofit, Moshi, Dagger/Hilt/AutoDagger, Kotlin/coroutines, Incognia and FaceTec exact versions were not independently established in this pass. Presence and actual app use are different evidence levels.",
+    "Do not substitute latest public package versions for unrecovered artifact versions."
+  ],
+  "new_non_retrofit_http_contracts": [
+    {
+      "method": "POST",
+      "path": "/v1/logs",
+      "origins": {
+        "with_telemetry_bearer": "https://client-telemetry.hingeprod.net",
+        "without_telemetry_bearer": "https://client-telemetry-preauth.hingeprod.net"
+      },
+      "classification": "first-party wired non-Retrofit protobuf telemetry exporter; static call path, not native-traffic validation",
+      "counting": "additional to 184 unique Retrofit method/path pairs; do not mix into the original 191-declaration checkpoint",
+      "content_type": "application/x-protobuf",
+      "request_body": "g97 writes uib/yib binary serializer from exporter; runtime attributes/batch contents and all value/default behavior not reconstructed",
+      "authorization": "optional Bearer from telemetry-token repository; not assumed equal to Hinge API token",
+      "response": "success status closes response and returns Unit; non-success throws ExportRequestFailedException(status) in inspected worker; no response protobuf parsed there",
+      "source_refs": [
+        "telemetry_logs",
+        "telemetry_exporters_di",
+        "telemetry_config",
+        "telemetry_factory",
+        "telemetry_route_sender",
+        "telemetry_body",
+        "telemetry_mime",
+        "telemetry_token_repository",
+        "telemetry_response"
+      ],
+      "runtime_activation": "unknown feature treatment, schedules and actual endpoint reachability"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "origins": {
+        "with_telemetry_bearer": "https://client-telemetry.hingeprod.net",
+        "without_telemetry_bearer": "https://client-telemetry-preauth.hingeprod.net"
+      },
+      "classification": "first-party wired non-Retrofit protobuf telemetry exporter; static call path, not native-traffic validation",
+      "counting": "additional to 184 unique Retrofit method/path pairs; do not mix into the original 191-declaration checkpoint",
+      "content_type": "application/x-protobuf",
+      "request_body": "g97 writes uib/yib binary serializer from exporter; runtime attributes/batch contents and all value/default behavior not reconstructed",
+      "authorization": "optional Bearer from telemetry-token repository; not assumed equal to Hinge API token",
+      "response": "success status closes response and returns Unit; non-success throws ExportRequestFailedException(status) in inspected worker; no response protobuf parsed there",
+      "source_refs": [
+        "telemetry_traces",
+        "telemetry_exporters_di",
+        "telemetry_config",
+        "telemetry_factory",
+        "telemetry_route_sender",
+        "telemetry_body",
+        "telemetry_mime",
+        "telemetry_token_repository",
+        "telemetry_response"
+      ],
+      "runtime_activation": "unknown feature treatment, schedules and actual endpoint reachability"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/metrics",
+      "origins": {
+        "with_telemetry_bearer": "https://client-telemetry.hingeprod.net",
+        "without_telemetry_bearer": "https://client-telemetry-preauth.hingeprod.net"
+      },
+      "classification": "first-party wired non-Retrofit protobuf telemetry exporter; static call path, not native-traffic validation",
+      "counting": "additional to 184 unique Retrofit method/path pairs; do not mix into the original 191-declaration checkpoint",
+      "content_type": "application/x-protobuf",
+      "request_body": "g97 writes uib/yib binary serializer from exporter; runtime attributes/batch contents and all value/default behavior not reconstructed",
+      "authorization": "optional Bearer from telemetry-token repository; not assumed equal to Hinge API token",
+      "response": "success status closes response and returns Unit; non-success throws ExportRequestFailedException(status) in inspected worker; no response protobuf parsed there",
+      "source_refs": [
+        "telemetry_metrics",
+        "telemetry_exporters_di",
+        "telemetry_config",
+        "telemetry_factory",
+        "telemetry_route_sender",
+        "telemetry_body",
+        "telemetry_mime",
+        "telemetry_token_repository",
+        "telemetry_response"
+      ],
+      "runtime_activation": "unknown feature treatment, schedules and actual endpoint reachability"
+    }
+  ],
+  "source_refs": {
+    "app": {
+      "path": "co/hinge/app/App.java",
+      "line": 109,
+      "sha256": "231c60b72be69b7bd3d4c2c12a2222ed3c2182093d2cf2bd34936b53d7ab82ce"
+    },
+    "auto_dagger": {
+      "path": "se/ansman/dagger/auto/android/AutoDaggerStartupInitializer.java",
+      "line": 19,
+      "end_line": 30,
+      "sha256": "c5e7db40dd8e4910d9fc76560f5440dd4e16474d95cd46ad9fe12ed20209f8d9"
+    },
+    "rest_clients": {
+      "path": "defpackage/pr4.java",
+      "line": 457,
+      "end_line": 620,
+      "sha256": "eaf45422997570ab4bdc17b85d7ba4ec30e8e88ab227731c5a3adfd519793118"
+    },
+    "rest_interceptor_order": {
+      "path": "defpackage/pr4.java",
+      "line": 987,
+      "end_line": 1004,
+      "sha256": "eaf45422997570ab4bdc17b85d7ba4ec30e8e88ab227731c5a3adfd519793118"
+    },
+    "rest_factory": {
+      "path": "defpackage/or4.java",
+      "line": 308,
+      "end_line": 358,
+      "sha256": "09e6256c20f05212fb1b7e62a9fc74c0b43f2c55338a9b8c717c30db15ce10ba"
+    },
+    "auth_interceptor": {
+      "path": "defpackage/k69.java",
+      "line": 30,
+      "end_line": 95,
+      "sha256": "6b405e54c7896bc6accee29d0e9a5cbefbe7f427b59dd9b036327b9183e5331c"
+    },
+    "device_headers": {
+      "path": "defpackage/dh5.java",
+      "line": 12,
+      "end_line": 40,
+      "sha256": "59dbe958f3f4c273a67e2571b168d4678afab404262e567bffa5ebcd60288725"
+    },
+    "grpc_builder": {
+      "path": "defpackage/xv8.java",
+      "line": 14,
+      "end_line": 26,
+      "sha256": "a009a7342723a7b4f1af17501969198f70e23fb874f33753a3a7d98e315b03f6"
+    },
+    "grpc_port": {
+      "path": "defpackage/wv8.java",
+      "line": 18,
+      "end_line": 26,
+      "sha256": "65dcb21e6f425f87f0bd3046ac11e92161fd635878b74bb95ef2fbcf6c5e5855"
+    },
+    "wire_version": {
+      "path": "com/squareup/wire/BuildConfigKt.java",
+      "line": 9,
+      "sha256": "26864e8c7a1944ae48257e0c4d90f2c384b406e99608dd83396c92b56c0a816c"
+    },
+    "okhttp_version": {
+      "path": "okhttp3/internal/http/BridgeInterceptor.java",
+      "line": 54,
+      "sha256": "03ce4414037223dbdf977934180a7d2f3398e3511c3900cee2dfd52bfe4482a3"
+    },
+    "attestation_flag": {
+      "path": "defpackage/ng5.java",
+      "line": 12,
+      "end_line": 29,
+      "sha256": "9f73f3584da0ca46a9449ec959b449a7e628d09284a57c83e1ceb3a0c0ff7cfc"
+    },
+    "attestation_treatments": {
+      "path": "defpackage/og5.java",
+      "line": 12,
+      "end_line": 19,
+      "sha256": "845a90ee5edf8edc51f67284ef465cfd04c70a27263dd3a4223fcda9ac2f36df"
+    },
+    "attestation_flow": {
+      "path": "defpackage/tm0.java",
+      "line": 54,
+      "end_line": 129,
+      "sha256": "d25bc9aab67f03447b59afab6d7ba3cb8a5a543729530f29c4d5c532c3065ed0"
+    },
+    "attestation_lifecycle": {
+      "path": "defpackage/mm0.java",
+      "line": 74,
+      "end_line": 111,
+      "sha256": "f5b86852ff60f25192fc737862a364925bc5bc352bc376f547eaf5378a32517c"
+    },
+    "attestation_expiry": {
+      "path": "defpackage/um0.java",
+      "line": 7,
+      "end_line": 19,
+      "sha256": "71f5f17fc2e2ae58cc34cdf932ab7852709854f49be551f8674b3f83f8eb30b3"
+    },
+    "attestation_success_expiry": {
+      "path": "defpackage/om0.java",
+      "line": 105,
+      "end_line": 130,
+      "sha256": "d5820c4708f4bd66fe05cdad634db43b0298dd343e44ba832f2b39ee85d8c88d"
+    },
+    "attestation_provider": {
+      "path": "defpackage/lne.java",
+      "line": 38,
+      "end_line": 110,
+      "sha256": "cddda21c85ea41e1ab74f14ad0fd055ea91feb9c92c410106e968d00fee354c8"
+    },
+    "attestation_provider_recovery": {
+      "path": "defpackage/lne.java",
+      "line": 410,
+      "end_line": 435,
+      "sha256": "cddda21c85ea41e1ab74f14ad0fd055ea91feb9c92c410106e968d00fee354c8"
+    },
+    "telemetry_config": {
+      "path": "defpackage/pr4.java",
+      "line": 1924,
+      "end_line": 1938,
+      "sha256": "eaf45422997570ab4bdc17b85d7ba4ec30e8e88ab227731c5a3adfd519793118"
+    },
+    "telemetry_factory": {
+      "path": "defpackage/pr4.java",
+      "line": 2015,
+      "end_line": 2018,
+      "sha256": "eaf45422997570ab4bdc17b85d7ba4ec30e8e88ab227731c5a3adfd519793118"
+    },
+    "telemetry_exporters_di": {
+      "path": "defpackage/or4.java",
+      "line": 1030,
+      "end_line": 1048,
+      "sha256": "09e6256c20f05212fb1b7e62a9fc74c0b43f2c55338a9b8c717c30db15ce10ba"
+    },
+    "telemetry_route_sender": {
+      "path": "defpackage/clj.java",
+      "line": 25,
+      "end_line": 86,
+      "sha256": "d52d177c1f00bff77689433fef1bd75f6151193f2a5bcb17bd1fb16a51240c1c"
+    },
+    "telemetry_repository": {
+      "path": "defpackage/alj.java",
+      "line": 47,
+      "end_line": 124,
+      "sha256": "0154d3f320455db61bf895e08108fd17d278458a2abd46616ffa846d2015390c"
+    },
+    "telemetry_token_repository": {
+      "path": "defpackage/wlj.java",
+      "line": 80,
+      "end_line": 124,
+      "sha256": "91e53441de1a781f66640bda1b372c0859d780e0bc8c633ea76f31d5c22db721"
+    },
+    "telemetry_default_okhttp": {
+      "path": "defpackage/s4g.java",
+      "line": 153,
+      "end_line": 154,
+      "sha256": "22f1ffa5ca7b0d76e8862ccf1ff2505167f2119975735974b8f435c27d32978c"
+    },
+    "telemetry_body": {
+      "path": "defpackage/g97.java",
+      "line": 16,
+      "end_line": 33,
+      "sha256": "16127a4c558cb201ac8cb037240f78cc7e3e898e9df7c5ff4209fd1a2a05806c"
+    },
+    "telemetry_mime": {
+      "path": "defpackage/ndh.java",
+      "line": 61,
+      "end_line": 64,
+      "sha256": "e4c1bddc7e233ea76b4b3d8c15cea2794af45830b87dccba4d8d1b594c6a0f95"
+    },
+    "telemetry_logs": {
+      "path": "defpackage/f32.java",
+      "line": 21,
+      "end_line": 51,
+      "sha256": "ddc685d568fe166f95aa74ac0fc9a7e0e528f8ecd14723cacf1f7b5fc68f9706"
+    },
+    "telemetry_traces": {
+      "path": "defpackage/n32.java",
+      "line": 21,
+      "end_line": 51,
+      "sha256": "b679d6618a45302798cad7e80d79e164ad303b269b4f2949588f64fdc8a9b59c"
+    },
+    "telemetry_metrics": {
+      "path": "defpackage/ncc.java",
+      "line": 24,
+      "end_line": 48,
+      "sha256": "95444b86296b82d1f52bf0f65173cbeedbe217130f4287ade6dc5126474edd8d"
+    },
+    "telemetry_response": {
+      "path": "defpackage/b5h.java",
+      "line": 282,
+      "end_line": 297,
+      "sha256": "32f06584c1e1ca8fe7e89f47721ab6c99c01d82c349b96f9a44825b8125107e8"
+    },
+    "server_retry_policy": {
+      "path": "defpackage/i80.java",
+      "line": 1120,
+      "end_line": 1175,
+      "sha256": "f22e88463e6917b15ca00ce69246c863f34473b5642f5f97ca69b8442558f8e2"
+    },
+    "auth_state_mapping": {
+      "path": "defpackage/ym.java",
+      "line": 730,
+      "end_line": 752,
+      "sha256": "a0fb7484d182f2bdb57749bd5ef75789018c239dc6f9e5ea3b88309b9dd42014"
+    },
+    "auth_state_names": {
+      "path": "defpackage/zzk.java",
+      "line": 57,
+      "end_line": 58,
+      "sha256": "b9f2968cca1435d31a83422e130db1f3cf9eddbc008ba40ccc451b9b0daa8ca1"
+    },
+    "auth_state_flow": {
+      "path": "defpackage/mq.java",
+      "line": 604,
+      "end_line": 631,
+      "sha256": "184f085ac80cce251375220895bbc67e346b00a8137b8a1642cd00bf43180127"
+    },
+    "auth_state_provider": {
+      "path": "defpackage/jyk.java",
+      "line": 19,
+      "end_line": 40,
+      "sha256": "808dbb672fd34aec834a54786a04ba1b319f30a1ce685282e7e1b3fb093697de"
+    }
+  },
+  "reconciled_findings": [
+    {
+      "id": "android-cookie-policy",
+      "confidence": "static_call_chain",
+      "finding": "Inspected core Android OkHttp builders retain NO_COOKIES, so native automatic response-cookie ingestion/reuse is not established there. Current Rust automatic cookie persistence belongs to the iOS profile; an Android profile needs an explicit policy decision and Android traffic validation."
+    },
+    {
+      "id": "attestation-enforcement",
+      "confidence": "static_call_chain",
+      "finding": "Flagged authenticated/foreground expiry-driven client flow, not a per-request proof header. Fallback-off is not actual remote treatment. Client-error submission and cached expiration do not prove backend accepts an absent or unfavorable verdict. Mandatory backend enforcement remains unknown."
+    },
+    {
+      "id": "old-install-comparison",
+      "confidence": "binary_verified",
+      "finding": "Older Android transport report comparison column says Rust supplies install ID. Current Rust conditionally omits before registration or known authentication; main architecture/parity guidance should use current behavior."
+    },
+    {
+      "id": "source-counts",
+      "confidence": "binary_verified",
+      "finding": "191 declarations/184 unique method-path pairs are a Retrofit-annotation inventory, not every app API call. Three concretely wired direct OTLP paths are now identified separately; gRPC and third-party/native work remain separate inventories."
+    },
+    {
+      "id": "stream-cardinality",
+      "confidence": "declaration_only",
+      "finding": "Android shared streaming wrapper alone does not establish original IDL cardinality. Later independent iOS metadata supplies Subscribe server-streaming and Presence Connect bidi evidence; do not retroactively present it as recovered Android IDL."
+    },
+    {
+      "id": "retire-policy",
+      "confidence": "unknown",
+      "finding": "Retained Sendbird/old HTTP code is not proof current accounts use it, and absent Android declarations are not proof iOS/server removal. Current captured native gRPC remains stronger behavior evidence for tested flows; retirement decisions need explicit supported-surface scope."
+    },
+    {
+      "id": "backend-architecture-limit",
+      "confidence": "unknown",
+      "finding": "REST and chat/presence/realtime origins identify client-facing boundaries. They do not reveal server implementation languages, storage, deployment topology, ban classifiers or backend verdict rules."
+    }
+  ],
+  "capture_requirements": [
+    {
+      "area": "Android profile",
+      "record": "Exact app/build/device/API version, authenticated vs preauth API calls, raw headers/body bytes, response bytes and timings; do not rotate identity or create a mandatory startup replay."
+    },
+    {
+      "area": "Android gRPC",
+      "record": "gzip flag and headers on empty/nonempty requests, port flag result, deadlines, trailers/rich errors, history anchors and normal stream open/cancel/reconnect/presence behavior."
+    },
+    {
+      "area": "Attestation",
+      "record": "Actual flag treatment, foreground/background/auth state, challenge/verify responses and returned absolute expiration, natural renewal/log-out/relogin boundaries; server-decrypted Google verdict policy may remain unavailable."
+    },
+    {
+      "area": "Telemetry",
+      "record": "Host, token acquisition and renewal, selected OTLP signals, body encoding/compression, batch scheduling and status handling during ordinary app use. Missing telemetry is not proven to cause restrictions; do not synthesize fabricated events."
+    },
+    {
+      "area": "Security/trust",
+      "record": "Use an authorized observable native path; a user-installed proxy CA is not trusted by the checked system-only Android config. Do not infer or remove trust protections from generic pinning strings."
+    }
+  ],
+  "limits": [
+    "Whole JADX pass reports43 errors elsewhere; exact dynamic/obfuscated/native behavior can remain outside the 542 complete generated JSON adapters.",
+    "Java-source fingerprint validation proves reproducibility/provenance, not every decompiler inference. Actual DEX annotations/resources and the selected constructor were independently checked.",
+    "No Android native traffic was supplied in this review; existing detailed traffic evidence is iOS and cannot be relabeled Android.",
+    "Telemetry wire schemas/values and all sdk payload internals were not exhaustively recovered.",
+    "TLS/HTTP2 fingerprint equivalence, remote feature treatment, endpoint server acceptance and account restriction causality remain unverified."
+  ],
+  "runtime_changes": false,
+  "app_executed": false,
+  "live_hinge_requests": 0,
+  "attestation_auth_mapping": {
+    "source_flow": "tm0.a -> new mq(jyk.d,7) -> mq.c case7 -> new ym(collector,12) -> ym.a case12 -> zzk.a",
+    "native_field_name": "isAuthenticated",
+    "lifecycle_combination": "mm0 combines isAuthenticated Boolean with foreground enum; false cancels scheduled evaluation and clears expiration",
+    "evidence_refs": [
+      "attestation_flow",
+      "auth_state_flow",
+      "auth_state_mapping",
+      "auth_state_names",
+      "auth_state_provider",
+      "attestation_lifecycle"
+    ],
+    "scope": "Resolves the foreground observer auth Boolean. Separate q40 provider-preparation startup predicate remains distinct."
+  }
+}
