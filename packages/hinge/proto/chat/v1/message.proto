@@ -1,5 +1,5 @@
 // Reconstructed from the supplied Android 10.11.0 Wire adapters; not original source.
-// Field spelling is normalized. Evidence: research/hinge/apk-chat-analysis-2026-11-06.md.
+// Field spelling is normalized using the November 6, 2026 Android chat schema audit.
 syntax = "proto3";
 package chat.v1;
 

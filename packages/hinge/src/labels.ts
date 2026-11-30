@@ -1,12 +1,12 @@
-// Android 10.12.0 compiled resources and enum audit.
+// Profile enum labels from Android 10.12.0 compiled resources.
 export const labels = {
-  "EducationAttained": {
+  EducationAttained: {
     "0": "Prefer not to say",
     "1": "High school",
     "2": "College degree",
-    "3": "Graduate degree"
+    "3": "Graduate degree",
   },
-  "Religion": {
+  Religion: {
     "0": "Prefer not to say",
     "1": "Buddhist",
     "2": "Catholic",
@@ -18,38 +18,38 @@ export const labels = {
     "8": "Agnostic",
     "9": "Atheist",
     "10": "Other",
-    "11": "Sikh"
+    "11": "Sikh",
   },
-  "Politics": {
+  Politics: {
     "0": "Prefer not to say",
     "1": "Liberal",
     "2": "Moderate",
     "3": "Conservative",
     "4": "Other",
-    "5": "Not Political"
+    "5": "Not Political",
   },
-  "DatingIntention": {
+  DatingIntention: {
     "0": "Prefer not to say",
     "1": "Life partner",
     "2": "Long-term relationship",
     "3": "Long-term relationship, open to short",
     "4": "Short-term relationship, open to long",
     "5": "Short-term relationship",
-    "6": "Figuring out my dating goals"
+    "6": "Figuring out my dating goals",
   },
-  "RelationshipType": {
+  RelationshipType: {
     "0": "Prefer not to say",
     "1": "Monogamy",
     "2": "Non-monogamy",
     "3": "Figuring out my relationship type",
-    "4": "Friends first"
+    "4": "Friends first",
   },
-  "Genders": {
+  Genders: {
     "0": "Man",
     "1": "Woman",
-    "2": "Nonbinary"
+    "2": "Nonbinary",
   },
-  "GenderIdentities": {
+  GenderIdentities: {
     "0": "Prefer not to say",
     "1": "Androgyne",
     "2": "Androgynous",
@@ -113,9 +113,9 @@ export const labels = {
     "60": "Non-binary Woman",
     "61": "Non-binary Transfeminine",
     "62": "Non-binary Transmasculine",
-    "63": "Intersex Non-binary"
+    "63": "Intersex Non-binary",
   },
-  "Pronouns": {
+  Pronouns: {
     "0": "Prefer not to say",
     "1": "she",
     "2": "her",
@@ -266,9 +266,9 @@ export const labels = {
     "147": "deles",
     "148": "delas",
     "149": "elu",
-    "150": "delu"
+    "150": "delu",
   },
-  "SexualOrientations": {
+  SexualOrientations: {
     "0": "Prefer not to say",
     "1": "Straight",
     "2": "Gay",
@@ -292,9 +292,9 @@ export const labels = {
     "20": "Skoliosexual",
     "21": "Spectrasexual",
     "22": "T4T",
-    "23": "Sapphic"
+    "23": "Sapphic",
   },
-  "Ethnicities": {
+  Ethnicities: {
     "0": "Prefer not to say",
     "1": "Native American",
     "2": "Black/African Descent",
@@ -305,29 +305,29 @@ export const labels = {
     "7": "South Asian",
     "8": "White/Caucasian",
     "9": "Other",
-    "10": "Southeast Asian"
+    "10": "Southeast Asian",
   },
-  "Children": {
+  Children: {
     "0": "Prefer not to say",
     "1": "Don't have children",
-    "2": "Have children"
+    "2": "Have children",
   },
-  "FamilyPlans": {
+  FamilyPlans: {
     "0": "Prefer not to say",
     "1": "Don't want children",
     "2": "Want children",
     "3": "Open to children",
-    "4": "Not sure yet"
+    "4": "Not sure yet",
   },
-  "Pets": {
+  Pets: {
     "0": "Prefer not to say",
     "1": "Dog",
     "2": "Cat",
     "3": "Bird",
     "4": "Fish",
-    "5": "Reptile"
+    "5": "Reptile",
   },
-  "ZodiacSign": {
+  ZodiacSign: {
     "0": "Prefer not to say",
     "1": "Aries",
     "2": "Taurus",
@@ -340,39 +340,39 @@ export const labels = {
     "9": "Sagittarius",
     "10": "Capricorn",
     "11": "Aquarius",
-    "12": "Pisces"
+    "12": "Pisces",
   },
-  "Drinking": {
+  Drinking: {
     "0": "Prefer not to say",
     "1": "Yes",
     "2": "Sometimes",
-    "3": "No"
+    "3": "No",
   },
-  "Smoking": {
+  Smoking: {
     "0": "Prefer not to say",
     "1": "Yes",
     "2": "Sometimes",
-    "3": "No"
+    "3": "No",
   },
-  "Marijuana": {
+  Marijuana: {
     "0": "Prefer not to say",
     "1": "Yes",
     "2": "Sometimes",
-    "3": "No"
+    "3": "No",
   },
-  "Drugs": {
+  Drugs: {
     "0": "Prefer not to say",
     "1": "Yes",
     "2": "Sometimes",
-    "3": "No"
+    "3": "No",
   },
-  "GenderPreferences": {
+  GenderPreferences: {
     "0": "Men",
     "1": "Women",
     "2": "Everyone",
-    "3": "Nonbinary people"
+    "3": "Nonbinary people",
   },
-  "LanguagesSpoken": {
+  LanguagesSpoken: {
     "1": "Afrikaans",
     "2": "Albanian",
     "3": "Amharic",
@@ -516,6 +516,6 @@ export const labels = {
     "141": "French Sign Language",
     "142": "Spanish Sign Language",
     "143": "Italian Sign Language",
-    "144": "Klingon"
-  }
+    "144": "Klingon",
+  },
 } as const;

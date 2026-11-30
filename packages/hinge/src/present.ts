@@ -1,6 +1,6 @@
 import type { ResponseData } from "./contracts";
-import { labels } from "./generated/labels";
 import type { Message } from "./generated/proto/chat/v1/message_pb";
+import { labels } from "./labels";
 
 export type LabelFamily = keyof typeof labels;
 export function label(family: LabelFamily, id: number): string | number {

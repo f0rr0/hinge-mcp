@@ -43,6 +43,6 @@ verify the exact thread before local reconciliation. Preserve the original
 approval ID and confirmed bubbles. Avoid retries with another ID, altered
 wording, or a lower-level call. A content warning requires human review.
 
-The [native contract evidence](../../../research/hinge/capture-parity-2026-11-08.md)
+The [OpenAPI contract](../../../packages/hinge/openapi/hinge.openapi.json)
 records the observed wire behavior. A successful read does not establish
 permission for a write or guarantee future eligibility.

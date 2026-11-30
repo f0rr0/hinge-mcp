@@ -10,4 +10,4 @@ bun run --filter @f0rr0/hinge-mcp build
 
 Commit regenerated API types with OpenAPI changes and generated TypeScript with
 protobuf changes. The [SDK guide](packages/hinge/README.md) lists the generation
-commands and evidence inputs.
+commands. Keep capture evidence in the ignored `research/` directory.

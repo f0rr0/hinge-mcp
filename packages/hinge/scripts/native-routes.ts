@@ -1,5 +1,22 @@
-import android from "../../../research/hinge/captures/android-10.12.0-2026-11-07.http-api.json";
-import ios from "../../../research/hinge/captures/ios-10.11.0-2026-11-07.http-api.json";
+import { readLocalEvidence } from "./local-evidence";
+
+type AndroidCall = {
+  id: string;
+  method: string;
+  path: string;
+  resolved_url_template?: string | null;
+  body_types: string[];
+  response_type: string;
+};
+type IosEndpoint = {
+  type: string;
+  route_associations: { path: string }[];
+  method_capabilities: { method: string }[];
+};
+const [android, ios] = await Promise.all([
+  readLocalEvidence<{ calls: AndroidCall[] }>("android-10.12.0-2026-11-07.http-api.json"),
+  readLocalEvidence<{ endpoints: IosEndpoint[] }>("ios-10.11.0-2026-11-07.http-api.json"),
+]);
 
 type Access = "read" | "write" | "documented";
 type NativeOperation = {

@@ -1,11 +1,11 @@
 import { createRegistry, type DescMessage, equals, fromBinary, toBinary } from "@bufbuild/protobuf";
 import type { AnySchema } from "ajv";
-import inventory from "../../../research/hinge/captures/native-2026-11-08.capture-inventory.json";
 import spec from "../openapi/hinge.openapi.json";
 import { validate } from "../src/contracts";
 import { ChatService } from "../src/generated/proto/chat/v1/chat_pb";
 import { Health } from "../src/generated/proto/grpc/health/v1/health_pb";
 import { PresenceService } from "../src/generated/proto/presence/v1/presence_pb";
+import { readLocalEvidence } from "./local-evidence";
 
 type JsonMedia = { content?: Record<string, { schema: AnySchema } | undefined> };
 type CapturedOperation = {
@@ -26,6 +26,9 @@ type Exchange = {
 
 const [corpus, frames] = Bun.argv.slice(2);
 if (!corpus || !frames) throw new Error("Supply the offline corpus and protobuf roundtrip exports");
+const inventory = await readLocalEvidence<{
+  operations: { host: string; method: string; path: string }[];
+}>("native-2026-11-08.capture-inventory.json");
 const paths = spec.paths as unknown as Record<string, Record<string, CapturedOperation>>;
 const api = "prod-api.hingeaws.net";
 const observed = new Set<string>();

@@ -27,19 +27,22 @@ current app session ID separately from the stable installation ID.
 
 Chat and presence default to port 50051. Set `grpc.chatPort` and
 `grpc.presencePort` independently to 443 when verified for your environment.
-See the [Android port selector](../../research/hinge/android-chat-contracts-2026-11-06.md#service-and-path-inventory)
-and [iOS port cases](../../research/hinge/ios-release-delta-2026-11-07.md#chat-wire-stability-and-native-ownership-changes).
 
 ## Development
 
 Run `bun run check` from the repository root. The gRPC fixture requires Node.
-The [capture audit](../../research/hinge/capture-parity-2026-11-08.md) and
-[artifact audit](../../research/hinge/native-release-refresh-2026-11-07.md)
-record the evidence. Rebuild or check it offline from this package.
+From this package, regenerate TypeScript using the committed OpenAPI and protobuf
+files.
+
+```sh
+bun run generate:api
+bun run generate:proto
+```
+
+Optional offline capture checks use locally retained files under the ignored
+`research/hinge/captures/` directory and separate corpus exports.
 
 ```sh
 bun scripts/capture-spec.ts /absolute/corpus-private.json
-bun run generate:api
-bun run generate:proto
 bun scripts/verify-captures.ts /absolute/corpus-private.json /absolute/rust-protobuf-roundtrips-private.json
 ```

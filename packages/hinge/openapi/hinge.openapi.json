@@ -2889,7 +2889,7 @@
           }
         },
         "x-hinge-sdk": "read",
-        "x-evidence": "research/hinge/voice-playback-2026-11-11.md"
+        "x-evidence": "Native signed voice playback validation on November 11, 2026."
       }
     },
     "/chat.v1.ChatService/CreateConversation": {

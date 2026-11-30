@@ -1,4 +1,5 @@
 import { isAbsolute } from "node:path";
+import { readLocalEvidence } from "./local-evidence";
 import { accountRoutes } from "./native-account";
 import { contentRoutes } from "./native-content";
 import { moderationRoutes } from "./native-moderation";
@@ -50,9 +51,7 @@ const hosts = new Set([
 ]);
 const jsonMedia = "application/json";
 const output = new URL("../openapi/hinge.openapi.json", import.meta.url);
-const reference = (await Bun.file(
-  new URL("../../../research/hinge/captures/native-reference.openapi.json", import.meta.url),
-).json()) as {
+const reference = await readLocalEvidence<{
   paths: Record<
     string,
     Record<
@@ -67,7 +66,7 @@ const reference = (await Bun.file(
     >
   >;
   components: { schemas: Record<string, unknown> };
-};
+}>("native-reference.openapi.json");
 
 function record(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -677,7 +676,7 @@ paths[voicePath] ??= {
       },
     },
     "x-hinge-sdk": "read",
-    "x-evidence": "research/hinge/voice-playback-2026-11-11.md",
+    "x-evidence": "Native signed voice playback validation on November 11, 2026.",
   },
 };
 

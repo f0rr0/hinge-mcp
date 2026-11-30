@@ -5,7 +5,7 @@ harnesses.
 
 - [TypeScript SDK](packages/hinge/README.md) and [OpenAPI contract](packages/hinge/openapi/hinge.openapi.json)
 - [Standalone MCP](apps/hinge-mcp-ts/README.md)
-- [Hinge research](research/hinge/README.md) and [native protobuf definitions](packages/hinge/proto/)
+- [Native protobuf definitions](packages/hinge/proto/)
 
 ```sh
 bun install --frozen-lockfile
