@@ -6,5 +6,5 @@ Scalar.createApiReference("#reference", {
   agent: { disabled: true },
   documentDownloadType: "direct",
   showOperationId: true,
-  showExtensions: ["x-hinge-sdk", "x-live-read"],
+  showExtensions: ["x-hinge-sdk"],
 });

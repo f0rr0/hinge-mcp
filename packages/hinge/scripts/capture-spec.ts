@@ -11,8 +11,6 @@ import { socialRoutes } from "./native-social";
 // recordings. Read only structural facts here and never echo capture data.
 type Wire = {
   headers: [string, string][];
-  trailers?: [string, string][] | null;
-  complete: boolean;
   json?: unknown;
 };
 type Capture = {
@@ -361,7 +359,7 @@ const writes: Record<string, { description: string; id?: string }> = {
   "POST /rate/v1/match": {
     id: "removeMatch",
     description:
-      "Read the exact active connection first. Use the configured session ID and a stable rating ID with the captured connection/block payload.",
+      "Read the active connection first. Use the configured session ID and a stable rating ID.",
   },
   "POST /store/boost/activate": {
     id: "activateBoost",
@@ -377,13 +375,12 @@ const rpcNotes: Record<string, string> = {
   Subscribe:
     "One passive subscription per client. An abort signal is required and the call is capped at six minutes.",
   CreateConversation:
-    "Requires confirmation and an exact active match. The SDK checks up to ten conversation pages and returns an existing active conversation when found.",
+    "Requires confirmation and an active match. Returns the existing conversation if available.",
   SendMessage:
     "Text, read receipts, emoji and typing require confirmation, fresh active conversation and head checks, and a foreground acknowledgment. Quotes and reactions target displayed messages. Text requires a stable deduplication ID. Typing composition is capped at 20 seconds. Acknowledgment records service acceptance.",
   Watch:
     "One passive watch per chat or presence service. An abort signal is required and the call is capped at 30 seconds.",
-  Connect:
-    "Internal foreground exchange for a confirmed chat action. An acknowledgment must identify the session account.",
+  Connect: "Used by the SDK before a confirmed chat action.",
 };
 const readNotes: Record<string, string> = {
   getPublicProfiles:
@@ -466,25 +463,15 @@ for (const [key, captures] of [...groups].sort(([a], [b]) => a.localeCompare(b, 
           : medium
             ? "media"
             : "documented";
-  const servers = isRpc
+  const servers: { url: string; description?: string }[] = isRpc
     ? [
-        { url: `https://${host}:50051`, description: "Observed native traffic and legacy default" },
+        { url: `https://${host}:50051`, description: "Default gRPC port" },
         {
           url: `https://${host}:443`,
-          description: "Native HTTPS port selection. No fallback on error.",
+          description: "HTTPS gRPC port",
         },
       ]
-    : [{ url: `https://${host}`, description: "Observed native origin" }];
-  const documentedReason =
-    executable === "documented"
-      ? path.startsWith("/attestation/")
-        ? "Requires a native App Attest key and device-generated proof."
-        : path === "/user/repeat"
-          ? "The native Repeat action’s effect on recommendation state is unverified. Provided for native workflow reference."
-          : path === "/store/v2/subscription"
-            ? "Synchronizes an existing App Store transaction using the native billing flow."
-            : "Requires authentic events from native instrumentation."
-      : undefined;
+    : [{ url: `https://${host}` }];
   const operationId =
     action?.id ??
     earlier?.operationId ??
@@ -497,12 +484,13 @@ for (const [key, captures] of [...groups].sort(([a], [b]) => a.localeCompare(b, 
           .map((word) => word[0]?.toUpperCase() + word.slice(1))
           .join("")}`);
   const description =
-    action?.description ??
-    documentedReason ??
-    (rpcName ? rpcNotes[rpcName] : readNotes[operationId]) ??
-    (medium
-      ? "Use the exact native CDN URL. Media GETs carry no account credentials or redirects. The SDK accepts one byte range."
-      : undefined);
+    executable === "documented"
+      ? undefined
+      : (action?.description ??
+        (rpcName ? rpcNotes[rpcName] : readNotes[operationId]) ??
+        (medium
+          ? "Use the exact native CDN URL. Media GETs carry no account credentials or redirects. The SDK accepts one byte range."
+          : undefined));
   const query = captures.map((c) => new URL(c.path, `https://${host}`).searchParams);
   const parameters: unknown[] = [...path.matchAll(/\{(\w+)\}/g)].map(([, name]) => ({
     in: "path",
@@ -544,7 +532,9 @@ for (const [key, captures] of [...groups].sort(([a], [b]) => a.localeCompare(b, 
     responses[status] = {
       description: isRpc
         ? "HTTP status. gRPC status and trailers determine RPC success."
-        : `Observed HTTP ${status}.`,
+        : status >= 200 && status < 300
+          ? "Successful response."
+          : `HTTP ${status} response.`,
       ...(samples.length ? { content: json(responseShape(path, method, samples)) } : {}),
       ...(medium && status < 300
         ? {
@@ -617,15 +607,6 @@ for (const [key, captures] of [...groups].sort(([a], [b]) => a.localeCompare(b, 
       : {}),
     responses,
     "x-hinge-sdk": executable,
-    "x-capture": {
-      requests: captures.length,
-      completed: captures.filter((c) =>
-        isRpc
-          ? header(c.response, "grpc-status") !== undefined ||
-            c.response?.trailers?.some(([name]) => name.toLowerCase() === "grpc-status")
-          : c.response?.complete,
-      ).length,
-    },
   };
   const already = paths[path]?.[verb];
   if (already) {
@@ -633,8 +614,6 @@ for (const [key, captures] of [...groups].sort(([a], [b]) => a.localeCompare(b, 
     if (path !== "/grpc.health.v1.Health/Watch") throw new Error(`Ambiguous host for ${path}`);
     const merged = already as typeof operation;
     merged.servers?.push(...servers);
-    merged["x-capture"].requests += operation["x-capture"].requests;
-    merged["x-capture"].completed += operation["x-capture"].completed;
   } else {
     const methods = paths[path] ?? {};
     methods[verb] = operation;
@@ -677,7 +656,6 @@ paths[voicePath] ??= {
       },
     },
     "x-hinge-sdk": "read",
-    "x-evidence": "Native signed voice playback validation on November 11, 2026.",
   },
 };
 
@@ -694,7 +672,7 @@ const schema = {
     title: "Hinge native API",
     version,
     description:
-      "Unofficial native wire contracts. Confirm SDK writes explicitly. The client stops after a refusal or uncertain write. x-capture records retained exchanges, x-hinge-native records static evidence, and x-hinge-sdk records SDK access.",
+      "Unofficial Hinge API reference. Use x-hinge-sdk to check how an operation is exposed. Operations marked documented are for reference only. SDK writes require confirmation.",
     license: { name: "MIT OR Apache-2.0", identifier: "MIT OR Apache-2.0" },
   },
   servers: [{ url: `https://${api}` }],

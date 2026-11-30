@@ -7,7 +7,7 @@ import {
   nullableString,
 } from "./native-routes";
 
-const emptySuccess = { description: "Native Android declaration returns Unit." };
+const emptySuccess = { description: "Success. No response schema is defined." };
 const orbitKindConfig = {
   type: ["object", "null"],
   properties: {

@@ -1,17 +1,27 @@
-# Hinge for Bun
+# Hinge SDK
 
-An unofficial TypeScript SDK for native Hinge REST and gRPC. The
-[OpenAPI contract](openapi/hinge.openapi.json) documents access, prerequisites,
-response schemas and evidence for each operation.
+An unofficial TypeScript client for Hinge on Bun 1.4.4 or later.
+
+## Install
+
+Once the SDK is published to npm, install it with Bun.
 
 ```sh
 bun add @f0rr0/hinge
 ```
 
+## Read your matches
+
+Use an authenticated SDK session file for your own account. Session files
+contain credentials. Keep them private.
+
 ```ts
 import { HingeClient, loadSession } from "@f0rr0/hinge";
 
-const client = new HingeClient({ session: await loadSession("/private/hinge-session.json") });
+const client = new HingeClient({
+  session: await loadSession("/path/to/hinge-session.json"),
+});
+
 try {
   const { data } = await client.read("listConnections");
   console.log(data.connections.length);
@@ -20,33 +30,19 @@ try {
 }
 ```
 
-REST reads return the native body, status and headers. Each `client.write`
-takes `confirm: true`. Reconcile a refusal or uncertain write before creating
-another client. `client.chat` returns decoded protobuf with `bigint` timestamps.
-Use `presentProfile`, `presentPreferences` and `presentMessage` for display.
+Use `saveSession(path, client.snapshot())` to save the current session. Keep one
+writer per session file.
 
-Use one writer per session file. `saveSession(path, client.snapshot())` replaces
-an owner-only file. Leave opaque credential expiry as `null` and supply the
-current app session ID separately from the stable installation ID.
+## API reference
 
-Chat and presence default to port 50051. Set `grpc.chatPort` and
-`grpc.presencePort` independently to 443 when verified for your environment.
+- `client.read()` returns the response body, status, and headers.
+- `client.write()` requires `confirm: true`. Check the outcome in Hinge before
+  retrying an uncertain write.
+- `client.chat` handles gRPC chat calls. Use `presentMessage()` to format
+  messages for display.
 
-## Development
+Chat and presence use port 50051 by default. Set `grpc.chatPort` and
+`grpc.presencePort` if your environment uses port 443.
 
-Run `bun run check` from the repository root. The gRPC fixture requires Node.
-From this package, regenerate TypeScript using the committed OpenAPI and protobuf
-files.
-
-```sh
-bun run generate:api
-bun run generate:proto
-```
-
-Optional offline capture checks use locally retained files under the ignored
-`research/hinge/captures/` directory and separate corpus exports.
-
-```sh
-bun scripts/capture-spec.ts /absolute/corpus-private.json
-bun scripts/verify-captures.ts /absolute/corpus-private.json /absolute/rust-protobuf-roundtrips-private.json
-```
+See the [API reference](https://f0rr0.github.io/hinge-mcp/) for operations and
+response schemas. The package also exports `@f0rr0/hinge/openapi.json`.

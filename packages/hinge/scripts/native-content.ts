@@ -148,7 +148,7 @@ export const contentRoutes = {
       {
         response: jsonSuccess(
           object({ contentId: nullableString, created: time, expiresAt: time }, [], true),
-          "The Android DTO includes the assigned ID and dates.",
+          "Returns the assigned content ID, creation time, and expiration time.",
         ),
         body: input(
           {

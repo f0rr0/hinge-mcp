@@ -3,7 +3,7 @@
   "info": {
     "title": "Hinge native API",
     "version": "0.1.0",
-    "description": "Unofficial native wire contracts. Confirm SDK writes explicitly. The client stops after a refusal or uncertain write. x-capture records retained exchanges, x-hinge-native records static evidence, and x-hinge-sdk records SDK access.",
+    "description": "Unofficial Hinge API reference. Use x-hinge-sdk to check how an operation is exposed. Operations marked documented are for reference only. SDK writes require confirmation.",
     "license": {
       "name": "MIT OR Apache-2.0",
       "identifier": "MIT OR Apache-2.0"
@@ -1131,7 +1131,6 @@
         ],
         "operationId": "getAppealStatus",
         "summary": "Read the current appeal in the native ban flow",
-        "description": "The Android ban-notice screen loads the current appeal before fetching its notice copy. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -1139,7 +1138,7 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1177,20 +1176,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "ye0.b:GET:/appeal",
-              "requestModels": [],
-              "responseModel": "co.hinge.subsystem.login.banned.impl.data.GetAppealResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.BanAppealEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       },
       "post": {
         "tags": [
@@ -1198,7 +1184,6 @@
         ],
         "operationId": "submitAccountAppeal",
         "summary": "Submit an account appeal",
-        "description": "Requires the native moderation review and eligibility check. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -1225,25 +1210,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "ye0.c:POST:/appeal",
-              "requestModels": [
-                "co.hinge.subsystem.login.banned.impl.data.CreateAppealRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.BanAppealEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/appeal/removedcontent": {
@@ -1253,7 +1223,6 @@
         ],
         "operationId": "appealRemovedContent",
         "summary": "Appeal one content removal",
-        "description": "Requires the native moderation review and eligibility check. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -1285,31 +1254,15 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "e54.a:POST:/appeal/removedcontent",
-              "requestModels": [
-                "co.hinge.content_takedown.models.AppealRemovedContentRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.RemovedContentAppealEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/attestation/v1/challenge": {
       "post": {
         "operationId": "postAttestationV1Challenge",
-        "description": "Requires a native App Attest key and device-generated proof.",
         "summary": "POST /attestation/v1/challenge",
         "tags": [
           "attestation"
@@ -1321,7 +1274,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1343,17 +1296,12 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-capture": {
-          "requests": 4,
-          "completed": 4
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/attestation/v1/ios/assert": {
       "post": {
         "operationId": "postAttestationV1IosAssert",
-        "description": "Requires a native App Attest key and device-generated proof.",
         "summary": "POST /attestation/v1/ios/assert",
         "tags": [
           "attestation"
@@ -1392,7 +1340,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1426,17 +1374,12 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/attestation/v1/ios/attest": {
       "post": {
         "operationId": "postAttestationV1IosAttest",
-        "description": "Requires a native App Attest key and device-generated proof.",
         "summary": "POST /attestation/v1/ios/attest",
         "tags": [
           "attestation"
@@ -1475,7 +1418,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1497,11 +1440,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/auth/conflict": {
@@ -1511,7 +1450,6 @@
         ],
         "operationId": "resolveAuthConflict",
         "summary": "Resolve a credential conflict",
-        "description": "Native account conflict resolution requires the account choice and credential challenge from the active sign-in flow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -1550,7 +1488,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1595,22 +1533,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.n:POST:/auth/conflict",
-              "requestModels": [
-                "co.hinge.domain.models.auth.ConflictDecision"
-              ],
-              "responseModel": "co.hinge.domain.models.auth.NewAuthResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.AuthConflictEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/auth/device/validate": {
@@ -1620,7 +1543,6 @@
         ],
         "operationId": "validateDeviceAuthChallenge",
         "summary": "Validate a device sign-in challenge",
-        "description": "Requires the unexpired case and verification code issued during a native device challenge. This can establish a signed-in session. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [],
         "requestBody": {
           "required": true,
@@ -1655,7 +1577,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1700,22 +1622,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "zh5.b:POST:/auth/device/validate",
-              "requestModels": [
-                "co.hinge.auth_verification.data.device.api.ValidateDeviceVerificationCodeRequest"
-              ],
-              "responseModel": "co.hinge.domain.models.auth.NewAuthResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.AuthDeviceValidationEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/auth/google": {
@@ -1725,7 +1632,6 @@
         ],
         "operationId": "removeGoogleCredentials",
         "summary": "Remove a Google sign-in method",
-        "description": "Removes an account recovery or sign-in method. The permitted remaining credentials and recovery workflow need separate verification. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -1733,23 +1639,10 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.p0:DELETE:/auth/google",
-              "requestModels": [],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.AuthGoogleEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       },
       "post": {
         "tags": [
@@ -1757,7 +1650,6 @@
         ],
         "operationId": "signInWithGoogle",
         "summary": "Authenticate with Google credentials",
-        "description": "Requires a Google ID token obtained through the account holder's native sign-in flow and a compatible installation. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [],
         "requestBody": {
           "required": true,
@@ -1788,7 +1680,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1833,22 +1725,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "xzf.e:POST:/auth/google",
-              "requestModels": [
-                "co.hinge.domain.models.auth.GoogleCredentials"
-              ],
-              "responseModel": "co.hinge.domain.models.auth.NewAuthResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.AuthGoogleNoAuthEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       },
       "put": {
         "tags": [
@@ -1856,7 +1733,6 @@
         ],
         "operationId": "addGoogleCredentials",
         "summary": "Add a Google sign-in method",
-        "description": "Changes the account's sign-in methods using a fresh Google ID token and the native credential-linking flow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -1883,7 +1759,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1903,22 +1779,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.f0:PUT:/auth/google",
-              "requestModels": [
-                "co.hinge.domain.models.auth.AddGoogleCredentials"
-              ],
-              "responseModel": "co.hinge.domain.models.auth.AddCredentialsResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.AuthGoogleEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/auth/logout": {
@@ -1928,7 +1789,6 @@
         ],
         "operationId": "logoutAccount",
         "summary": "End the authenticated native session",
-        "description": "This GET ends authenticated state. Native acknowledgment, local credential disposal and in-flight action handling require an explicit logout workflow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -1936,23 +1796,10 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.b:GET:/auth/logout",
-              "requestModels": [],
-              "responseModel": "jwg<kotlin.Unit>"
-            }
-          ],
-          "ios": [
-            "ApiCore.AuthLogoutEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/auth/lookup": {
@@ -1962,7 +1809,6 @@
         ],
         "operationId": "lookupGoogleAccount",
         "summary": "Look up an account during Google sign-in",
-        "description": "Account existence lookup is scoped to the active platform authentication flow and requires the account holder's Google ID token. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [],
         "requestBody": {
           "required": true,
@@ -1989,7 +1835,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2008,22 +1854,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "xzf.b:POST:/auth/lookup",
-              "requestModels": [
-                "co.hinge.domain.models.auth.VerifyCredentials$Google"
-              ],
-              "responseModel": "co.hinge.domain.models.auth.LookupResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.AuthLookupEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/auth/refresh": {
@@ -2033,7 +1864,6 @@
         ],
         "operationId": "refreshAccountCredentials",
         "summary": "Refresh account credentials",
-        "description": "This GET returns replacement credential state. Native failure handling and durable credential replacement must be implemented together. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -2041,7 +1871,7 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2086,20 +1916,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.e0:GET:/auth/refresh",
-              "requestModels": [],
-              "responseModel": "co.hinge.domain.models.auth.NewAuthResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.AuthRefreshEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/auth/settings": {
@@ -2116,7 +1933,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2150,11 +1967,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/auth/sms": {
@@ -2164,7 +1977,6 @@
         ],
         "operationId": "signInWithFirebaseSms",
         "summary": "Authenticate with a Firebase SMS credential",
-        "description": "Requires the authorized Firebase phone verification flow and its issued token. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [],
         "requestBody": {
           "required": true,
@@ -2195,7 +2007,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2240,22 +2052,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "xzf.a:POST:/auth/sms",
-              "requestModels": [
-                "co.hinge.domain.models.auth.FirebaseSmsCredentials"
-              ],
-              "responseModel": "co.hinge.domain.models.auth.NewAuthResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.AuthSmsEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       },
       "put": {
         "tags": [
@@ -2263,7 +2060,6 @@
         ],
         "operationId": "addFirebaseSmsCredentials",
         "summary": "Attach a Firebase phone sign-in method",
-        "description": "Changes account phone credentials using a token issued by the native Firebase linking flow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -2290,25 +2086,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.k:PUT:/auth/sms",
-              "requestModels": [
-                "co.hinge.domain.models.auth.AddFirebaseCredentials"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.AuthSmsEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/auth/sms/v2": {
@@ -2353,7 +2134,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2391,11 +2172,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "write"
       },
       "put": {
         "tags": [
@@ -2403,7 +2180,6 @@
         ],
         "operationId": "updateSmsV2Credentials",
         "summary": "Verify SMS credentials for a signed-in account",
-        "description": "Requires the signed-in phone credential change flow and the matching issued code. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -2442,25 +2218,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "wci.a:PUT:/auth/sms/v2",
-              "requestModels": [
-                "co.hinge.auth.data.VerifySmsCodeRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.AuthSmsV2Endpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/auth/sms/v2/initiate": {
@@ -2497,17 +2258,13 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200."
+            "description": "Successful response."
           },
           "default": {
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/authz/permissions": {
@@ -2524,7 +2281,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2549,11 +2306,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/boost": {
@@ -2570,7 +2323,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2595,11 +2348,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/boost/bystart": {
@@ -2626,7 +2375,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2664,11 +2413,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 1,
-          "completed": 1
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/bpyk": {
@@ -2685,7 +2430,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2737,11 +2482,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/cdn/token": {
@@ -2793,7 +2534,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2831,11 +2572,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 1,
-          "completed": 1
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/cdn/v1/token/connection-asset-url": {
@@ -2888,14 +2625,13 @@
             }
           }
         },
-        "x-hinge-sdk": "read",
-        "x-evidence": "Native signed voice playback validation on November 11, 2026."
+        "x-hinge-sdk": "read"
       }
     },
     "/chat.v1.ChatService/CreateConversation": {
       "post": {
         "operationId": "chatCreateConversation",
-        "description": "Requires confirmation and an exact active match. The SDK checks up to ten conversation pages and returns an existing active conversation when found.",
+        "description": "Requires confirmation and an active match. Returns the existing conversation if available.",
         "summary": "POST /chat.v1.ChatService/CreateConversation",
         "tags": [
           "gRPC"
@@ -2903,11 +2639,11 @@
         "servers": [
           {
             "url": "https://chat.hingeprod.net:50051",
-            "description": "Observed native traffic and legacy default"
+            "description": "Default gRPC port"
           },
           {
             "url": "https://chat.hingeprod.net:443",
-            "description": "Native HTTPS port selection. No fallback on error."
+            "description": "HTTPS gRPC port"
           }
         ],
         "security": [
@@ -2945,11 +2681,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "grpc",
-        "x-capture": {
-          "requests": 8,
-          "completed": 7
-        }
+        "x-hinge-sdk": "grpc"
       }
     },
     "/chat.v1.ChatService/ListConversations": {
@@ -2963,11 +2695,11 @@
         "servers": [
           {
             "url": "https://chat.hingeprod.net:50051",
-            "description": "Observed native traffic and legacy default"
+            "description": "Default gRPC port"
           },
           {
             "url": "https://chat.hingeprod.net:443",
-            "description": "Native HTTPS port selection. No fallback on error."
+            "description": "HTTPS gRPC port"
           }
         ],
         "security": [
@@ -3005,11 +2737,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "grpc",
-        "x-capture": {
-          "requests": 14,
-          "completed": 13
-        }
+        "x-hinge-sdk": "grpc"
       }
     },
     "/chat.v1.ChatService/ListMessages": {
@@ -3023,11 +2751,11 @@
         "servers": [
           {
             "url": "https://chat.hingeprod.net:50051",
-            "description": "Observed native traffic and legacy default"
+            "description": "Default gRPC port"
           },
           {
             "url": "https://chat.hingeprod.net:443",
-            "description": "Native HTTPS port selection. No fallback on error."
+            "description": "HTTPS gRPC port"
           }
         ],
         "security": [
@@ -3065,11 +2793,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "grpc",
-        "x-capture": {
-          "requests": 77,
-          "completed": 77
-        }
+        "x-hinge-sdk": "grpc"
       }
     },
     "/chat.v1.ChatService/SendMessage": {
@@ -3083,11 +2807,11 @@
         "servers": [
           {
             "url": "https://chat.hingeprod.net:50051",
-            "description": "Observed native traffic and legacy default"
+            "description": "Default gRPC port"
           },
           {
             "url": "https://chat.hingeprod.net:443",
-            "description": "Native HTTPS port selection. No fallback on error."
+            "description": "HTTPS gRPC port"
           }
         ],
         "security": [
@@ -3125,11 +2849,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "grpc",
-        "x-capture": {
-          "requests": 182,
-          "completed": 182
-        }
+        "x-hinge-sdk": "grpc"
       }
     },
     "/chat.v1.ChatService/Subscribe": {
@@ -3143,11 +2863,11 @@
         "servers": [
           {
             "url": "https://chat.hingeprod.net:50051",
-            "description": "Observed native traffic and legacy default"
+            "description": "Default gRPC port"
           },
           {
             "url": "https://chat.hingeprod.net:443",
-            "description": "Native HTTPS port selection. No fallback on error."
+            "description": "HTTPS gRPC port"
           }
         ],
         "security": [
@@ -3185,17 +2905,12 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "grpc",
-        "x-capture": {
-          "requests": 20,
-          "completed": 0
-        }
+        "x-hinge-sdk": "grpc"
       }
     },
     "/clienttelemetryauth/token": {
       "post": {
         "operationId": "postClienttelemetryauthToken",
-        "description": "Requires authentic events from native instrumentation.",
         "summary": "POST /clienttelemetryauth/token",
         "tags": [
           "clienttelemetryauth"
@@ -3207,7 +2922,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3229,11 +2944,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/codeval/device/resend": {
@@ -3243,7 +2954,6 @@
         ],
         "operationId": "resendDeviceVerificationCode",
         "summary": "Resend a device challenge code",
-        "description": "Sends an external code for an active sign-in challenge. Case ownership and resend eligibility are part of the native challenge workflow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [],
         "requestBody": {
           "required": true,
@@ -3270,25 +2980,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "zh5.a:POST:/codeval/device/resend",
-              "requestModels": [
-                "co.hinge.auth_verification.data.device.api.ResendDeviceVerificationCodeRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.DeviceValidationResendEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/codeval/email/resend": {
@@ -3298,7 +2993,6 @@
         ],
         "operationId": "resendAccountEmailCode",
         "summary": "Resend an account email verification code",
-        "description": "Sends an external code for the account email. The prerequisite email-verification screen and resend eligibility are outside the retained traffic. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -3306,23 +3000,10 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "ds6.a:POST:/codeval/email/resend",
-              "requestModels": [],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.EmailValidationResendEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/codeval/email/validate": {
@@ -3332,7 +3013,6 @@
         ],
         "operationId": "validateAccountEmailCode",
         "summary": "Validate an account email verification code",
-        "description": "Changes account verification state using the code issued for the authenticated email verification flow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -3359,25 +3039,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "ds6.b:POST:/codeval/email/validate",
-              "requestModels": [
-                "co.hinge.auth_verification.data.email.api.ValidateEmailVerificationCodeRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.EmailValidateEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/config/safetyarticles": {
@@ -3394,7 +3059,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3492,11 +3157,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/config/v3": {
@@ -3523,7 +3184,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4098,11 +3759,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/config/v3/preferences": {
@@ -4129,7 +3786,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4423,11 +4080,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 11,
-          "completed": 11
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/connection/hide": {
@@ -4465,7 +4118,7 @@
         },
         "responses": {
           "202": {
-            "description": "Observed HTTP 202.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4480,11 +4133,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/connection/lanenudge/view": {
@@ -4494,7 +4143,6 @@
         ],
         "operationId": "recordLaneNudgeView",
         "summary": "Record a native lane nudge impression",
-        "description": "The native caller records an actual displayed nudge. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -4522,25 +4170,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.o0:POST:/connection/lanenudge/view",
-              "requestModels": [
-                "co.hinge.domain.dto.RecordLaneNudgeViewedRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.ConnectionLaneNudgeViewEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/connection/phonenumber": {
@@ -4550,7 +4183,6 @@
         ],
         "operationId": "recordPhoneNumberExchange",
         "summary": "Record a phone number exchange",
-        "description": "The native caller supplies the selected match and the actual exchange event time. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -4583,25 +4215,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.r:PATCH:/connection/phonenumber",
-              "requestModels": [
-                "co.hinge.domain.models.subjects.NumberExchangedRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.PhoneNumberExchangeEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/connection/subject/{subjectId}": {
@@ -4629,7 +4246,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4826,11 +4443,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/connection/unhide": {
@@ -4840,7 +4453,7 @@
         ],
         "operationId": "unhideConnection",
         "summary": "Unhide one selected connection",
-        "description": "Read the exact active connection within one minute. Its native isHidden flag must be true. The write consumes that observation. Wire contract derived from native artifacts. Server behavior is unverified.",
+        "description": "Read the exact active connection within one minute. Its native isHidden flag must be true. The write consumes that observation.",
         "security": [
           {
             "bearerAuth": []
@@ -4868,25 +4481,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.O:PUT:/connection/unhide",
-              "requestModels": [
-                "co.hinge.domain.dto.HideRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.UnhideConnectionEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/connection/unmatchreporting/remove": {
@@ -4896,7 +4494,6 @@
         ],
         "operationId": "removePastMatchFromReporting",
         "summary": "Remove a past match from the reporting list",
-        "description": "This changes the availability of a past match for reporting. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -4924,25 +4521,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "wde.b:POST:/connection/unmatchreporting/remove",
-              "requestModels": [
-                "co.hinge.unmatched_reporting.data.RemovePastMatchRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.ConnectionUnmatchRemoveEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/connection/v2": {
@@ -4959,7 +4541,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5198,11 +4780,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 25,
-          "completed": 25
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/consent/user/blocking": {
@@ -5219,7 +4797,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5268,11 +4846,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 21,
-          "completed": 21
-        }
+        "x-hinge-sdk": "read"
       },
       "post": {
         "tags": [
@@ -5280,7 +4854,6 @@
         ],
         "operationId": "submitBlockingConsents",
         "summary": "Record blocking consent choices",
-        "description": "Requires the account holder to review and expressly accept the displayed policy version. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -5326,25 +4899,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "wx3.d:POST:/consent/user/blocking",
-              "requestModels": [
-                "co.hinge.domain.models.tsp.UserBlockingConsentRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.BlockingConsentsEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/consent/user/get": {
@@ -5386,7 +4944,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5536,11 +5094,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 8,
-          "completed": 8
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/consent/user/message": {
@@ -5557,7 +5111,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5606,11 +5160,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 6,
-          "completed": 6
-        }
+        "x-hinge-sdk": "read"
       },
       "post": {
         "tags": [
@@ -5618,7 +5168,6 @@
         ],
         "operationId": "submitMessageConsents",
         "summary": "Record message consent choices",
-        "description": "Requires the consent item shown to the account holder and their affirmative choice. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -5658,25 +5207,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "wx3.e:POST:/consent/user/message",
-              "requestModels": [
-                "co.hinge.domain.models.tsp.UserConsentRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.MessageConsentsEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/consent/user/update": {
@@ -5686,7 +5220,6 @@
         ],
         "operationId": "updateCookieConsentChoices",
         "summary": "Update cookie consent choices",
-        "description": "Requires current policy categories and the account holder's explicit choices for changeable consents. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -5760,7 +5293,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5798,22 +5331,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "wx3.b:POST:/consent/user/update",
-              "requestModels": [
-                "co.hinge.domain.models.tsp.UpdateCategoriesAndConsentsBody"
-              ],
-              "responseModel": "co.hinge.domain.models.tsp.CategoriesAndConsentsResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.CookieConsentsUpdateEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/content/v1/answer/evaluate": {
@@ -5823,7 +5341,7 @@
         ],
         "operationId": "evaluateAnswer",
         "summary": "Request feedback on one draft answer",
-        "description": "Send a selected catalog prompt and the draft being evaluated. Saving an answer is a separate action. Wire contract derived from native artifacts. Server behavior is unverified.",
+        "description": "Send a selected catalog prompt and the draft being evaluated. Saving an answer is a separate action.",
         "security": [
           {
             "bearerAuth": []
@@ -5890,22 +5408,7 @@
             }
           }
         },
-        "x-hinge-sdk": "read",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.A:POST:/content/v1/answer/evaluate",
-              "requestModels": [
-                "co.hinge.domain.models.promptFeedback.PromptEvaluationRequest"
-              ],
-              "responseModel": "jwg<co.hinge.domain.models.promptFeedback.PromptEvaluationResponse>"
-            }
-          ],
-          "ios": [
-            "ApiCore.PromptFeedbackEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/content/v1/answers": {
@@ -5915,7 +5418,6 @@
         ],
         "operationId": "updateAnswers",
         "summary": "Save the native profile answer list",
-        "description": "Android builds this list from the complete selected local answer state. The effect of omitting existing answers is unresolved. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -5981,25 +5483,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.b:PUT:/content/v1/answers",
-              "requestModels": [
-                "java.util.List<co.hinge.domain.models.accounts.ApiContentAnswerUpdate>"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.ContentAnswersEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/content/v1/date_idea": {
@@ -6070,23 +5557,7 @@
             }
           }
         },
-        "x-hinge-sdk": "write",
-        "description": "Wire contract derived from native artifacts. Server behavior is unverified.",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.Z:POST:/content/v1/date_idea",
-              "requestModels": [
-                "co.hinge.domain.dto.DateIdeasPromptRequest"
-              ],
-              "responseModel": "co.hinge.domain.dto.PostContentResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.ContentDateIdeaEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/content/v1/endorsements": {
@@ -6096,7 +5567,6 @@
         ],
         "operationId": "updateActiveEndorsements",
         "summary": "Set which endorsements are active",
-        "description": "The native uploader selects current owned endorsements. Changes can remove existing visible endorsements. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -6126,25 +5596,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "n98.a:PUT:/content/v1/endorsements",
-              "requestModels": [
-                "co.hinge.friends_take.data.impl.UpdateActiveEndorsementsRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.ContentEndorsementEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/content/v1/ephemeral_answer": {
@@ -6154,7 +5609,6 @@
         ],
         "operationId": "createEphemeralAnswer",
         "summary": "Save an ephemeral prompt answer",
-        "description": "The source and validity of background and media selections need the native composer flow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -6204,7 +5658,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "The Android DTO includes the assigned ID and dates.",
+            "description": "Returns the assigned content ID, creation time, and expiration time.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6232,22 +5686,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.q0:POST:/content/v1/ephemeral_answer",
-              "requestModels": [
-                "co.hinge.domain.dto.LtpAnswerRequest"
-              ],
-              "responseModel": "co.hinge.domain.dto.LtpAnswerResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.ContentEphemeralAnswerEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/content/v1/photos": {
@@ -6405,17 +5844,13 @@
         },
         "responses": {
           "202": {
-            "description": "Observed HTTP 202."
+            "description": "Successful response."
           },
           "default": {
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 1,
-          "completed": 1
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/content/v1/prompt_poll": {
@@ -6483,23 +5918,7 @@
             }
           }
         },
-        "x-hinge-sdk": "write",
-        "description": "Wire contract derived from native artifacts. Server behavior is unverified.",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.Q:POST:/content/v1/prompt_poll",
-              "requestModels": [
-                "co.hinge.domain.dto.PromptPollRequest"
-              ],
-              "responseModel": "co.hinge.domain.dto.PostContentResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.ContentPromptPollEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/content/v1/settings": {
@@ -6516,7 +5935,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -6546,11 +5965,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       },
       "patch": {
         "tags": [
@@ -6589,26 +6004,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "write",
-        "description": "Wire contract derived from native artifacts. Server behavior is unverified.",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.S:PATCH:/content/v1/settings",
-              "requestModels": [
-                "co.hinge.domain.dto.ContentSettingsRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.ContentSettingsEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/content/v1/video_prompt": {
@@ -6618,7 +6017,6 @@
         ],
         "operationId": "createVideoPrompt",
         "summary": "Associate an uploaded video with a profile prompt",
-        "description": "Requires a video and thumbnail from the native upload flow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -6727,22 +6125,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.m0:POST:/content/v1/video_prompt",
-              "requestModels": [
-                "co.hinge.domain.dto.VideoPromptRequest"
-              ],
-              "responseModel": "co.hinge.domain.dto.PostContentResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.ContentVideoPromptEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/content/v2": {
@@ -6759,7 +6142,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7005,11 +6388,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 26,
-          "completed": 26
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/content/v2/public": {
@@ -7058,7 +6437,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7439,11 +6818,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 41,
-          "completed": 41
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/dlp/user": {
@@ -7453,7 +6828,6 @@
         ],
         "operationId": "updateDlpUser",
         "summary": "Update the DLP account email",
-        "description": "This modifies account contact information and its response model is erased in the Android declaration. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -7483,22 +6857,7 @@
             "description": "Complete response contract is unresolved."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.j:PATCH:/dlp/user",
-              "requestModels": [
-                "co.hinge.domain.models.accounts.PatchDlpUserRequest"
-              ],
-              "responseModel": "java.lang.Object"
-            }
-          ],
-          "ios": [
-            "ApiCore.DlpUserEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/endorsement/link": {
@@ -7508,7 +6867,6 @@
         ],
         "operationId": "generateEndorsementLink",
         "summary": "Create an endorsement invitation link",
-        "description": "This operation issues a shareable link through the native Friends Take flow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -7538,7 +6896,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7556,22 +6914,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "vzh.a:POST:/endorsement/link",
-              "requestModels": [
-                "co.hinge.friends_take.model.EndorsementLinkRequest"
-              ],
-              "responseModel": "co.hinge.friends_take.model.EndorsementLinkResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.EndorsementGenerateLinkEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/flag/config": {
@@ -7588,7 +6931,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7610,11 +6953,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/flag/hiddenword": {
@@ -7631,7 +6970,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7654,11 +6993,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/flag/hiddenword/add": {
@@ -7718,23 +7053,7 @@
             }
           }
         },
-        "x-hinge-sdk": "write",
-        "description": "Wire contract derived from native artifacts. Server behavior is unverified.",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "m69.a:POST:/flag/hiddenword/add",
-              "requestModels": [
-                "co.hinge.hiddenwords.models.HiddenWordsRequest"
-              ],
-              "responseModel": "co.hinge.hiddenwords.models.HiddenWordsResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.HiddenWordsAddEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/flag/hiddenword/remove": {
@@ -7794,23 +7113,7 @@
             }
           }
         },
-        "x-hinge-sdk": "write",
-        "description": "Wire contract derived from native artifacts. Server behavior is unverified.",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "m69.d:POST:/flag/hiddenword/remove",
-              "requestModels": [
-                "co.hinge.hiddenwords.models.HiddenWordsRequest"
-              ],
-              "responseModel": "co.hinge.hiddenwords.models.HiddenWordsResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.HiddenWordsRemoveEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/flag/settings": {
@@ -7827,7 +7130,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7849,11 +7152,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       },
       "patch": {
         "tags": [
@@ -7887,26 +7186,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "write",
-        "description": "Wire contract derived from native artifacts. Server behavior is unverified.",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "m69.e:PATCH:/flag/settings",
-              "requestModels": [
-                "co.hinge.hiddenwords.models.HarmfulCommentAutoFilterRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.UserFlagSettingsEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/flag/textreview": {
@@ -7947,7 +7230,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7973,11 +7256,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 6,
-          "completed": 6
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/flag/textreview/endchat": {
@@ -7987,7 +7266,6 @@
         ],
         "operationId": "reviewEndChatText",
         "summary": "Request native text review in the end chat flow",
-        "description": "The corresponding native end-chat moderation flow and selected recipient need independent verification. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -8044,22 +7322,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "dh0.b:POST:/flag/textreview/endchat",
-              "requestModels": [
-                "co.hinge.subsystem.are_you_sure.impl.data.HarmfulContentModelRequest"
-              ],
-              "responseModel": "co.hinge.subsystem.are_you_sure.impl.data.HarmfulContentModelResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.TextReviewEndChatEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/flow": {
@@ -8119,7 +7382,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8192,11 +7455,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/flow/basics": {
@@ -8234,7 +7493,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8282,11 +7541,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/freshstart": {
@@ -8296,7 +7551,6 @@
         ],
         "operationId": "activateFreshStart",
         "summary": "Activate Fresh Start",
-        "description": "Activation changes the account's recommendation state and requires the native eligibility and confirmation flow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -8304,23 +7558,10 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native Android declaration returns Unit."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.M:POST:/freshstart",
-              "requestModels": [],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.FreshStartEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/freshstart/eligible": {
@@ -8337,7 +7578,7 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8356,26 +7597,7 @@
             }
           }
         },
-        "x-hinge-sdk": "read",
-        "description": "HTTP 200 response validated live on December 1, 2026.",
-        "x-live-read": {
-          "date": "2026-12-01",
-          "status": 200,
-          "schemaValidated": true
-        },
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.K:GET:/freshstart/eligible",
-              "requestModels": [],
-              "responseModel": "co.hinge.domain.models.freshStart.FreshStartEligibilityResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.FreshStartEligibilityEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/grpc.health.v1.Health/Watch": {
@@ -8389,19 +7611,19 @@
         "servers": [
           {
             "url": "https://chat.hingeprod.net:50051",
-            "description": "Observed native traffic and legacy default"
+            "description": "Default gRPC port"
           },
           {
             "url": "https://chat.hingeprod.net:443",
-            "description": "Native HTTPS port selection. No fallback on error."
+            "description": "HTTPS gRPC port"
           },
           {
             "url": "https://presence.hingeprod.net:50051",
-            "description": "Observed native traffic and legacy default"
+            "description": "Default gRPC port"
           },
           {
             "url": "https://presence.hingeprod.net:443",
-            "description": "Native HTTPS port selection. No fallback on error."
+            "description": "HTTPS gRPC port"
           }
         ],
         "security": [
@@ -8439,11 +7661,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "grpc",
-        "x-capture": {
-          "requests": 47,
-          "completed": 0
-        }
+        "x-hinge-sdk": "grpc"
       }
     },
     "/identity": {
@@ -8453,7 +7671,6 @@
         ],
         "operationId": "deleteAccountIdentity",
         "summary": "Delete the account identity",
-        "description": "Destructive identity endpoint. Its account confirmation and local credential cleanup workflow remain in the native client. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -8461,23 +7678,10 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.m:DELETE:/identity",
-              "requestModels": [],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.IdentityEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/identity/install": {
@@ -8510,7 +7714,7 @@
         },
         "responses": {
           "201": {
-            "description": "Observed HTTP 201.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8525,11 +7729,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 1,
-          "completed": 1
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/idverification/link": {
@@ -8539,7 +7739,6 @@
         ],
         "operationId": "getIdVerificationLink",
         "summary": "Get an ID verification link",
-        "description": "Returns a sensitive link for the account holder's native identity verification flow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -8547,7 +7746,7 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8566,20 +7765,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "hh9.b:GET:/idverification/link",
-              "requestModels": [],
-              "responseModel": "co.hinge.subsystem.idverification.data.model.IdVerificationLinkResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.IdVerificationLinkEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       },
       "post": {
         "tags": [
@@ -8587,7 +7773,6 @@
         ],
         "operationId": "requestIdVerificationLink",
         "summary": "Request an ID verification link",
-        "description": "Requires the active native ID-verification entry point. The returned link is sensitive. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -8618,7 +7803,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8637,22 +7822,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "hh9.c:POST:/idverification/link",
-              "requestModels": [
-                "co.hinge.subsystem.idverification.data.model.IdVerificationLinkRequest"
-              ],
-              "responseModel": "co.hinge.subsystem.idverification.data.model.IdVerificationLinkResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.IdVerificationLinkEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/idverification/status": {
@@ -8662,7 +7832,6 @@
         ],
         "operationId": "getIdVerificationStatus",
         "summary": "Read ID verification status in the native appeal flow",
-        "description": "The Android ban-notice screen checks this after its ID-verification web step returns. The separate pending-verifications endpoint lists account requests. Live check on December 1, 2026 returned HTTP 500. The success schema is artifact-derived.",
         "security": [
           {
             "bearerAuth": []
@@ -8670,7 +7839,7 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8689,25 +7858,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-live-read": {
-          "date": "2026-12-01",
-          "status": 500,
-          "schemaValidated": false
-        },
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "hh9.a:GET:/idverification/status",
-              "requestModels": [],
-              "responseModel": "co.hinge.subsystem.idverification.data.model.IdVerificationStatusResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.IdVerificationStatusEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/idverification/v2": {
@@ -8717,7 +7868,6 @@
         ],
         "operationId": "submitIdVerificationSession",
         "summary": "Submit an ID verification session",
-        "description": "The consent identifier and opaque request blob are issued for an authentic native identity verification session. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -8748,7 +7898,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8767,22 +7917,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "gd7.a:POST:/idverification/v2",
-              "requestModels": [
-                "co.hinge.subsystem.idverification.impl.data.IdvSessionRequestBody"
-              ],
-              "responseModel": "co.hinge.subsystem.idverification.impl.data.IdvSessionRequestResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.IdVerificationSubmitEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/image/{asset}": {
@@ -8795,8 +7930,7 @@
         ],
         "servers": [
           {
-            "url": "https://media.hingenexus.com",
-            "description": "Observed native origin"
+            "url": "https://media.hingenexus.com"
           }
         ],
         "security": [],
@@ -8813,7 +7947,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "image/jpeg": {
                 "schema": {
@@ -8833,11 +7967,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "media",
-        "x-capture": {
-          "requests": 1111,
-          "completed": 1104
-        }
+        "x-hinge-sdk": "media"
       }
     },
     "/inappnotifications/v1/view": {
@@ -8886,7 +8016,7 @@
         },
         "responses": {
           "201": {
-            "description": "Observed HTTP 201.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8901,11 +8031,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/inappnotifications/v1/views": {
@@ -8922,7 +8048,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8975,11 +8101,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/like/subject/{subjectId}": {
@@ -9007,7 +8129,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9134,11 +8256,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 1,
-          "completed": 1
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/like/v2": {
@@ -9155,7 +8273,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9374,11 +8492,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/like/v2/hidden/feedback": {
@@ -9388,7 +8502,6 @@
         ],
         "operationId": "recordHiddenLikeFeedback",
         "summary": "Record feedback on a hidden Like",
-        "description": "The native caller binds the feedback to the affected hidden Like and the displayed moderation decision. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -9420,25 +8533,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.u0:POST:/like/v2/hidden/feedback",
-              "requestModels": [
-                "co.hinge.domain.models.likesyou.HarmfulCommentFeedbackRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.HiddenLikeFeedbackEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/likelimit": {
@@ -9455,7 +8553,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9497,11 +8595,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/likelimit/consume": {
@@ -9539,7 +8633,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9581,11 +8675,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/login/config": {
@@ -9598,7 +8688,7 @@
         "security": [],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9690,11 +8780,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 7,
-          "completed": 7
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/message/v2/harmfulreview": {
@@ -9704,7 +8790,6 @@
         ],
         "operationId": "submitHarmfulMessageReview",
         "summary": "Submit a review action for a flagged message",
-        "description": "The action requires the recipient's current native moderation prompt and the exact flagged message. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -9739,7 +8824,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9763,22 +8848,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.h:POST:/message/v2/harmfulreview",
-              "requestModels": [
-                "co.hinge.domain.models.chat.PotentiallyHarmfulMessageReviewRequest"
-              ],
-              "responseModel": "co.hinge.domain.models.chat.PotentiallyHarmfulMessageReviewResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.ChatMessageHarmfulReviewV2Endpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/message/v2/harmfulreview/unmute": {
@@ -9788,7 +8858,6 @@
         ],
         "operationId": "unmuteHarmfulMessageReviews",
         "summary": "Unmute harmful-message reviews",
-        "description": "This operation changes the account's moderation state and depends on the native mute flow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -9796,23 +8865,10 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native Android declaration returns Unit."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.V:POST:/message/v2/harmfulreview/unmute",
-              "requestModels": [],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.ChatMessageHarmfulReviewUnmuteEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/message/voicenote/transcription": {
@@ -9822,7 +8878,6 @@
         ],
         "operationId": "getVoiceNoteTranscripts",
         "summary": "Retrieve transcripts for selected voice notes",
-        "description": "The Android client gets transcripts for voice notes in the selected chat and joins each response to its known CDN ID. A callable workflow needs the same conversation and attachment binding. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -9856,7 +8911,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9903,28 +8958,12 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.i:POST:/message/voicenote/transcription",
-              "requestModels": [
-                "co.hinge.domain.models.chat.RequestAudioTranscripts"
-              ],
-              "responseModel": "co.hinge.domain.models.chat.VoiceNotesAudioTranscriptsResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.ChatVoiceNoteTranscribeEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/metric/analytics/v1": {
       "post": {
         "operationId": "postMetricAnalyticsV1",
-        "description": "Requires authentic events from native instrumentation.",
         "summary": "POST /metric/analytics/v1",
         "tags": [
           "metric"
@@ -10221,7 +9260,7 @@
         },
         "responses": {
           "202": {
-            "description": "Observed HTTP 202.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10236,17 +9275,12 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-capture": {
-          "requests": 202,
-          "completed": 201
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/metric/v2": {
       "post": {
         "operationId": "postMetricV2",
-        "description": "Requires authentic events from native instrumentation.",
         "summary": "POST /metric/v2",
         "tags": [
           "metric"
@@ -10302,23 +9336,18 @@
         },
         "responses": {
           "202": {
-            "description": "Observed HTTP 202."
+            "description": "Successful response."
           },
           "default": {
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-capture": {
-          "requests": 81,
-          "completed": 81
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/metric/v3/noauth": {
       "post": {
         "operationId": "postMetricV3Noauth",
-        "description": "Requires authentic events from native instrumentation.",
         "summary": "POST /metric/v3/noauth",
         "tags": [
           "metric"
@@ -10375,17 +9404,13 @@
         },
         "responses": {
           "204": {
-            "description": "Observed HTTP 204."
+            "description": "Successful response."
           },
           "default": {
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-capture": {
-          "requests": 4,
-          "completed": 4
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/notification/v1/inbox": {
@@ -10402,7 +9427,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10425,11 +9450,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 18,
-          "completed": 18
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/notification/v1/settings": {
@@ -10446,7 +9467,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10531,11 +9552,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 6,
-          "completed": 6
-        }
+        "x-hinge-sdk": "read"
       },
       "post": {
         "operationId": "registerPushToken",
@@ -10570,17 +9587,13 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200."
+            "description": "Successful response."
           },
           "default": {
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/notification/v1/settings/chat": {
@@ -10590,7 +9603,7 @@
         ],
         "operationId": "setChatNotificationSettings",
         "summary": "Set notifications for one active match",
-        "description": "Read the exact active connection within one minute. Supply its subject ID as senderId. The write consumes that observation. Wire contract derived from native artifacts. Server behavior is unverified.",
+        "description": "Read the exact active connection within one minute. Supply its subject ID as senderId. The write consumes that observation.",
         "security": [
           {
             "bearerAuth": []
@@ -10622,25 +9635,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.f:POST:/notification/v1/settings/chat",
-              "requestModels": [
-                "co.hinge.domain.models.chat.ChatSpecificNotificationForSubject"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.ChatNotificationSettingsEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/notification/v1/settings/chats": {
@@ -10657,7 +9655,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10680,11 +9678,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/notifications/v1/interaction": {
@@ -10694,7 +9688,6 @@
         ],
         "operationId": "recordTemplatedNotificationInteraction",
         "summary": "Record a native notification interaction",
-        "description": "Requires an authentic emitted notification and interaction event from native instrumentation. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -10730,25 +9723,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "yn9.e:POST:/notifications/v1/interaction",
-              "requestModels": [
-                "co.hinge.inappnotifications.models.TemplatedNotificationInteractionRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.NudgesInteractionEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/offers/eligible": {
@@ -10765,7 +9743,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10780,11 +9758,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/offers/v2/eligible": {
@@ -10823,7 +9797,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10837,11 +9811,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/orbit/configuration": {
@@ -10851,7 +9821,6 @@
         ],
         "operationId": "updateOrbitConfiguration",
         "summary": "Update Orbit configuration",
-        "description": "The update requires current Orbit feature state and explicit changes to the account's configuration. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -10924,7 +9893,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10985,22 +9954,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fwd.a:PATCH:/orbit/configuration",
-              "requestModels": [
-                "co.hinge.subsystem.home.orbit.impl.data.OrbitConfigurationPatchRequest"
-              ],
-              "responseModel": "co.hinge.subsystem.home.orbit.impl.data.OrbitConfigurationResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.OrbitConfigurationEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/orbit/drop": {
@@ -11010,7 +9964,6 @@
         ],
         "operationId": "requestOrbitDrop",
         "summary": "Request an Orbit drop",
-        "description": "This operation participates in the native Orbit drop and reveal workflow. The account's current drop eligibility and lifecycle require verification. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -11018,7 +9971,7 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11132,20 +10085,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fwd.b:POST:/orbit/drop",
-              "requestModels": [],
-              "responseModel": "co.hinge.subsystem.home.orbit.impl.data.OrbitDropResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.OrbitDropEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/preference/v2/pool-health": {
@@ -11162,7 +10102,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11177,11 +10117,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/preference/v2/selected": {
@@ -11198,7 +10134,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11590,11 +10526,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 11,
-          "completed": 11
-        }
+        "x-hinge-sdk": "read"
       },
       "patch": {
         "operationId": "updateSelfPreferences",
@@ -11620,7 +10552,7 @@
         },
         "responses": {
           "202": {
-            "description": "Observed HTTP 202.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11642,17 +10574,13 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 5,
-          "completed": 5
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/presence.v1.PresenceService/Connect": {
       "post": {
         "operationId": "presenceConnect",
-        "description": "Internal foreground exchange for a confirmed chat action. An acknowledgment must identify the session account.",
+        "description": "Used by the SDK before a confirmed chat action.",
         "summary": "POST /presence.v1.PresenceService/Connect",
         "tags": [
           "gRPC"
@@ -11660,11 +10588,11 @@
         "servers": [
           {
             "url": "https://presence.hingeprod.net:50051",
-            "description": "Observed native traffic and legacy default"
+            "description": "Default gRPC port"
           },
           {
             "url": "https://presence.hingeprod.net:443",
-            "description": "Native HTTPS port selection. No fallback on error."
+            "description": "HTTPS gRPC port"
           }
         ],
         "security": [
@@ -11702,11 +10630,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "internal",
-        "x-capture": {
-          "requests": 20,
-          "completed": 3
-        }
+        "x-hinge-sdk": "internal"
       }
     },
     "/profilestate/basics/missing": {
@@ -11723,7 +10647,7 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11742,26 +10666,7 @@
             }
           }
         },
-        "x-hinge-sdk": "read",
-        "description": "HTTP 200 response validated live on December 1, 2026.",
-        "x-live-read": {
-          "date": "2026-12-01",
-          "status": 200,
-          "schemaValidated": true
-        },
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.c:GET:/profilestate/basics/missing",
-              "requestModels": [],
-              "responseModel": "co.hinge.domain.models.profile.MissingProfileStateBasicsResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.MissingBasicsEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/profilestate/profile": {
@@ -11778,7 +10683,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11817,11 +10722,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 30,
-          "completed": 30
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/prompts": {
@@ -12388,7 +11289,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12480,17 +11381,13 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 17,
-          "completed": 17
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/rate/v1/match": {
       "post": {
         "operationId": "removeMatch",
-        "description": "Read the exact active connection first. Use the configured session ID and a stable rating ID with the captured connection/block payload.",
+        "description": "Read the active connection first. Use the configured session ID and a stable rating ID.",
         "summary": "POST /rate/v1/match",
         "tags": [
           "rate"
@@ -12552,7 +11449,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12574,11 +11471,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/rate/v2/initiate": {
@@ -12826,7 +11719,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12848,11 +11741,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 54,
-          "completed": 54
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/rate/v2/respond": {
@@ -12917,7 +11806,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12939,11 +11828,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 5,
-          "completed": 5
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/rec/v2": {
@@ -13004,7 +11889,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13173,17 +12058,13 @@
             }
           },
           "304": {
-            "description": "Observed HTTP 304."
+            "description": "HTTP 304 response."
           },
           "default": {
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 47,
-          "completed": 47
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/report/config": {
@@ -13200,7 +12081,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13281,11 +12162,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/review/request": {
@@ -13302,7 +12179,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13328,11 +12205,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/selfieverification": {
@@ -13349,7 +12222,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13387,11 +12260,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/selfieverification/consent": {
@@ -13401,7 +12270,6 @@
         ],
         "operationId": "submitSelfieVerificationConsent",
         "summary": "Record consent for a selfie verification flow",
-        "description": "Requires the actual native biometrics disclosure and affirmative choices for that version and verification source. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -13447,7 +12315,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13470,22 +12338,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "alh.b:POST:/selfieverification/consent",
-              "requestModels": [
-                "co.hinge.subsystem.selfie_verification.impl.data.SelfieConsentRequest"
-              ],
-              "responseModel": "co.hinge.subsystem.selfie_verification.data.SelfieConsentResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.SelfieVerificationConsentEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/selfieverification/consent/disclaimer": {
@@ -13495,7 +12348,6 @@
         ],
         "operationId": "getSelfieVerificationDisclaimer",
         "summary": "Read the selfie verification disclosure",
-        "description": "Returns the native disclosure content. The Android decoder defaults omitted content and footer lists to empty. HTTP 200 response validated live on December 1, 2026.",
         "security": [
           {
             "bearerAuth": []
@@ -13503,7 +12355,7 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13745,25 +12597,7 @@
             }
           }
         },
-        "x-hinge-sdk": "read",
-        "x-live-read": {
-          "date": "2026-12-01",
-          "status": 200,
-          "schemaValidated": true
-        },
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "alh.f:GET:/selfieverification/consent/disclaimer",
-              "requestModels": [],
-              "responseModel": "co.hinge.subsystem.selfie_verification.impl.data.LivenessEduContentResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.SelfieVerificationDisclaimerEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/selfieverification/eligibility": {
@@ -13780,7 +12614,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13802,11 +12636,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/selfieverification/facetec/devicekey": {
@@ -13816,7 +12646,6 @@
         ],
         "operationId": "getFaceTecDeviceKey",
         "summary": "Get the FaceTec SDK device key",
-        "description": "Requires the native FaceTec initialization and device-verification workflow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -13824,7 +12653,7 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13843,20 +12672,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "ed7.a:GET:/selfieverification/facetec/devicekey",
-              "requestModels": [],
-              "responseModel": "co.hinge.facetec.impl.DeviceKeyResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.FaceTecDeviceKeyEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/selfieverification/v2/liveness-check": {
@@ -13866,7 +12682,6 @@
         ],
         "operationId": "submitSelfieLivenessCheck",
         "summary": "Submit a native liveness check",
-        "description": "Requires the native liveness SDK's authentically generated scan request and the matching biometrics consent. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -13897,7 +12712,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13916,22 +12731,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "alh.c:POST:/selfieverification/v2/liveness-check",
-              "requestModels": [
-                "co.hinge.subsystem.selfie_verification.impl.data.FaceScanSessionRequestBody"
-              ],
-              "responseModel": "co.hinge.subsystem.selfie_verification.impl.data.FaceScanSessionRequestResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.LivenessVerificationSubmit"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/selfieverification/v2/submit": {
@@ -13941,7 +12741,6 @@
         ],
         "operationId": "submitSelfieVerificationScan",
         "summary": "Submit a native selfie verification scan",
-        "description": "Requires the native verification SDK's authentically generated scan request and the matching biometrics consent. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -13972,7 +12771,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13991,22 +12790,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "alh.e:POST:/selfieverification/v2/submit",
-              "requestModels": [
-                "co.hinge.subsystem.selfie_verification.impl.data.FaceScanSessionRequestBody"
-              ],
-              "responseModel": "co.hinge.subsystem.selfie_verification.impl.data.FaceScanSessionRequestResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.SelfieVerificationSubmit"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/standouts/curateddiscover": {
@@ -14035,7 +12819,7 @@
             "description": "Reuse the response validated by its ETag."
           },
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14095,26 +12879,7 @@
             }
           }
         },
-        "x-hinge-sdk": "read",
-        "description": "HTTP 200 response validated live on December 1, 2026.",
-        "x-live-read": {
-          "date": "2026-12-01",
-          "status": 200,
-          "schemaValidated": true
-        },
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.I:GET:/standouts/curateddiscover",
-              "requestModels": [],
-              "responseModel": "jwg<co.hinge.domain.models.subjects.CuratedDiscoverResponse>"
-            }
-          ],
-          "ios": [
-            "ApiCore.CuratedDiscoverEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/standouts/v3": {
@@ -14141,7 +12906,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14223,17 +12988,13 @@
             }
           },
           "304": {
-            "description": "Observed HTTP 304."
+            "description": "HTTP 304 response."
           },
           "default": {
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 21,
-          "completed": 21
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/statement/copy": {
@@ -14243,7 +13004,6 @@
         ],
         "operationId": "getAppealNoticeCopy",
         "summary": "Read the native ban-notice copy",
-        "description": "The Android ban-notice screen loads this after the current appeal and account email checks, then reuses the copy. The iOS client labels HTTP 433 repeatRequestForbidden and excludes it from its retry path. Live check on December 1, 2026 returned HTTP 433. The success schema is artifact-derived.",
         "security": [
           {
             "bearerAuth": []
@@ -14251,7 +13011,7 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14279,25 +13039,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-live-read": {
-          "date": "2026-12-01",
-          "status": 433,
-          "schemaValidated": false
-        },
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "ye0.a:GET:/statement/copy",
-              "requestModels": [],
-              "responseModel": "co.hinge.subsystem.login.banned.data.GetAppealNoticeCopy"
-            }
-          ],
-          "ios": [
-            "ApiCore.StatementOfReasonEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/statement/removedcontent": {
@@ -14314,7 +13056,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14338,11 +13080,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 57,
-          "completed": 57
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/statement/removedcontent/acknowledge": {
@@ -14352,7 +13090,6 @@
         ],
         "operationId": "acknowledgeRemovedContent",
         "summary": "Acknowledge the current removed-content notice",
-        "description": "Requires the native moderation review and eligibility check. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -14360,23 +13097,10 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "e54.d:POST:/statement/removedcontent/acknowledge",
-              "requestModels": [],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.RemovedContentAcknowledgeEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/statement/removedcontent/acknowledge/batch": {
@@ -14386,7 +13110,6 @@
         ],
         "operationId": "acknowledgeRemovedContentBatch",
         "summary": "Acknowledge selected removed-content notices",
-        "description": "Requires the native moderation review and eligibility check. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -14417,25 +13140,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "e54.c:POST:/statement/removedcontent/acknowledge/batch",
-              "requestModels": [
-                "co.hinge.content_takedown.models.AcknowledgeRemovedContentRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.RemovedContentAcknowledgeBatchEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/statement/warning": {
@@ -14452,7 +13160,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14467,11 +13175,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 49,
-          "completed": 49
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/store/boost": {
@@ -14488,7 +13192,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14510,11 +13214,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/store/boost/activate": {
@@ -14532,7 +13232,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14565,11 +13265,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 1,
-          "completed": 1
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/store/v2/account": {
@@ -14586,7 +13282,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14682,17 +13378,12 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 12,
-          "completed": 12
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/store/v2/subscription": {
       "post": {
         "operationId": "postStoreV2Subscription",
-        "description": "Synchronizes an existing App Store transaction using the native billing flow.",
         "summary": "POST /store/v2/subscription",
         "tags": [
           "store"
@@ -14723,7 +13414,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14745,11 +13436,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-capture": {
-          "requests": 1,
-          "completed": 1
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/store/v6/product": {
@@ -14785,7 +13472,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15164,11 +13851,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 25,
-          "completed": 25
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/user/circle/progress": {
@@ -15185,7 +13868,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15242,11 +13925,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 26,
-          "completed": 26
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/user/config": {
@@ -15263,7 +13942,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15427,11 +14106,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/user/export": {
@@ -15441,7 +14116,6 @@
         ],
         "operationId": "downloadUserExport",
         "summary": "Download an existing account export",
-        "description": "The Android declaration returns a raw body. The download and sensitive file handling flow need separate support. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -15452,20 +14126,7 @@
             "description": "Complete response contract is unresolved."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.N:GET:/user/export",
-              "requestModels": [],
-              "responseModel": "okhttp3.ResponseBody"
-            }
-          ],
-          "ios": [
-            "ApiCore.DataExportEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       },
       "post": {
         "tags": [
@@ -15473,7 +14134,6 @@
         ],
         "operationId": "requestUserExport",
         "summary": "Request a new account export",
-        "description": "This starts processing account data. Exact wire category values and eligibility need verification. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -15525,22 +14185,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.H:POST:/user/export",
-              "requestModels": [
-                "co.hinge.domain.models.accounts.dataexport.DataExportRequest"
-              ],
-              "responseModel": "co.hinge.domain.models.accounts.dataexport.DataExportStatusResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.DataExportEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/user/export/status": {
@@ -15558,7 +14203,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15580,11 +14225,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/user/pause": {
@@ -15594,7 +14235,6 @@
         ],
         "operationId": "updateTimedPause",
         "summary": "Change the timed account pause state",
-        "description": "Duration selection and its relationship to the profile pause control need verification. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -15624,31 +14264,15 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "wfe.a:POST:/user/pause",
-              "requestModels": [
-                "co.hinge.pause.data.UpdateAccountPauseStateRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.TimedPauseEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/user/repeat": {
       "get": {
         "operationId": "repeatProfiles",
-        "description": "The native Repeat action’s effect on recommendation state is unverified. Provided for native workflow reference.",
         "summary": "GET /user/repeat",
         "tags": [
           "user"
@@ -15660,7 +14284,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15675,11 +14299,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-capture": {
-          "requests": 1,
-          "completed": 1
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/user/v2/curateddiscover/feedback": {
@@ -15689,7 +14309,6 @@
         ],
         "operationId": "recordCuratedDiscoverFeedback",
         "summary": "Record feedback on one Curated Discover impression",
-        "description": "The native caller uses the current recommendation context. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -15725,25 +14344,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.r:POST:/user/v2/curateddiscover/feedback",
-              "requestModels": [
-                "co.hinge.domain.models.curateddiscover.ProfileCuratedDiscoverFeedbackRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.CuratedDiscoverFeedbackEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/user/v2/curateddiscover/feedback/batch": {
@@ -15753,7 +14357,6 @@
         ],
         "operationId": "recordCuratedDiscoverBatchFeedback",
         "summary": "Record native feedback on a selected Curated Discover profile",
-        "description": "The native caller uses the current exposure context and selected feedback options. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -15804,25 +14407,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.k:POST:/user/v2/curateddiscover/feedback/batch",
-              "requestModels": [
-                "co.hinge.domain.models.curateddiscover.BatchCuratedDiscoverFeedbackRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.CuratedDiscoverFeedbackBatchEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/user/v2/profile/email": {
@@ -15832,7 +14420,6 @@
         ],
         "operationId": "updateProfileEmail",
         "summary": "Update account email",
-        "description": "The account email change and verification lifecycle need separate handling. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -15878,22 +14465,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.f:PUT:/user/v2/profile/email",
-              "requestModels": [
-                "co.hinge.domain.models.accounts.PutUserProfileEmailRequest"
-              ],
-              "responseModel": "co.hinge.domain.models.accounts.PutUserProfileEmailResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.EmailEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/user/v2/usertraits": {
@@ -15971,26 +14543,7 @@
             }
           }
         },
-        "x-hinge-sdk": "read",
-        "description": "HTTP 200 response validated live on December 1, 2026.",
-        "x-live-read": {
-          "date": "2026-12-01",
-          "status": 200,
-          "schemaValidated": true
-        },
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.m:GET:/user/v2/usertraits",
-              "requestModels": [],
-              "responseModel": "co.hinge.user.api.models.UserTraitsResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.UserTraitsEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/user/v2/usertraits/identity": {
@@ -16000,7 +14553,6 @@
         ],
         "operationId": "updateIdentityTraits",
         "summary": "Update identity traits",
-        "description": "The native caller binds changes to the current trait state and the trait selection workflow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -16037,25 +14589,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.n:PUT:/user/v2/usertraits/identity",
-              "requestModels": [
-                "co.hinge.user.api.models.PutTraitPreferencesRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.UserTraitIdentityEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/user/v2/usertraits/identity_preference_opt_out": {
@@ -16091,26 +14628,7 @@
             }
           }
         },
-        "x-hinge-sdk": "read",
-        "description": "HTTP 200 response validated live on December 1, 2026.",
-        "x-live-read": {
-          "date": "2026-12-01",
-          "status": 200,
-          "schemaValidated": true
-        },
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.l:GET:/user/v2/usertraits/identity_preference_opt_out",
-              "requestModels": [],
-              "responseModel": "co.hinge.user.api.models.IdentityPreferenceOptOutResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.UserTraitsOptOutEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "read"
       },
       "post": {
         "tags": [
@@ -16118,7 +14636,6 @@
         ],
         "operationId": "updateTraitPreferenceOptOut",
         "summary": "Set the identity-preference opt-out setting",
-        "description": "Android confirms the request body. The iOS serializer and update lifecycle remain unverified. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -16145,25 +14662,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.d:POST:/user/v2/usertraits/identity_preference_opt_out",
-              "requestModels": [
-                "co.hinge.user.api.models.IdentityPreferenceOptOutRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.UserTraitsOptOutEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/user/v2/usertraits/preference": {
@@ -16173,7 +14675,6 @@
         ],
         "operationId": "updatePreferenceTraits",
         "summary": "Update preference traits",
-        "description": "The native caller binds changes to the current trait state and the trait selection workflow. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -16210,25 +14711,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.p:PUT:/user/v2/usertraits/preference",
-              "requestModels": [
-                "co.hinge.user.api.models.PutTraitPreferencesRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.UserTraitPreferenceEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/user/v3": {
@@ -16245,7 +14731,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -16860,11 +15346,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 26,
-          "completed": 26
-        }
+        "x-hinge-sdk": "read"
       },
       "patch": {
         "operationId": "updateSelfProfile",
@@ -16890,7 +15372,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -16905,11 +15387,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "write",
-        "x-capture": {
-          "requests": 5,
-          "completed": 5
-        }
+        "x-hinge-sdk": "write"
       }
     },
     "/user/v3/chat_insights_opt_out": {
@@ -16935,7 +15413,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -16958,17 +15436,13 @@
             }
           },
           "304": {
-            "description": "Observed HTTP 304."
+            "description": "HTTP 304 response."
           },
           "default": {
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       },
       "post": {
         "tags": [
@@ -16976,7 +15450,6 @@
         ],
         "operationId": "updateChatInsightsOptOut",
         "summary": "Set the chat insights opt-out setting",
-        "description": "Android confirms the write body. The retained iOS reads include a locked state and the write serializer remains unverified. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -17003,25 +15476,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success with no decoded body."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "t5l.q:POST:/user/v3/chat_insights_opt_out",
-              "requestModels": [
-                "co.hinge.user.api.models.ChatInsightsOptOutRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.ChatInsightsOptOutEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/user/v3/public": {
@@ -17070,7 +15528,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -17251,11 +15709,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 41,
-          "completed": 41
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/user/v3/relocationlimit": {
@@ -17272,7 +15726,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -17298,25 +15752,19 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 28,
-          "completed": 28
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/v1/logs": {
       "post": {
         "operationId": "postV1Logs",
-        "description": "Requires authentic events from native instrumentation.",
         "summary": "POST /v1/logs",
         "tags": [
           "Telemetry"
         ],
         "servers": [
           {
-            "url": "https://client-telemetry.hingeprod.net",
-            "description": "Observed native origin"
+            "url": "https://client-telemetry.hingeprod.net"
           }
         ],
         "security": [
@@ -17326,31 +15774,25 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200."
+            "description": "Successful response."
           },
           "default": {
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-capture": {
-          "requests": 105,
-          "completed": 100
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/v1/metrics": {
       "post": {
         "operationId": "postV1Metrics",
-        "description": "Requires authentic events from native instrumentation.",
         "summary": "POST /v1/metrics",
         "tags": [
           "Telemetry"
         ],
         "servers": [
           {
-            "url": "https://client-telemetry.hingeprod.net",
-            "description": "Observed native origin"
+            "url": "https://client-telemetry.hingeprod.net"
           }
         ],
         "security": [
@@ -17360,17 +15802,13 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200."
+            "description": "Successful response."
           },
           "default": {
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-capture": {
-          "requests": 108,
-          "completed": 104
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/v1/personalized": {
@@ -17423,7 +15861,7 @@
         },
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -17457,11 +15895,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 24,
-          "completed": 24
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/verificationstate/consent": {
@@ -17471,7 +15905,6 @@
         ],
         "operationId": "submitVerificationConsent",
         "summary": "Record consent to a requested verification",
-        "description": "Requires the verification type presented by the native workflow and the user's affirmative consent. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -17498,7 +15931,7 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -17517,22 +15950,7 @@
             }
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "icl.a:POST:/verificationstate/consent",
-              "requestModels": [
-                "co.hinge.subsystem.verification_state.impl.data.VerificationConsentRequest"
-              ],
-              "responseModel": "co.hinge.subsystem.verification_state.impl.data.VerificationConsentResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.VerificationStateConsentEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/verificationstate/pending": {
@@ -17542,7 +15960,7 @@
         ],
         "operationId": "getPendingVerifications",
         "summary": "Read pending verifications for the signed-in account",
-        "description": "Returns pending requests with their opaque request ID, verification type, and reason. Authenticated read only. HTTP 200 response validated live on December 1, 2026.",
+        "description": "Returns the ID, type, and reason for each pending request.",
         "security": [
           {
             "bearerAuth": []
@@ -17550,7 +15968,7 @@
         ],
         "responses": {
           "2XX": {
-            "description": "Native success response.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -17589,25 +16007,7 @@
             }
           }
         },
-        "x-hinge-sdk": "read",
-        "x-live-read": {
-          "date": "2026-12-01",
-          "status": 200,
-          "schemaValidated": true
-        },
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "icl.b:GET:/verificationstate/pending",
-              "requestModels": [],
-              "responseModel": "co.hinge.subsystem.verification_state.impl.data.PendingVerificationsResponse"
-            }
-          ],
-          "ios": [
-            "ApiCore.PendingVerificationsEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/video/{asset}": {
@@ -17620,8 +16020,7 @@
         ],
         "servers": [
           {
-            "url": "https://media.hingenexus.com",
-            "description": "Observed native origin"
+            "url": "https://media.hingenexus.com"
           }
         ],
         "security": [],
@@ -17646,7 +16045,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "image/webp": {
                 "schema": {
@@ -17657,7 +16056,7 @@
             }
           },
           "206": {
-            "description": "Observed HTTP 206.",
+            "description": "Successful response.",
             "content": {
               "audio/aac": {
                 "schema": {
@@ -17677,11 +16076,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "media",
-        "x-capture": {
-          "requests": 719,
-          "completed": 710
-        }
+        "x-hinge-sdk": "media"
       }
     },
     "/wemet/config": {
@@ -17698,7 +16093,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -17777,11 +16172,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/wemet/survey": {
@@ -17791,7 +16182,6 @@
         ],
         "operationId": "saveWeMetSurveyProgress",
         "summary": "Save progress in the We Met survey",
-        "description": "The write targets a selected participant and requires the exact native survey card reached by the account. Wire contract derived from native artifacts. Server behavior is unverified.",
         "security": [
           {
             "bearerAuth": []
@@ -17824,25 +16214,10 @@
         },
         "responses": {
           "2XX": {
-            "description": "Native Android declaration returns Unit."
+            "description": "Success. No response schema is defined."
           }
         },
-        "x-hinge-sdk": "documented",
-        "x-hinge-native": {
-          "validation": "artifact-only",
-          "android": [
-            {
-              "id": "fih.X:POST:/wemet/survey",
-              "requestModels": [
-                "co.hinge.domain.models.we_met.WeMetSurveyStateRequest"
-              ],
-              "responseModel": "kotlin.Unit"
-            }
-          ],
-          "ios": [
-            "ApiCore.WeMetSurveyEndpoint"
-          ]
-        }
+        "x-hinge-sdk": "documented"
       }
     },
     "/wemet/surveystatus": {
@@ -17859,7 +16234,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -17882,11 +16257,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 9,
-          "completed": 9
-        }
+        "x-hinge-sdk": "read"
       }
     },
     "/whatworks/v1/guides": {
@@ -17903,7 +16274,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Observed HTTP 200.",
+            "description": "Successful response.",
             "content": {
               "application/json": {
                 "schema": {
@@ -18022,11 +16393,7 @@
             "description": "Unexpected status. Inspect the actual response before taking another action."
           }
         },
-        "x-hinge-sdk": "read",
-        "x-capture": {
-          "requests": 2,
-          "completed": 2
-        }
+        "x-hinge-sdk": "read"
       }
     }
   }

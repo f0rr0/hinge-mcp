@@ -1,30 +1,25 @@
-# Hinge TypeScript SDK and MCP
+# Hinge for Bun
 
-An unofficial TypeScript client for Hinge and a standalone stdio MCP for local
-harnesses. Both packages run on Bun.
+An unofficial TypeScript SDK and local MCP server for Hinge. Use the SDK in a
+Bun project or connect the MCP server to read your profile, matches, and chat
+history. The MCP starts in read-only mode.
 
 - [TypeScript SDK](packages/hinge/README.md)
-- [Standalone MCP](apps/hinge-mcp-ts/README.md)
-- [API reference](https://f0rr0.github.io/hinge-mcp/) and [OpenAPI contract](packages/hinge/openapi/hinge.openapi.json)
-- [Native protobuf definitions](packages/hinge/proto/)
+- [MCP setup](apps/hinge-mcp-ts/README.md)
+- [API reference](https://f0rr0.github.io/hinge-mcp/)
 
 ## Install
 
-Once published to npm, install the SDK or start the MCP with Bun 1.4.4 or later.
+Use Bun 1.4.4 or later. The npm commands are available after the first release.
 
 ```sh
 bun add @f0rr0/hinge
 bunx --package @f0rr0/hinge-mcp hinge-ts-mcp --help
 ```
 
-## Develop
+To use the MCP before the npm release, follow the
+[source build instructions](apps/hinge-mcp-ts/README.md#build-from-source).
 
-```sh
-bun install --frozen-lockfile
-bun run check
-bun run --filter @f0rr0/hinge-mcp build
-```
-
-See [Contributing](CONTRIBUTING.md) for API docs and releases.
+See [Contributing](CONTRIBUTING.md) to develop or release the packages.
 
 Licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE).

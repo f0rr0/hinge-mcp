@@ -354,8 +354,6 @@ export const accountRoutes = {
       "Read the selfie verification disclosure",
       "read",
       {
-        description:
-          "Returns the native disclosure content. The Android decoder defaults omitted content and footer lists to empty.",
         response: jsonSuccess(
           object(
             {
@@ -420,8 +418,7 @@ export const accountRoutes = {
       "Read pending verifications for the signed-in account",
       "read",
       {
-        description:
-          "Returns pending requests with their opaque request ID, verification type, and reason. Authenticated read only.",
+        description: "Returns the ID, type, and reason for each pending request.",
         response: jsonSuccess(
           object({
             pending: list(object({ requestId: string, type: string, reason: string })),

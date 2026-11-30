@@ -6,16 +6,10 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Read the current appeal in the native ban flow
-         * @description The Android ban-notice screen loads the current appeal before fetching its notice copy. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Read the current appeal in the native ban flow */
         readonly get: operations["getAppealStatus"];
         readonly put?: never;
-        /**
-         * Submit an account appeal
-         * @description Requires the native moderation review and eligibility check. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Submit an account appeal */
         readonly post: operations["submitAccountAppeal"];
         readonly delete?: never;
         readonly options?: never;
@@ -32,10 +26,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Appeal one content removal
-         * @description Requires the native moderation review and eligibility check. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Appeal one content removal */
         readonly post: operations["appealRemovedContent"];
         readonly delete?: never;
         readonly options?: never;
@@ -52,10 +43,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * POST /attestation/v1/challenge
-         * @description Requires a native App Attest key and device-generated proof.
-         */
+        /** POST /attestation/v1/challenge */
         readonly post: operations["postAttestationV1Challenge"];
         readonly delete?: never;
         readonly options?: never;
@@ -72,10 +60,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * POST /attestation/v1/ios/assert
-         * @description Requires a native App Attest key and device-generated proof.
-         */
+        /** POST /attestation/v1/ios/assert */
         readonly post: operations["postAttestationV1IosAssert"];
         readonly delete?: never;
         readonly options?: never;
@@ -92,10 +77,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * POST /attestation/v1/ios/attest
-         * @description Requires a native App Attest key and device-generated proof.
-         */
+        /** POST /attestation/v1/ios/attest */
         readonly post: operations["postAttestationV1IosAttest"];
         readonly delete?: never;
         readonly options?: never;
@@ -112,10 +94,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Resolve a credential conflict
-         * @description Native account conflict resolution requires the account choice and credential challenge from the active sign-in flow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Resolve a credential conflict */
         readonly post: operations["resolveAuthConflict"];
         readonly delete?: never;
         readonly options?: never;
@@ -132,10 +111,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Validate a device sign-in challenge
-         * @description Requires the unexpired case and verification code issued during a native device challenge. This can establish a signed-in session. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Validate a device sign-in challenge */
         readonly post: operations["validateDeviceAuthChallenge"];
         readonly delete?: never;
         readonly options?: never;
@@ -151,20 +127,11 @@ export interface paths {
             readonly cookie?: never;
         };
         readonly get?: never;
-        /**
-         * Add a Google sign-in method
-         * @description Changes the account's sign-in methods using a fresh Google ID token and the native credential-linking flow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Add a Google sign-in method */
         readonly put: operations["addGoogleCredentials"];
-        /**
-         * Authenticate with Google credentials
-         * @description Requires a Google ID token obtained through the account holder's native sign-in flow and a compatible installation. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Authenticate with Google credentials */
         readonly post: operations["signInWithGoogle"];
-        /**
-         * Remove a Google sign-in method
-         * @description Removes an account recovery or sign-in method. The permitted remaining credentials and recovery workflow need separate verification. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Remove a Google sign-in method */
         readonly delete: operations["removeGoogleCredentials"];
         readonly options?: never;
         readonly head?: never;
@@ -178,10 +145,7 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * End the authenticated native session
-         * @description This GET ends authenticated state. Native acknowledgment, local credential disposal and in-flight action handling require an explicit logout workflow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** End the authenticated native session */
         readonly get: operations["logoutAccount"];
         readonly put?: never;
         readonly post?: never;
@@ -200,10 +164,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Look up an account during Google sign-in
-         * @description Account existence lookup is scoped to the active platform authentication flow and requires the account holder's Google ID token. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Look up an account during Google sign-in */
         readonly post: operations["lookupGoogleAccount"];
         readonly delete?: never;
         readonly options?: never;
@@ -218,10 +179,7 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Refresh account credentials
-         * @description This GET returns replacement credential state. Native failure handling and durable credential replacement must be implemented together. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Refresh account credentials */
         readonly get: operations["refreshAccountCredentials"];
         readonly put?: never;
         readonly post?: never;
@@ -256,15 +214,9 @@ export interface paths {
             readonly cookie?: never;
         };
         readonly get?: never;
-        /**
-         * Attach a Firebase phone sign-in method
-         * @description Changes account phone credentials using a token issued by the native Firebase linking flow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Attach a Firebase phone sign-in method */
         readonly put: operations["addFirebaseSmsCredentials"];
-        /**
-         * Authenticate with a Firebase SMS credential
-         * @description Requires the authorized Firebase phone verification flow and its issued token. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Authenticate with a Firebase SMS credential */
         readonly post: operations["signInWithFirebaseSms"];
         readonly delete?: never;
         readonly options?: never;
@@ -280,10 +232,7 @@ export interface paths {
             readonly cookie?: never;
         };
         readonly get?: never;
-        /**
-         * Verify SMS credentials for a signed-in account
-         * @description Requires the signed-in phone credential change flow and the matching issued code. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Verify SMS credentials for a signed-in account */
         readonly put: operations["updateSmsV2Credentials"];
         /**
          * POST /auth/sms/v2
@@ -435,7 +384,7 @@ export interface paths {
         readonly put?: never;
         /**
          * POST /chat.v1.ChatService/CreateConversation
-         * @description Requires confirmation and an exact active match. The SDK checks up to ten conversation pages and returns an existing active conversation when found.
+         * @description Requires confirmation and an active match. Returns the existing conversation if available.
          */
         readonly post: operations["chatCreateConversation"];
         readonly delete?: never;
@@ -533,10 +482,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * POST /clienttelemetryauth/token
-         * @description Requires authentic events from native instrumentation.
-         */
+        /** POST /clienttelemetryauth/token */
         readonly post: operations["postClienttelemetryauthToken"];
         readonly delete?: never;
         readonly options?: never;
@@ -553,10 +499,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Resend a device challenge code
-         * @description Sends an external code for an active sign-in challenge. Case ownership and resend eligibility are part of the native challenge workflow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Resend a device challenge code */
         readonly post: operations["resendDeviceVerificationCode"];
         readonly delete?: never;
         readonly options?: never;
@@ -573,10 +516,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Resend an account email verification code
-         * @description Sends an external code for the account email. The prerequisite email-verification screen and resend eligibility are outside the retained traffic. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Resend an account email verification code */
         readonly post: operations["resendAccountEmailCode"];
         readonly delete?: never;
         readonly options?: never;
@@ -593,10 +533,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Validate an account email verification code
-         * @description Changes account verification state using the code issued for the authenticated email verification flow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Validate an account email verification code */
         readonly post: operations["validateAccountEmailCode"];
         readonly delete?: never;
         readonly options?: never;
@@ -684,10 +621,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Record a native lane nudge impression
-         * @description The native caller records an actual displayed nudge. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Record a native lane nudge impression */
         readonly post: operations["recordLaneNudgeView"];
         readonly delete?: never;
         readonly options?: never;
@@ -708,10 +642,7 @@ export interface paths {
         readonly delete?: never;
         readonly options?: never;
         readonly head?: never;
-        /**
-         * Record a phone number exchange
-         * @description The native caller supplies the selected match and the actual exchange event time. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Record a phone number exchange */
         readonly patch: operations["recordPhoneNumberExchange"];
         readonly trace?: never;
     };
@@ -742,7 +673,7 @@ export interface paths {
         readonly get?: never;
         /**
          * Unhide one selected connection
-         * @description Read the exact active connection within one minute. Its native isHidden flag must be true. The write consumes that observation. Wire contract derived from native artifacts. Server behavior is unverified.
+         * @description Read the exact active connection within one minute. Its native isHidden flag must be true. The write consumes that observation.
          */
         readonly put: operations["unhideConnection"];
         readonly post?: never;
@@ -761,10 +692,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Remove a past match from the reporting list
-         * @description This changes the availability of a past match for reporting. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Remove a past match from the reporting list */
         readonly post: operations["removePastMatchFromReporting"];
         readonly delete?: never;
         readonly options?: never;
@@ -799,10 +727,7 @@ export interface paths {
         /** GET /consent/user/blocking */
         readonly get: operations["getConsentUserBlocking"];
         readonly put?: never;
-        /**
-         * Record blocking consent choices
-         * @description Requires the account holder to review and expressly accept the displayed policy version. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Record blocking consent choices */
         readonly post: operations["submitBlockingConsents"];
         readonly delete?: never;
         readonly options?: never;
@@ -837,10 +762,7 @@ export interface paths {
         /** GET /consent/user/message */
         readonly get: operations["getConsentUserMessage"];
         readonly put?: never;
-        /**
-         * Record message consent choices
-         * @description Requires the consent item shown to the account holder and their affirmative choice. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Record message consent choices */
         readonly post: operations["submitMessageConsents"];
         readonly delete?: never;
         readonly options?: never;
@@ -857,10 +779,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Update cookie consent choices
-         * @description Requires current policy categories and the account holder's explicit choices for changeable consents. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Update cookie consent choices */
         readonly post: operations["updateCookieConsentChoices"];
         readonly delete?: never;
         readonly options?: never;
@@ -879,7 +798,7 @@ export interface paths {
         readonly put?: never;
         /**
          * Request feedback on one draft answer
-         * @description Send a selected catalog prompt and the draft being evaluated. Saving an answer is a separate action. Wire contract derived from native artifacts. Server behavior is unverified.
+         * @description Send a selected catalog prompt and the draft being evaluated. Saving an answer is a separate action.
          */
         readonly post: operations["evaluateAnswer"];
         readonly delete?: never;
@@ -896,10 +815,7 @@ export interface paths {
             readonly cookie?: never;
         };
         readonly get?: never;
-        /**
-         * Save the native profile answer list
-         * @description Android builds this list from the complete selected local answer state. The effect of omitting existing answers is unresolved. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Save the native profile answer list */
         readonly put: operations["updateAnswers"];
         readonly post?: never;
         readonly delete?: never;
@@ -917,10 +833,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Save three date ideas to the current profile
-         * @description Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Save three date ideas to the current profile */
         readonly post: operations["saveDateIdeas"];
         readonly delete?: never;
         readonly options?: never;
@@ -936,10 +849,7 @@ export interface paths {
             readonly cookie?: never;
         };
         readonly get?: never;
-        /**
-         * Set which endorsements are active
-         * @description The native uploader selects current owned endorsements. Changes can remove existing visible endorsements. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Set which endorsements are active */
         readonly put: operations["updateActiveEndorsements"];
         readonly post?: never;
         readonly delete?: never;
@@ -957,10 +867,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Save an ephemeral prompt answer
-         * @description The source and validity of background and media selections need the native composer flow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Save an ephemeral prompt answer */
         readonly post: operations["createEphemeralAnswer"];
         readonly delete?: never;
         readonly options?: never;
@@ -997,10 +904,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Save one prompt poll with three answers
-         * @description Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Save one prompt poll with three answers */
         readonly post: operations["createPromptPoll"];
         readonly delete?: never;
         readonly options?: never;
@@ -1022,10 +926,7 @@ export interface paths {
         readonly delete?: never;
         readonly options?: never;
         readonly head?: never;
-        /**
-         * Update selected profile content settings
-         * @description Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Update selected profile content settings */
         readonly patch: operations["updateContentSettings"];
         readonly trace?: never;
     };
@@ -1038,10 +939,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Associate an uploaded video with a profile prompt
-         * @description Requires a video and thumbnail from the native upload flow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Associate an uploaded video with a profile prompt */
         readonly post: operations["createVideoPrompt"];
         readonly delete?: never;
         readonly options?: never;
@@ -1099,10 +997,7 @@ export interface paths {
         readonly delete?: never;
         readonly options?: never;
         readonly head?: never;
-        /**
-         * Update the DLP account email
-         * @description This modifies account contact information and its response model is erased in the Android declaration. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Update the DLP account email */
         readonly patch: operations["updateDlpUser"];
         readonly trace?: never;
     };
@@ -1115,10 +1010,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Create an endorsement invitation link
-         * @description This operation issues a shareable link through the native Friends Take flow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Create an endorsement invitation link */
         readonly post: operations["generateEndorsementLink"];
         readonly delete?: never;
         readonly options?: never;
@@ -1169,10 +1061,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Add one word or phrase to the account filter
-         * @description Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Add one word or phrase to the account filter */
         readonly post: operations["addHiddenWord"];
         readonly delete?: never;
         readonly options?: never;
@@ -1189,10 +1078,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Remove one word or phrase from the account filter
-         * @description Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Remove one word or phrase from the account filter */
         readonly post: operations["removeHiddenWord"];
         readonly delete?: never;
         readonly options?: never;
@@ -1214,10 +1100,7 @@ export interface paths {
         readonly delete?: never;
         readonly options?: never;
         readonly head?: never;
-        /**
-         * Set the harmful comment auto filter
-         * @description Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Set the harmful comment auto filter */
         readonly patch: operations["updateHarmfulCommentFilter"];
         readonly trace?: never;
     };
@@ -1250,10 +1133,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Request native text review in the end chat flow
-         * @description The corresponding native end-chat moderation flow and selected recipient need independent verification. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Request native text review in the end chat flow */
         readonly post: operations["reviewEndChatText"];
         readonly delete?: never;
         readonly options?: never;
@@ -1304,10 +1184,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Activate Fresh Start
-         * @description Activation changes the account's recommendation state and requires the native eligibility and confirmation flow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Activate Fresh Start */
         readonly post: operations["activateFreshStart"];
         readonly delete?: never;
         readonly options?: never;
@@ -1322,10 +1199,7 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Read the account's Fresh Start eligibility
-         * @description HTTP 200 response validated live on December 1, 2026.
-         */
+        /** Read the account's Fresh Start eligibility */
         readonly get: operations["getFreshStartEligibility"];
         readonly put?: never;
         readonly post?: never;
@@ -1365,10 +1239,7 @@ export interface paths {
         readonly get?: never;
         readonly put?: never;
         readonly post?: never;
-        /**
-         * Delete the account identity
-         * @description Destructive identity endpoint. Its account confirmation and local credential cleanup workflow remain in the native client. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Delete the account identity */
         readonly delete: operations["deleteAccountIdentity"];
         readonly options?: never;
         readonly head?: never;
@@ -1402,16 +1273,10 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Get an ID verification link
-         * @description Returns a sensitive link for the account holder's native identity verification flow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Get an ID verification link */
         readonly get: operations["getIdVerificationLink"];
         readonly put?: never;
-        /**
-         * Request an ID verification link
-         * @description Requires the active native ID-verification entry point. The returned link is sensitive. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Request an ID verification link */
         readonly post: operations["requestIdVerificationLink"];
         readonly delete?: never;
         readonly options?: never;
@@ -1426,10 +1291,7 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Read ID verification status in the native appeal flow
-         * @description The Android ban-notice screen checks this after its ID-verification web step returns. The separate pending-verifications endpoint lists account requests. Live check on December 1, 2026 returned HTTP 500. The success schema is artifact-derived.
-         */
+        /** Read ID verification status in the native appeal flow */
         readonly get: operations["getIdVerificationStatus"];
         readonly put?: never;
         readonly post?: never;
@@ -1448,10 +1310,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Submit an ID verification session
-         * @description The consent identifier and opaque request blob are issued for an authentic native identity verification session. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Submit an ID verification session */
         readonly post: operations["submitIdVerificationSession"];
         readonly delete?: never;
         readonly options?: never;
@@ -1559,10 +1418,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Record feedback on a hidden Like
-         * @description The native caller binds the feedback to the affected hidden Like and the displayed moderation decision. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Record feedback on a hidden Like */
         readonly post: operations["recordHiddenLikeFeedback"];
         readonly delete?: never;
         readonly options?: never;
@@ -1633,10 +1489,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Submit a review action for a flagged message
-         * @description The action requires the recipient's current native moderation prompt and the exact flagged message. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Submit a review action for a flagged message */
         readonly post: operations["submitHarmfulMessageReview"];
         readonly delete?: never;
         readonly options?: never;
@@ -1653,10 +1506,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Unmute harmful-message reviews
-         * @description This operation changes the account's moderation state and depends on the native mute flow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Unmute harmful-message reviews */
         readonly post: operations["unmuteHarmfulMessageReviews"];
         readonly delete?: never;
         readonly options?: never;
@@ -1673,10 +1523,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Retrieve transcripts for selected voice notes
-         * @description The Android client gets transcripts for voice notes in the selected chat and joins each response to its known CDN ID. A callable workflow needs the same conversation and attachment binding. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Retrieve transcripts for selected voice notes */
         readonly post: operations["getVoiceNoteTranscripts"];
         readonly delete?: never;
         readonly options?: never;
@@ -1693,10 +1540,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * POST /metric/analytics/v1
-         * @description Requires authentic events from native instrumentation.
-         */
+        /** POST /metric/analytics/v1 */
         readonly post: operations["postMetricAnalyticsV1"];
         readonly delete?: never;
         readonly options?: never;
@@ -1713,10 +1557,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * POST /metric/v2
-         * @description Requires authentic events from native instrumentation.
-         */
+        /** POST /metric/v2 */
         readonly post: operations["postMetricV2"];
         readonly delete?: never;
         readonly options?: never;
@@ -1733,10 +1574,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * POST /metric/v3/noauth
-         * @description Requires authentic events from native instrumentation.
-         */
+        /** POST /metric/v3/noauth */
         readonly post: operations["postMetricV3Noauth"];
         readonly delete?: never;
         readonly options?: never;
@@ -1793,7 +1631,7 @@ export interface paths {
         readonly put?: never;
         /**
          * Set notifications for one active match
-         * @description Read the exact active connection within one minute. Supply its subject ID as senderId. The write consumes that observation. Wire contract derived from native artifacts. Server behavior is unverified.
+         * @description Read the exact active connection within one minute. Supply its subject ID as senderId. The write consumes that observation.
          */
         readonly post: operations["setChatNotificationSettings"];
         readonly delete?: never;
@@ -1828,10 +1666,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Record a native notification interaction
-         * @description Requires an authentic emitted notification and interaction event from native instrumentation. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Record a native notification interaction */
         readonly post: operations["recordTemplatedNotificationInteraction"];
         readonly delete?: never;
         readonly options?: never;
@@ -1886,10 +1721,7 @@ export interface paths {
         readonly delete?: never;
         readonly options?: never;
         readonly head?: never;
-        /**
-         * Update Orbit configuration
-         * @description The update requires current Orbit feature state and explicit changes to the account's configuration. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Update Orbit configuration */
         readonly patch: operations["updateOrbitConfiguration"];
         readonly trace?: never;
     };
@@ -1902,10 +1734,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Request an Orbit drop
-         * @description This operation participates in the native Orbit drop and reveal workflow. The account's current drop eligibility and lifecycle require verification. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Request an Orbit drop */
         readonly post: operations["requestOrbitDrop"];
         readonly delete?: never;
         readonly options?: never;
@@ -1962,7 +1791,7 @@ export interface paths {
         readonly put?: never;
         /**
          * POST /presence.v1.PresenceService/Connect
-         * @description Internal foreground exchange for a confirmed chat action. An acknowledgment must identify the session account.
+         * @description Used by the SDK before a confirmed chat action.
          */
         readonly post: operations["presenceConnect"];
         readonly delete?: never;
@@ -1978,10 +1807,7 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Read the account's missing profile basics
-         * @description HTTP 200 response validated live on December 1, 2026.
-         */
+        /** Read the account's missing profile basics */
         readonly get: operations["getMissingProfileBasics"];
         readonly put?: never;
         readonly post?: never;
@@ -2036,7 +1862,7 @@ export interface paths {
         readonly put?: never;
         /**
          * POST /rate/v1/match
-         * @description Read the exact active connection first. Use the configured session ID and a stable rating ID with the captured connection/block payload.
+         * @description Read the active connection first. Use the configured session ID and a stable rating ID.
          */
         readonly post: operations["removeMatch"];
         readonly delete?: never;
@@ -2165,10 +1991,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Record consent for a selfie verification flow
-         * @description Requires the actual native biometrics disclosure and affirmative choices for that version and verification source. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Record consent for a selfie verification flow */
         readonly post: operations["submitSelfieVerificationConsent"];
         readonly delete?: never;
         readonly options?: never;
@@ -2183,10 +2006,7 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Read the selfie verification disclosure
-         * @description Returns the native disclosure content. The Android decoder defaults omitted content and footer lists to empty. HTTP 200 response validated live on December 1, 2026.
-         */
+        /** Read the selfie verification disclosure */
         readonly get: operations["getSelfieVerificationDisclaimer"];
         readonly put?: never;
         readonly post?: never;
@@ -2220,10 +2040,7 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Get the FaceTec SDK device key
-         * @description Requires the native FaceTec initialization and device-verification workflow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Get the FaceTec SDK device key */
         readonly get: operations["getFaceTecDeviceKey"];
         readonly put?: never;
         readonly post?: never;
@@ -2242,10 +2059,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Submit a native liveness check
-         * @description Requires the native liveness SDK's authentically generated scan request and the matching biometrics consent. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Submit a native liveness check */
         readonly post: operations["submitSelfieLivenessCheck"];
         readonly delete?: never;
         readonly options?: never;
@@ -2262,10 +2076,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Submit a native selfie verification scan
-         * @description Requires the native verification SDK's authentically generated scan request and the matching biometrics consent. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Submit a native selfie verification scan */
         readonly post: operations["submitSelfieVerificationScan"];
         readonly delete?: never;
         readonly options?: never;
@@ -2280,10 +2091,7 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Read the current Curated Discover recommendations
-         * @description HTTP 200 response validated live on December 1, 2026.
-         */
+        /** Read the current Curated Discover recommendations */
         readonly get: operations["getCuratedDiscover"];
         readonly put?: never;
         readonly post?: never;
@@ -2320,10 +2128,7 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Read the native ban-notice copy
-         * @description The Android ban-notice screen loads this after the current appeal and account email checks, then reuses the copy. The iOS client labels HTTP 433 repeatRequestForbidden and excludes it from its retry path. Live check on December 1, 2026 returned HTTP 433. The success schema is artifact-derived.
-         */
+        /** Read the native ban-notice copy */
         readonly get: operations["getAppealNoticeCopy"];
         readonly put?: never;
         readonly post?: never;
@@ -2359,10 +2164,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Acknowledge the current removed-content notice
-         * @description Requires the native moderation review and eligibility check. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Acknowledge the current removed-content notice */
         readonly post: operations["acknowledgeRemovedContent"];
         readonly delete?: never;
         readonly options?: never;
@@ -2379,10 +2181,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Acknowledge selected removed-content notices
-         * @description Requires the native moderation review and eligibility check. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Acknowledge selected removed-content notices */
         readonly post: operations["acknowledgeRemovedContentBatch"];
         readonly delete?: never;
         readonly options?: never;
@@ -2470,10 +2269,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * POST /store/v2/subscription
-         * @description Synchronizes an existing App Store transaction using the native billing flow.
-         */
+        /** POST /store/v2/subscription */
         readonly post: operations["postStoreV2Subscription"];
         readonly delete?: never;
         readonly options?: never;
@@ -2539,16 +2335,10 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Download an existing account export
-         * @description The Android declaration returns a raw body. The download and sensitive file handling flow need separate support. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Download an existing account export */
         readonly get: operations["downloadUserExport"];
         readonly put?: never;
-        /**
-         * Request a new account export
-         * @description This starts processing account data. Exact wire category values and eligibility need verification. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Request a new account export */
         readonly post: operations["requestUserExport"];
         readonly delete?: never;
         readonly options?: never;
@@ -2585,10 +2375,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Change the timed account pause state
-         * @description Duration selection and its relationship to the profile pause control need verification. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Change the timed account pause state */
         readonly post: operations["updateTimedPause"];
         readonly delete?: never;
         readonly options?: never;
@@ -2603,10 +2390,7 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * GET /user/repeat
-         * @description The native Repeat action’s effect on recommendation state is unverified. Provided for native workflow reference.
-         */
+        /** GET /user/repeat */
         readonly get: operations["repeatProfiles"];
         readonly put?: never;
         readonly post?: never;
@@ -2625,10 +2409,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Record feedback on one Curated Discover impression
-         * @description The native caller uses the current recommendation context. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Record feedback on one Curated Discover impression */
         readonly post: operations["recordCuratedDiscoverFeedback"];
         readonly delete?: never;
         readonly options?: never;
@@ -2645,10 +2426,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Record native feedback on a selected Curated Discover profile
-         * @description The native caller uses the current exposure context and selected feedback options. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Record native feedback on a selected Curated Discover profile */
         readonly post: operations["recordCuratedDiscoverBatchFeedback"];
         readonly delete?: never;
         readonly options?: never;
@@ -2664,10 +2442,7 @@ export interface paths {
             readonly cookie?: never;
         };
         readonly get?: never;
-        /**
-         * Update account email
-         * @description The account email change and verification lifecycle need separate handling. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Update account email */
         readonly put: operations["updateProfileEmail"];
         readonly post?: never;
         readonly delete?: never;
@@ -2683,10 +2458,7 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Read the current account's identity and preference traits
-         * @description HTTP 200 response validated live on December 1, 2026.
-         */
+        /** Read the current account's identity and preference traits */
         readonly get: operations["getUserTraits"];
         readonly put?: never;
         readonly post?: never;
@@ -2704,10 +2476,7 @@ export interface paths {
             readonly cookie?: never;
         };
         readonly get?: never;
-        /**
-         * Update identity traits
-         * @description The native caller binds changes to the current trait state and the trait selection workflow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Update identity traits */
         readonly put: operations["updateIdentityTraits"];
         readonly post?: never;
         readonly delete?: never;
@@ -2723,16 +2492,10 @@ export interface paths {
             readonly path?: never;
             readonly cookie?: never;
         };
-        /**
-         * Read the identity-preference opt-out setting
-         * @description HTTP 200 response validated live on December 1, 2026.
-         */
+        /** Read the identity-preference opt-out setting */
         readonly get: operations["getTraitPreferenceOptOut"];
         readonly put?: never;
-        /**
-         * Set the identity-preference opt-out setting
-         * @description Android confirms the request body. The iOS serializer and update lifecycle remain unverified. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Set the identity-preference opt-out setting */
         readonly post: operations["updateTraitPreferenceOptOut"];
         readonly delete?: never;
         readonly options?: never;
@@ -2748,10 +2511,7 @@ export interface paths {
             readonly cookie?: never;
         };
         readonly get?: never;
-        /**
-         * Update preference traits
-         * @description The native caller binds changes to the current trait state and the trait selection workflow. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Update preference traits */
         readonly put: operations["updatePreferenceTraits"];
         readonly post?: never;
         readonly delete?: never;
@@ -2791,10 +2551,7 @@ export interface paths {
         /** GET /user/v3/chat_insights_opt_out */
         readonly get: operations["getUserV3ChatInsightsOptOut"];
         readonly put?: never;
-        /**
-         * Set the chat insights opt-out setting
-         * @description Android confirms the write body. The retained iOS reads include a locked state and the write serializer remains unverified. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Set the chat insights opt-out setting */
         readonly post: operations["updateChatInsightsOptOut"];
         readonly delete?: never;
         readonly options?: never;
@@ -2848,10 +2605,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * POST /v1/logs
-         * @description Requires authentic events from native instrumentation.
-         */
+        /** POST /v1/logs */
         readonly post: operations["postV1Logs"];
         readonly delete?: never;
         readonly options?: never;
@@ -2868,10 +2622,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * POST /v1/metrics
-         * @description Requires authentic events from native instrumentation.
-         */
+        /** POST /v1/metrics */
         readonly post: operations["postV1Metrics"];
         readonly delete?: never;
         readonly options?: never;
@@ -2905,10 +2656,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Record consent to a requested verification
-         * @description Requires the verification type presented by the native workflow and the user's affirmative consent. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Record consent to a requested verification */
         readonly post: operations["submitVerificationConsent"];
         readonly delete?: never;
         readonly options?: never;
@@ -2925,7 +2673,7 @@ export interface paths {
         };
         /**
          * Read pending verifications for the signed-in account
-         * @description Returns pending requests with their opaque request ID, verification type, and reason. Authenticated read only. HTTP 200 response validated live on December 1, 2026.
+         * @description Returns the ID, type, and reason for each pending request.
          */
         readonly get: operations["getPendingVerifications"];
         readonly put?: never;
@@ -2982,10 +2730,7 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /**
-         * Save progress in the We Met survey
-         * @description The write targets a selected participant and requires the exact native survey card reached by the account. Wire contract derived from native artifacts. Server behavior is unverified.
-         */
+        /** Save progress in the We Met survey */
         readonly post: operations["saveWeMetSurveyProgress"];
         readonly delete?: never;
         readonly options?: never;
@@ -3319,7 +3064,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3352,7 +3097,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3377,7 +3122,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3395,7 +3140,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3434,7 +3179,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3476,7 +3221,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3515,7 +3260,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3553,7 +3298,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3588,7 +3333,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3620,7 +3365,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3649,7 +3394,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3667,7 +3412,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3692,7 +3437,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3716,7 +3461,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3745,7 +3490,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3785,7 +3530,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3811,7 +3556,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3849,7 +3594,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3876,7 +3621,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3918,7 +3663,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3943,7 +3688,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -3974,7 +3719,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4009,7 +3754,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4044,7 +3789,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4091,7 +3836,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4308,7 +4053,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4346,7 +4091,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4364,7 +4109,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4388,7 +4133,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4406,7 +4151,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4461,7 +4206,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4665,7 +4410,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4783,7 +4528,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 202. */
+            /** @description Successful response. */
             readonly 202: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4818,7 +4563,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4844,7 +4589,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4864,7 +4609,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4963,7 +4708,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -4987,7 +4732,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5005,7 +4750,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5112,7 +4857,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5162,7 +4907,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5187,7 +4932,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5256,7 +5001,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5305,7 +5050,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5340,7 +5085,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5417,7 +5162,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5473,7 +5218,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5503,7 +5248,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description The Android DTO includes the assigned ID and dates. */
+            /** @description Returns the assigned content ID, creation time, and expiration time. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5567,7 +5312,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 202. */
+            /** @description Successful response. */
             readonly 202: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5623,7 +5368,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5664,7 +5409,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5727,7 +5472,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -5836,7 +5581,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6015,7 +5760,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6037,7 +5782,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6068,7 +5813,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6159,7 +5904,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6196,7 +5941,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6221,7 +5966,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6296,7 +6041,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6348,7 +6093,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6387,7 +6132,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native Android declaration returns Unit. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6405,7 +6150,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6460,7 +6205,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6484,7 +6229,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 201. */
+            /** @description Successful response. */
             readonly 201: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6513,7 +6258,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6544,7 +6289,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6568,7 +6313,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6599,7 +6344,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6625,7 +6370,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6662,7 +6407,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 201. */
+            /** @description Successful response. */
             readonly 201: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6691,7 +6436,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6733,7 +6478,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6800,7 +6545,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6904,7 +6649,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6922,7 +6667,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -6965,7 +6710,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7001,7 +6746,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7064,7 +6809,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7087,7 +6832,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native Android declaration returns Unit. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7112,7 +6857,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7211,7 +6956,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 202. */
+            /** @description Successful response. */
             readonly 202: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7254,7 +6999,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 202. */
+            /** @description Successful response. */
             readonly 202: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7293,7 +7038,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 204. */
+            /** @description Successful response. */
             readonly 204: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7318,7 +7063,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7349,7 +7094,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7407,7 +7152,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7439,7 +7184,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7457,7 +7202,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7498,7 +7243,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7516,7 +7261,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7551,7 +7296,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7593,7 +7338,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7624,7 +7369,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7666,7 +7411,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7695,7 +7440,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7826,7 +7571,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 202. */
+            /** @description Successful response. */
             readonly 202: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7888,7 +7633,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -7912,7 +7657,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8068,7 +7813,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8133,7 +7878,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8223,7 +7968,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8267,7 +8012,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8310,7 +8055,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8367,7 +8112,7 @@ export interface operations {
                     };
                 };
             };
-            /** @description Observed HTTP 304. */
+            /** @description HTTP 304 response. */
             readonly 304: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8392,7 +8137,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8439,7 +8184,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8471,7 +8216,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8514,7 +8259,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8539,7 +8284,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8633,7 +8378,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8664,7 +8409,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8695,7 +8440,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8726,7 +8471,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8759,7 +8504,7 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8796,7 +8541,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8831,7 +8576,7 @@ export interface operations {
                     };
                 };
             };
-            /** @description Observed HTTP 304. */
+            /** @description HTTP 304 response. */
             readonly 304: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8856,7 +8601,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8884,7 +8629,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8917,7 +8662,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8941,7 +8686,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8959,7 +8704,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -8988,7 +8733,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9019,7 +8764,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9054,7 +8799,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9113,7 +8858,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9150,7 +8895,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9307,7 +9052,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9348,7 +9093,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9481,7 +9226,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9519,7 +9264,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9537,7 +9282,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9574,7 +9319,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9603,7 +9348,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9693,7 +9438,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9741,7 +9486,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9766,7 +9511,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9784,7 +9529,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -9985,7 +9730,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10016,7 +9761,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10030,7 +9775,7 @@ export interface operations {
                     };
                 };
             };
-            /** @description Observed HTTP 304. */
+            /** @description HTTP 304 response. */
             readonly 304: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10061,7 +9806,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success with no decoded body. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10086,7 +9831,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10160,7 +9905,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10192,7 +9937,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10217,7 +9962,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10251,7 +9996,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10292,7 +10037,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10316,7 +10061,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Native success response. */
+            /** @description Successful response. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10350,7 +10095,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10359,7 +10104,7 @@ export interface operations {
                     readonly "image/webp": string;
                 };
             };
-            /** @description Observed HTTP 206. */
+            /** @description Successful response. */
             readonly 206: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10387,7 +10132,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10442,7 +10187,7 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Native Android declaration returns Unit. */
+            /** @description Success. No response schema is defined. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10460,7 +10205,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
@@ -10491,7 +10236,7 @@ export interface operations {
         };
         readonly requestBody?: never;
         readonly responses: {
-            /** @description Observed HTTP 200. */
+            /** @description Successful response. */
             readonly 200: {
                 headers: {
                     readonly [name: string]: unknown;
