@@ -1,3 +1,4 @@
+#!/usr/bin/env -S bun --no-env-file
 import { randomBytes } from "node:crypto";
 import { homedir } from "node:os";
 import { isAbsolute, join } from "node:path";

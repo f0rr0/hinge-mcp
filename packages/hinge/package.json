@@ -1,11 +1,29 @@
 {
   "name": "@f0rr0/hinge",
   "version": "0.1.0",
+  "description": "Unofficial typed Hinge REST and gRPC client for Bun",
   "type": "module",
   "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/f0rr0/hinge-mcp.git",
+    "directory": "packages/hinge"
+  },
+  "homepage": "https://f0rr0.github.io/hinge-mcp/",
+  "bugs": {
+    "url": "https://github.com/f0rr0/hinge-mcp/issues"
+  },
+  "keywords": [
+    "bun",
+    "hinge",
+    "openapi",
+    "sdk",
+    "typescript"
+  ],
   "engines": {
     "bun": ">=1.4.4"
   },
+  "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
     "./openapi.json": "./openapi/hinge.openapi.json"
@@ -13,8 +31,14 @@
   "files": [
     "src",
     "openapi/hinge.openapi.json",
-    "README.md"
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
   ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "scripts": {
     "generate:api": "bun scripts/generate.ts",
     "generate:proto": "buf generate proto --exclude-path proto/realtime",

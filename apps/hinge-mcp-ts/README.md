@@ -1,6 +1,6 @@
 # Hinge TypeScript MCP
 
-A local stdio server on [`@f0rr0/hinge`](../../packages/hinge/README.md) for macOS
+A local stdio server on [`@f0rr0/hinge`](https://www.npmjs.com/package/@f0rr0/hinge) for macOS
 and Linux. It reads your profile, preferences, matches, matched profiles, and
 native chat pages. The server defaults to read-only and loads the configured SDK
 session on the first account call. Use a private, unexpired TypeScript SDK session
@@ -8,6 +8,17 @@ file and the exact Hinge identity. Keep this instance on its own session and
 state paths when running alongside another client.
 
 ## Install in a local harness
+
+After the npm release, run the MCP through Bun 1.4.4 or later.
+
+```sh
+bunx --package @f0rr0/hinge-mcp hinge-ts-mcp --help
+```
+
+To install a persistent executable on your PATH, use
+`bun add --global @f0rr0/hinge-mcp`. In a harness configuration, use the absolute
+path printed by `command -v hinge-ts-mcp` and make Bun available on the harness's
+PATH.
 
 Build from the repository root. The compiled executable includes Bun and its
 dependencies. It can be launched directly by the host.

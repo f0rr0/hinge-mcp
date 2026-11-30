@@ -25,8 +25,12 @@ jobs:
       - uses: raven-actions/actionlint@v2.1.2
 
   typescript:
-    name: Hinge TypeScript SDK and MCP
-    runs-on: ubuntu-latest
+    name: Hinge TypeScript SDK and MCP (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -39,8 +43,19 @@ jobs:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
       - run: bun run check
+      - run: bun run pack:release
+      - run: bun run check:packages
       - run: bun run --filter @f0rr0/hinge-mcp build
       - run: apps/hinge-mcp-ts/dist/hinge-ts-mcp --help
+
+  docs:
+    name: Build API reference
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: bash scripts/build-docs.sh
 
   required:
     name: Required checks
@@ -48,9 +63,10 @@ jobs:
     needs:
       - workflow-lint
       - typescript
+      - docs
     runs-on: ubuntu-latest
     steps:
-      - name: Require workflow lint and TypeScript checks
+      - name: Require workflow, TypeScript, and docs checks
         if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
         run: exit 1
       - name: Report success

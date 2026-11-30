@@ -4,6 +4,10 @@ An unofficial TypeScript SDK for native Hinge REST and gRPC. The
 [OpenAPI contract](openapi/hinge.openapi.json) documents access, prerequisites,
 response schemas and evidence for each operation.
 
+```sh
+bun add @f0rr0/hinge
+```
+
 ```ts
 import { HingeClient, loadSession } from "@f0rr0/hinge";
 

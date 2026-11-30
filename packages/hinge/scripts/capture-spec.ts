@@ -1,4 +1,5 @@
 import { isAbsolute } from "node:path";
+import { version } from "../package.json";
 import { readLocalEvidence } from "./local-evidence";
 import { accountRoutes } from "./native-account";
 import { contentRoutes } from "./native-content";
@@ -691,7 +692,7 @@ const schema = {
   openapi: "3.1.0",
   info: {
     title: "Hinge native API",
-    version: "0.1.0",
+    version,
     description:
       "Unofficial native wire contracts. Confirm SDK writes explicitly. The client stops after a refusal or uncertain write. x-capture records retained exchanges, x-hinge-native records static evidence, and x-hinge-sdk records SDK access.",
     license: { name: "MIT OR Apache-2.0", identifier: "MIT OR Apache-2.0" },

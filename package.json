@@ -7,6 +7,9 @@
   "scripts": {
     "check": "bun run --filter '*' check",
     "format": "bun run --filter '*' format",
-    "test": "bun test packages/hinge apps/hinge-mcp-ts"
+    "test": "bun test packages/hinge apps/hinge-mcp-ts",
+    "docs:build": "bash scripts/build-docs.sh",
+    "pack:release": "bash scripts/pack.sh",
+    "check:packages": "bash scripts/check-packages.sh"
   }
 }
