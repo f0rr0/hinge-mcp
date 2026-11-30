@@ -1,0 +1,58 @@
+{
+  "name": "hinge-mcp",
+  "version": "0.1.0",
+  "description": "Unofficial local Hinge MCP server with read-only defaults and explicit send approval",
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/f0rr0/hinge-mcp.git",
+    "directory": "apps/hinge-mcp"
+  },
+  "homepage": "https://github.com/f0rr0/hinge-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/f0rr0/hinge-mcp/issues"
+  },
+  "keywords": [
+    "bun",
+    "hinge",
+    "mcp",
+    "typescript"
+  ],
+  "engines": {
+    "bun": ">=1.4.4"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "bin": {
+    "hinge-mcp": "./src/cli.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "scripts": {
+    "start": "bun src/cli.ts",
+    "build": "bun build --compile --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/hinge-mcp src/cli.ts",
+    "check": "tsc --noEmit && biome check && bun test",
+    "format": "biome check --write"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "hinge-sdk": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/bun": "1.4.5",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,77 @@
+name: Publish to npm
+
+on:
+  push:
+    tags: ["npm-v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a main-branch release commit
+        run: git merge-base --is-ancestor HEAD refs/remotes/origin/main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun run pack:release "${{ runner.temp }}/npm"
+      - run: bun run check:packages "${{ runner.temp }}/npm"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-tarballs
+          path: ${{ runner.temp }}/npm/*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-tarballs
+          path: tarballs
+      - name: Publish verified tarballs in dependency order
+        shell: bash
+        run: |
+          for tarball in tarballs/hinge-sdk.tgz tarballs/hinge-mcp.tgz; do
+            package=$(tar -xOzf "$tarball" package/package.json)
+            spec=$(jq -er '.name + "@" + .version' <<<"$package")
+            integrity="sha512-$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)"
+            if existing=$(npm view "$spec" dist.integrity --json --prefer-online); then
+              if [[ "$(jq -er . <<<"$existing")" != "$integrity" ]]; then
+                echo "$spec already exists with a different tarball" >&2
+                exit 1
+              fi
+              echo "$spec is already published with this tarball"
+            elif [[ "$(jq -r '.error.code // empty' <<<"$existing")" == E404 ]]; then
+              npm publish "$tarball" --access public
+            else
+              echo "Could not check $spec on npm" >&2
+              exit 1
+            fi
+          done
