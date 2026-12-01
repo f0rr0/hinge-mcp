@@ -5,8 +5,6 @@ and Bun.
 
 ## Install
 
-Available after the first npm release.
-
 ```sh
 npm install hinge-sdk
 ```

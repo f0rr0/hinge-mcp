@@ -5,8 +5,7 @@ matches, and chats. The server starts read-only.
 
 ## Install
 
-Install from npm after the first release. The installed command needs Bun 1.4.4+
-on your PATH.
+The npm-installed command needs Bun 1.4.4+ on your PATH.
 
 ```sh
 npm install -g hinge-mcp
