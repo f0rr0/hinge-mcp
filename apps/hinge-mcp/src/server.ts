@@ -11,8 +11,18 @@ const passive = {
   openWorldHint: true,
 };
 const localRead = { ...passive, openWorldHint: false };
-const localWrite = { openWorldHint: false, destructiveHint: false, idempotentHint: false };
-const externalWrite = { openWorldHint: true, destructiveHint: true, idempotentHint: true };
+const localWrite = {
+  readOnlyHint: false,
+  openWorldHint: false,
+  destructiveHint: false,
+  idempotentHint: false,
+};
+const externalWrite = {
+  readOnlyHint: false,
+  openWorldHint: true,
+  destructiveHint: true,
+  idempotentHint: true,
+};
 const timestamp = z
   .string()
   .regex(/^[1-9]\d{0,18}$/)
@@ -44,7 +54,7 @@ async function tool(run: () => unknown) {
   }
 }
 
-export function createServer(account: Account, sendStore?: () => SendStore) {
+export function createServer(account: Account, sendStore: () => SendStore) {
   const server = new McpServer(
     { name: "hinge-mcp", version },
     {
@@ -110,8 +120,6 @@ export function createServer(account: Account, sendStore?: () => SendStore) {
     },
     ({ before, ...key }, { signal }) => tool(() => account.context(key, before, signal)),
   );
-  if (!sendStore) return server;
-
   server.registerTool(
     "prepare_send",
     {

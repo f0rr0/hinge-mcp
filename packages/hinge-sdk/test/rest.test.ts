@@ -222,10 +222,11 @@ test("a cancelled or ineligible write does not dispatch; unknown outcome stops s
 });
 
 test("SMS actions carry only the configured installation context and persist auth with cookies", async () => {
-  const device = session.device;
+  const signedOut = newSession();
+  const { device } = signedOut;
   const sends: Request[] = [];
   const client = new HingeClient({
-    session: newSession(device),
+    session: signedOut,
     fetch: async (input, init) => {
       const request = new Request(input, init);
       sends.push(request);
@@ -259,22 +260,25 @@ test("SMS actions carry only the configured installation context and persist aut
   await expect(client.write("initiateSmsLogin", { confirm: true, body: start })).rejects.toThrow(
     "Read login config",
   );
-  await client.read("getLoginConfig");
-  await client.write("initiateSmsLogin", { confirm: true, body: start });
-  await client.write("registerDeviceInstall", {
-    confirm: true,
-    body: { installId: device.installId },
+  await client.signInWithSms(start.phoneNumber, async () => {
+    expect(client.snapshot()).toMatchObject({ installed: true, auth: null });
+    await expect(client.signInWithSms(start.phoneNumber, async () => "123456")).rejects.toThrow(
+      "already in progress",
+    );
+    await expect(
+      client.write("submitSmsOtp", {
+        confirm: true,
+        body: { ...start, phoneNumber: "+15555550124", installId: device.installId, otp: "123456" },
+      }),
+    ).rejects.toThrow("phone used");
+    return "123456";
   });
-  await expect(
-    client.write("submitSmsOtp", {
-      confirm: true,
-      body: { ...start, phoneNumber: "+15555550124", installId: device.installId, otp: "123456" },
-    }),
-  ).rejects.toThrow("phone used");
-  await client.write("submitSmsOtp", {
-    confirm: true,
-    body: { ...start, installId: device.installId, otp: "123456" },
-  });
+  expect(sends.map((request) => new URL(request.url).pathname)).toEqual([
+    "/login/config",
+    "/auth/sms/v2/initiate",
+    "/identity/install",
+    "/auth/sms/v2",
+  ]);
   expect(sends.every((request) => !request.headers.has("authorization"))).toBe(true);
   expect(sends[2]?.headers.get("cookie")).toBe("fixture=state");
   expect(sends[3]?.headers.get("x-install-id")).toBe(device.installId);

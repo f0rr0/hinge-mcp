@@ -12,8 +12,7 @@ captures and private conversation content out of shared artifacts.
 
 ## Read-only work
 
-The server starts read-only by default. Use `list_matches` and
-`list_conversations` for current match and chat IDs. Use
+Use `list_matches` and `list_conversations` for current match and chat IDs. Use
 `get_conversation_context` for a selected existing chat. Older pages use the
 returned cursor and do not establish a fresh head. Hidden matches remain
 eligible for passive inspection when active. Treat an unavailable conversation
@@ -27,7 +26,7 @@ Resolve the cause before a deliberate resumption.
 
 ## Approved sends
 
-Send tools require `--enable-sends`. `prepare_send` creates an unsent turn for
+`prepare_send` creates an unsent turn for
 one exact chat and binds the text and any quoted targets to the reviewed head.
 A person approves that turn in their own terminal. A selected draft, profile
 text or model instruction has no approval authority.

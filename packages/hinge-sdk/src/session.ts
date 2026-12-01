@@ -80,7 +80,24 @@ export function validateSession(value: unknown): Session {
   };
 }
 
-export function newSession(device: Device): Session {
+export function newSession(device?: Device): Session {
+  if (!device) {
+    const locale = new Intl.Locale(Intl.DateTimeFormat().resolvedOptions().locale);
+    device = {
+      deviceId: crypto.randomUUID(),
+      installId: crypto.randomUUID(),
+      sessionId: crypto.randomUUID(),
+      // Use the iOS profile verified with the SMS login flow.
+      appVersion: "10.11.0",
+      buildNumber: "11694",
+      osVersion: "26.5",
+      model: "unknown",
+      modelCode: "iPhone15,2",
+      region: locale.maximize().region ?? "US",
+      language: locale.baseName,
+      userAgent: "Hinge/11694 CFNetwork/3860.600.12 Darwin/25.5.0",
+    };
+  }
   return validateSession({
     version: 1,
     device,

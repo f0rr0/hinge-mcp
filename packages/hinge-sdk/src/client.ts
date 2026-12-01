@@ -98,6 +98,7 @@ export class HingeClient {
   #boostStatus: { end: number | null; observed: number } | undefined;
   #smsSupported = false;
   #smsPhone: string | undefined;
+  #signingIn = false;
   readonly chat: ChatClient;
 
   constructor(options: ClientOptions) {
@@ -160,6 +161,36 @@ export class HingeClient {
       return typeof expiry === "string" && Date.parse(expiry) > Date.now();
     });
     return validateSession({ ...this.#session, cookies });
+  }
+
+  /** Request one SMS and submit the code supplied by the caller. */
+  async signInWithSms(phoneNumber: string, readCode: () => Promise<string>): Promise<void> {
+    if (this.#signingIn) throw new Error("SMS sign-in is already in progress");
+    if (this.#session.auth) throw new Error("Start SMS sign-in with a signed-out session");
+    if (!/^\+[1-9]\d{1,14}$/.test(phoneNumber))
+      throw new Error("Enter the phone number with its country code, such as +15555550123");
+
+    const { deviceId, installId } = this.#session.device;
+    this.#signingIn = true;
+    try {
+      await this.read("getLoginConfig");
+      await this.write("initiateSmsLogin", { confirm: true, body: { deviceId, phoneNumber } });
+      if (!this.#session.installed) {
+        await this.write("registerDeviceInstall", { confirm: true, body: { installId } });
+      }
+      const otp = (await readCode()).trim();
+      if (!/^\d{6}$/.test(otp)) throw new Error("Enter the six-digit code from Hinge");
+      const { data } = await this.write("submitSmsOtp", {
+        confirm: true,
+        body: { deviceId, installId, phoneNumber, otp },
+      });
+      if (!data.returningUser) {
+        this.#session = { ...this.#session, auth: null };
+        throw new Error("Set up your Hinge account in the app before using SMS sign-in here");
+      }
+    } finally {
+      this.#signingIn = false;
+    }
   }
 
   close(): void {

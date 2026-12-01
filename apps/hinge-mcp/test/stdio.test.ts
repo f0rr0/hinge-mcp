@@ -50,26 +50,24 @@ test("the approval CLI rejects piped confirmation", async () => {
   }
 });
 
-test("stdio discovery is offline and send tools require explicit opt-in", async () => {
+test("stdio exposes reply tools by default and binds the account before native reads", async () => {
   const directory = mkdtempSync(join(tmpdir(), "hinge-ts-stdio-"));
   const sessionPath = join(directory, "session.json");
-  const state = join(directory, "state");
   try {
     await saveSession(sessionPath, session);
-    for (const enableSends of [false, true]) {
+    for (const account of [undefined, "wrong_account"]) {
+      const state = join(directory, account ?? "default");
       const client = new Client({ name: "offline-fixture", version: "1.0.0" });
       const transport = new StdioClientTransport({
         command: process.execPath,
         args: [
           "--no-env-file",
           entry,
-          "--account",
-          "wrong_account",
+          ...(account ? ["--account", account] : []),
           "--session",
           sessionPath,
           "--state-dir",
           state,
-          ...(enableSends ? ["--enable-sends"] : []),
         ],
         stderr: "pipe",
       });
@@ -78,22 +76,50 @@ test("stdio discovery is offline and send tools require explicit opt-in", async 
         const { tools } = await client.listTools();
         const names = tools.map((tool) => tool.name);
         expect(names).toContain("get_conversation_context");
-        expect(names.includes("prepare_send")).toBe(enableSends);
-        expect(names.includes("send_approved")).toBe(enableSends);
+        expect(names).toContain("prepare_send");
+        expect(names).toContain("send_approved");
         expect(names).not.toContain("approve");
         expect(existsSync(state)).toBe(false);
-        const read = await client.callTool({ name: "get_self_profile", arguments: {} });
-        expect(read.isError).toBe(true);
-        expect(read.structuredContent).toEqual({
-          error: "The SDK session does not belong to the configured account",
-        });
-        if (enableSends) {
-          const queue = await client.callTool({ name: "get_send_queue", arguments: {} });
-          expect(queue.structuredContent).toEqual({ account_id: "wrong_account", approved: [] });
+        if (account) {
+          const read = await client.callTool({ name: "get_self_profile", arguments: {} });
+          expect(read.isError).toBe(true);
+          expect(read.structuredContent).toEqual({
+            error: "The SDK session does not belong to the configured account",
+          });
         }
+        const queue = await client.callTool({ name: "get_send_queue", arguments: {} });
+        expect(queue.structuredContent).toEqual({
+          account_id: account ?? session.auth.identityId,
+          approved: [],
+        });
       } finally {
         await client.close();
       }
+    }
+  } finally {
+    rmSync(directory, { force: true, recursive: true });
+  }
+});
+
+test("first-time startup directs users to local, interactive login", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "hinge-ts-login-"));
+  const path = join(directory, "missing-session.json");
+  try {
+    for (const [args, message] of [
+      [[], "Sign in first with hinge-mcp login"],
+      [["login"], "Run hinge-mcp login in an interactive terminal"],
+    ] as const) {
+      const child = Bun.spawn(
+        [process.execPath, "--no-env-file", entry, "--session", path, ...args],
+        {
+          stdin: "ignore",
+          stdout: "pipe",
+          stderr: "pipe",
+        },
+      );
+      expect(await child.exited).toBe(1);
+      expect(await new Response(child.stderr).text()).toContain(message);
+      expect(existsSync(path)).toBe(false);
     }
   } finally {
     rmSync(directory, { force: true, recursive: true });

@@ -2,11 +2,10 @@
 
 An unofficial TypeScript SDK and local MCP server for Hinge.
 
-- [**hinge-sdk**](packages/hinge-sdk/README.md) reads profiles, matches, and chats
-  through typed REST and gRPC calls.
-- [**hinge-mcp**](apps/hinge-mcp/README.md) connects your Hinge account to
-  Claude, Codex, or another local MCP client. It starts read-only and requires
-  your approval to send replies.
+- **hinge-sdk** provides SMS sign-in and typed REST and gRPC calls. [SDK guide](packages/hinge-sdk/README.md)
+- **hinge-mcp** connects your Hinge account to Claude, Codex, or another local
+  MCP client. Sign in from your terminal, then read chats and send replies you
+  approve. [Setup guide](apps/hinge-mcp/README.md)
 
 The [API reference](https://f0rr0.github.io/hinge-mcp/) covers endpoints and
 response schemas. See [Contributing](CONTRIBUTING.md) for local builds and releases.

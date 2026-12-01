@@ -9,16 +9,43 @@ and Bun.
 npm install hinge-sdk
 ```
 
-## Read your matches
+## Sign in
 
-Use an authenticated session file for your own account. Keep it private because
-it contains credentials.
+Run this example in an interactive terminal to sign in to your existing Hinge
+account with your phone number and SMS code.
 
 ```ts
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { createInterface } from "node:readline/promises";
+import { HingeClient, newSession, saveSession } from "hinge-sdk";
+
+const path = join(homedir(), ".config", "hinge-sdk", "session.json");
+const terminal = createInterface({ input: process.stdin, output: process.stdout });
+const client = new HingeClient({ session: newSession() });
+
+try {
+  const phone = await terminal.question("Hinge phone number with country code: ");
+  await client.signInWithSms(phone.trim(), () => terminal.question("Hinge SMS code: "));
+  await saveSession(path, client.snapshot());
+} finally {
+  terminal.close();
+  client.close();
+}
+```
+
+## Read your matches
+
+Reuse the private session file from sign-in on subsequent runs.
+
+```ts
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { HingeClient, loadSession } from "hinge-sdk";
 
+const path = join(homedir(), ".config", "hinge-sdk", "session.json");
 const client = new HingeClient({
-  session: await loadSession("/path/to/hinge-session.json"),
+  session: await loadSession(path),
 });
 
 try {
