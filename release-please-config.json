@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "f2dd32d845c8e00942d345dde920e1131a4413c3",
+  "packages": {
+    ".": {
+      "component": "npm",
+      "release-type": "node",
+      "include-component-in-tag": true,
+      "extra-files": [
+        { "type": "json", "path": "packages/hinge-sdk/package.json", "jsonpath": "$.version" },
+        { "type": "json", "path": "apps/hinge-mcp/package.json", "jsonpath": "$.version" },
+        { "type": "json", "path": "packages/hinge-sdk/openapi/hinge.openapi.json", "jsonpath": "$.info.version" }
+      ]
+    }
+  }
+}

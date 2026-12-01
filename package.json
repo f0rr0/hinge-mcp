@@ -1,5 +1,6 @@
 {
   "name": "hinge-workspace",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",
@@ -7,10 +8,15 @@
   "scripts": {
     "build": "bun run --filter hinge-sdk build && bun run --filter hinge-mcp build",
     "check": "bun run --filter hinge-sdk build && bun run --filter '*' check",
+    "commitlint": "commitlint",
     "format": "bun run --filter '*' format",
     "test": "bun run --filter hinge-sdk build && bun test packages/hinge-sdk apps/hinge-mcp",
     "docs:build": "bash scripts/build-docs.sh",
     "pack:release": "bash scripts/pack.sh",
     "check:packages": "bash scripts/check-packages.sh"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0"
   }
 }

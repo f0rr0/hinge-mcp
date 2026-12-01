@@ -1,6 +1,6 @@
 {
   "name": "hinge-mcp",
-  "version": "0.1.1",
+  "version": "0.1.0",
   "description": "Unofficial local Hinge MCP server with read-only defaults and explicit send approval",
   "type": "module",
   "license": "MIT OR Apache-2.0",
