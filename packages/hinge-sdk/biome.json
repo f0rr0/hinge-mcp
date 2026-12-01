@@ -1,0 +1,13 @@
+{
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!dist",
+      "!**/generated",
+      "!openapi/hinge.openapi.json",
+      "!bun.lock"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 }
+}

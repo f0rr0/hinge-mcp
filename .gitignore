@@ -1,2 +1,7 @@
-/target/
-/xtask/target/
+/.local/
+/research/
+/apps/hinge-mcp/dist/
+/packages/hinge-sdk/dist/
+node_modules/
+__pycache__/
+*.pyc

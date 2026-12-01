@@ -1,0 +1,371 @@
+import { createHash, randomUUID } from "node:crypto";
+import {
+  conversationHead,
+  type HingeClient,
+  HingeHttpError,
+  isDisplayableMessage,
+  type Message,
+  presentMessage,
+  presentPreferences,
+  presentProfile,
+} from "hinge-sdk";
+import { type Approval, HingeMcpError, type Intent, type SendStore } from "./store";
+
+const headLifetime = 5 * 60_000;
+const approvalLifetime = 30 * 60_000;
+const sendFailure =
+  "The send or its outcome could not be confirmed. Check Hinge before reconciling.";
+
+class UnavailableConversation extends HingeMcpError {
+  constructor() {
+    super("The chat is no longer active or has a different conversation ID");
+  }
+}
+
+type NativeClient = Pick<HingeClient, "read" | "close"> & {
+  chat: Pick<
+    HingeClient["chat"],
+    "findConversation" | "listConversations" | "listMessages" | "sendText"
+  >;
+};
+type Key = Pick<Intent, "profile_id" | "conversation_id">;
+type Cursor = { timestamp: string; message_id: string };
+type Evidence = ReturnType<typeof headEvidence>;
+
+function headEvidence(messages: Message[], hidden: boolean) {
+  const head = conversationHead(messages);
+  const source = createHash("sha256")
+    .update(
+      JSON.stringify(
+        {
+          hidden,
+          messages: messages
+            .filter((item) => isDisplayableMessage(item) || item.content.case === "reaction")
+            .sort((a, b) => a.id.localeCompare(b.id))
+            .map((item) => [
+              item.id,
+              item.createdBy,
+              item.createdAt,
+              item.updatedAt,
+              item.quotedMessageId,
+              item.content,
+            ]),
+        },
+        (_key, value) => (typeof value === "bigint" ? value.toString() : value),
+      ),
+    )
+    .digest("hex");
+  return { headId: head?.id ?? null, source, messages: messages.map(presentMessage) };
+}
+
+export class Account {
+  #client: NativeClient | undefined;
+  #busy = false;
+  #halted = false;
+  #contexts = new Map<string, { key: Key; evidence: Evidence; checked: number }>();
+
+  constructor(
+    readonly id: string,
+    private readonly connect: (signal: AbortSignal) => Promise<NativeClient>,
+    private readonly store: () => SendStore,
+    private readonly now = Date.now,
+  ) {}
+
+  close() {
+    this.#client?.close();
+  }
+
+  async #run<T>(signal: AbortSignal, operation: (client: NativeClient) => Promise<T>) {
+    if (this.#busy) throw new HingeMcpError("Another account operation is still running");
+    if (this.#halted) throw new HingeMcpError("This client stopped after a Hinge error");
+    this.#busy = true;
+    try {
+      signal.throwIfAborted();
+      this.#client ??= await this.connect(signal);
+      return await operation(this.#client);
+    } catch (error) {
+      if (error instanceof HingeMcpError) throw error;
+      this.#halted = true;
+      this.close();
+      throw new HingeMcpError(
+        error instanceof HingeHttpError
+          ? error.message
+          : "Hinge request failed. Check the local session and provider before reconnecting.",
+      );
+    } finally {
+      this.#busy = false;
+    }
+  }
+
+  self(signal: AbortSignal) {
+    return this.#run(signal, async (client) => {
+      const { data } = await client.read("getSelfProfile", { signal });
+      if (data.userId !== this.id) throw new Error("Hinge returned a different account");
+      const profile = data.profile;
+      return {
+        account_id: this.id,
+        name: [profile.firstName, profile.lastName].filter(Boolean).join(" "),
+        age: profile.age,
+        height_cm: profile.height,
+        paused: data.paused,
+      };
+    });
+  }
+
+  filters(signal: AbortSignal) {
+    return this.#run(signal, async (client) => {
+      const { data } = await client.read("getSelfPreferences", { signal });
+      return { account_id: this.id, preferences: presentPreferences(data) };
+    });
+  }
+
+  matches(signal: AbortSignal) {
+    return this.#run(signal, async (client) => {
+      const { data } = await client.read("listConnections", { signal });
+      return {
+        account_id: this.id,
+        matches: data.connections.map((match) => ({
+          profile_id: match.subjectId,
+          hidden: match.isHidden,
+          ended: match.chatEnded || match.chatEndedByMe,
+          matched_at: match.receivedTime,
+        })),
+      };
+    });
+  }
+
+  profile(profileId: string, signal: AbortSignal) {
+    return this.#run(signal, async (client) => {
+      this.#distinctPeer(profileId);
+      const match = await this.#match(client, profileId, signal);
+      const body = { ids: [profileId], viewToken: match.viewToken };
+      const { data: profiles } = await client.read("getPublicProfiles", { body, signal });
+      const [profile] = profiles;
+      if (profiles.length !== 1 || profile?.userId !== profileId)
+        throw new Error("Hinge returned a different profile");
+      const { data: contents } = await client.read("getPublicProfileContent", { body, signal });
+      const [content] = contents;
+      if (contents.length !== 1 || content?.userId !== profileId)
+        throw new Error("Hinge returned different profile content");
+      return { account_id: this.id, profile: presentProfile(profile, content) };
+    });
+  }
+
+  conversations(cursor: string | undefined, signal: AbortSignal) {
+    return this.#run(signal, async (client) => {
+      const page = await client.chat.listConversations({ cursor }, signal);
+      const conversations = page.conversations.flatMap((item) => {
+        const [a, b] = item.memberIds;
+        if (!a || !b || a === b || item.memberIds.length !== 2 || (a !== this.id && b !== this.id))
+          return [];
+        return [
+          {
+            profile_id: a === this.id ? b : a,
+            conversation_id: item.conversationId,
+            frozen: item.isFrozen === true,
+            last_activity: item.lastActivity.toString(),
+          },
+        ];
+      });
+      return { account_id: this.id, conversations, next_cursor: page.nextCursor || null };
+    });
+  }
+
+  async context(key: Key, before: Cursor | undefined, signal: AbortSignal) {
+    return this.#run(signal, async (client) => {
+      const page = await this.#page(client, key, before, signal);
+      const checked = page.checkedAt;
+      const evidence = headEvidence(page.messages, page.hidden);
+      let contextId: string | null = null;
+      if (before === undefined) {
+        for (const [id, context] of this.#contexts) {
+          if (checked - context.checked > headLifetime || this.#contexts.size >= 32)
+            this.#contexts.delete(id);
+        }
+        contextId = randomUUID();
+        this.#contexts.set(contextId, { key, evidence, checked });
+      }
+      const oldest = page.messages.reduce<Message | undefined>(
+        (previous, message) =>
+          !previous ||
+          message.createdAt < previous.createdAt ||
+          (message.createdAt === previous.createdAt && message.id < previous.id)
+            ? message
+            : previous,
+        undefined,
+      );
+      return {
+        account_id: this.id,
+        ...key,
+        context_id: contextId,
+        checked_at: new Date(checked).toISOString(),
+        hidden: page.hidden,
+        head_id: before === undefined ? evidence.headId : null,
+        messages: evidence.messages,
+        has_more: page.hasMore,
+        next_before:
+          page.hasMore && oldest
+            ? { timestamp: oldest.createdAt.toString(), message_id: oldest.id }
+            : null,
+      };
+    });
+  }
+
+  prepare(contextId: string, messages: Intent["bubbles"], validUntil?: string) {
+    const context = this.#contexts.get(contextId);
+    const now = this.now();
+    if (!context || now - context.checked > headLifetime) {
+      throw new HingeMcpError("Read a fresh head for the selected conversation first");
+    }
+    const { key, evidence } = context;
+    const quotePreviews = messages.map((bubble) => {
+      if (!bubble.quote_id) return null;
+      const target = evidence.messages.find((item) => item.id === bubble.quote_id);
+      if (
+        !target ||
+        (target.kind !== "text" && target.kind !== "file" && target.kind !== "unsupported")
+      )
+        throw new HingeMcpError("The exact quote target must be in the current chat page");
+      return target.text ?? target.attachmentType ?? "Unsupported message";
+    });
+    const expiresAt = Math.min(
+      now + approvalLifetime,
+      validUntil ? Date.parse(validUntil) : Infinity,
+    );
+    if (!Number.isFinite(expiresAt) || expiresAt <= now)
+      throw new HingeMcpError("The draft's validity window has passed");
+    return this.store().prepare(
+      {
+        ...key,
+        head_id: evidence.headId,
+        source: evidence.source,
+        bubbles: messages,
+        quote_previews: quotePreviews,
+      },
+      expiresAt,
+    );
+  }
+
+  async send(approvalId: string, signal: AbortSignal): Promise<Approval> {
+    const store = this.store();
+    const previous = store.get(approvalId);
+    if (previous.attempted_at !== null || previous.status === "stale") return previous;
+    const ready = store.checkReady(approvalId, this.now());
+    return this.#run(signal, async (client) => {
+      signal.throwIfAborted();
+      let page: { messages: Message[]; hidden: boolean; checkedAt: number };
+      try {
+        page = await this.#page(client, ready.intent, undefined, signal);
+      } catch (error) {
+        if (error instanceof UnavailableConversation) return store.stale(approvalId);
+        throw error;
+      }
+      const current = headEvidence(page.messages, page.hidden);
+      if (current.source !== ready.intent.source || current.headId !== ready.intent.head_id)
+        return store.stale(approvalId);
+      const now = this.now();
+      if (now - page.checkedAt >= 60_000) throw new HingeMcpError("The passive head check expired");
+      signal.throwIfAborted();
+      const claim = store.claim(approvalId, now);
+      const { intent } = claim;
+      let expectedHeadId = current.headId;
+      try {
+        for (const [index, bubble] of intent.bubbles.entries()) {
+          const requestId = claim.request_ids[index];
+          if (!requestId) throw new Error("Missing native send ID");
+          const remaining = claim.expires_at - this.now();
+          if (remaining <= 0) throw new Error("Approval expired");
+          const response = await client.chat.sendText({
+            subjectId: intent.profile_id,
+            conversationId: intent.conversation_id,
+            expectedHeadId,
+            ...(bubble.quote_id ? { quotedMessageId: bubble.quote_id } : {}),
+            dedupId: requestId.toUpperCase(),
+            text: bubble.text,
+            confirm: true,
+            signal: AbortSignal.any([signal, AbortSignal.timeout(remaining)]),
+          });
+          if (
+            !response.messageId ||
+            response.messageId === expectedHeadId ||
+            response.createdAt === undefined ||
+            response.createdAt <= 0n
+          )
+            throw new Error("Missing native acknowledgment");
+          store.acknowledge(
+            approvalId,
+            index,
+            {
+              message_id: response.messageId,
+              created_at: response.createdAt.toString(),
+            },
+            this.now(),
+          );
+          expectedHeadId = response.messageId;
+        }
+      } catch {
+        this.#halted = true;
+        this.close();
+        return store.attention(approvalId, sendFailure, this.now());
+      }
+      return store.get(approvalId);
+    });
+  }
+
+  #distinctPeer(profileId: string) {
+    if (profileId === this.id) throw new HingeMcpError("Select a distinct matched profile");
+  }
+
+  async #match(client: NativeClient, profileId: string, signal: AbortSignal) {
+    const { data } = await client.read("getConnectionDetail", {
+      path: { subjectId: profileId },
+      signal,
+    });
+    if (data.subjectId !== profileId) throw new Error("Hinge returned a different match");
+    if (data.chatEnded || data.chatEndedByMe) throw new UnavailableConversation();
+    return data;
+  }
+
+  async #page(client: NativeClient, key: Key, before: Cursor | undefined, signal: AbortSignal) {
+    const { profile_id: peer, conversation_id: thread } = key;
+    this.#distinctPeer(peer);
+    const match = await this.#match(client, peer, signal);
+    const conversation = await client.chat.findConversation(peer, signal);
+    if (
+      !conversation ||
+      conversation.conversationId !== thread ||
+      conversation.isFrozen ||
+      conversation.memberIds.length !== 2 ||
+      !conversation.memberIds.includes(this.id) ||
+      !conversation.memberIds.includes(peer)
+    )
+      throw new UnavailableConversation();
+    const beforeTimestamp = before ? BigInt(before.timestamp) : undefined;
+    const page = await client.chat.listMessages(
+      {
+        subjectId: peer,
+        conversationId: thread,
+        ...(before && { beforeTimestamp, messageId: before.message_id, pageSize: 40 }),
+      },
+      signal,
+    );
+    const checkedAt = this.now();
+    const unique = new Set(page.messages.map((message) => message.id));
+    if (
+      unique.size !== page.messages.length ||
+      page.messages.some(
+        (message) =>
+          message.conversationId !== thread ||
+          (message.createdBy !== peer && message.createdBy !== this.id) ||
+          !message.id ||
+          message.createdAt <= 0n ||
+          (before &&
+            beforeTimestamp !== undefined &&
+            (message.createdAt > beforeTimestamp ||
+              (message.createdAt === beforeTimestamp && message.id >= before.message_id))),
+      )
+    )
+      throw new Error("Hinge returned unrelated or invalid messages");
+    return { messages: page.messages, hasMore: page.hasMore, hidden: match.isHidden, checkedAt };
+  }
+}

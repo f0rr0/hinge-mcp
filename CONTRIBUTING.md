@@ -1,100 +1,47 @@
 # Contributing
 
-## Development
+Use Bun 1.4.4+ and Node.js 22+.
 
-For focused local verification before opening a pull request:
-
-```bash
-scripts/validate.sh ci
-cargo deny check
+```sh
+bun install --frozen-lockfile
+bun run check
+bun run build
 ```
 
-CI also runs the MSRV all-feature check, feature powerset, dependency policy,
-package verification, semver compatibility, workflow lint, and release/docs
-deployment gates.
+## API docs
 
-Generated API reference artifacts must be committed when API docs change:
+From `packages/hinge-sdk`, use `bun run generate:api` for OpenAPI changes and
+`bun run generate:proto` for protobuf changes. Commit the generated TypeScript
+with your changes.
 
-- `openapi/hinge-api.openapi.json`
-- `docs/api/openapi.json`
-- `docs/api/index.html`
-- `docs/api/versions.json`
-
-## Git Hooks
-
-This repo uses `prek`, a Rust Git hook runner.
-
-```bash
-brew install prek
-scripts/install-hooks.sh
-```
-
-If you do not use Homebrew, install a prebuilt `prek` binary from the GitHub
-release or with `cargo binstall prek`. Use `cargo install prek --locked` only as
-the source-build fallback.
-
-`prek install` installs the configured `pre-commit`, `pre-push`, and
-`commit-msg` hooks.
-
-- `pre-commit` is intentionally lean: fast file hygiene, Rust formatting, and
-  Cargo metadata validation.
-- `commit-msg` uses `committed` to enforce Conventional Commit subjects. The
-  configured hook downloads the upstream prebuilt binary for normal setup.
-- `pre-push` is heavier but still bounded: clippy, tests, and OpenAPI/Scalar
-  regeneration validation. It deliberately leaves the slow matrix/policy checks
-  to CI. If generated docs are already dirty, it fails before running Rust
-  checks so you can commit or stash them first.
-
-The slowest release gates stay in CI: feature powerset, dependency policy,
-semver compatibility, release automation, and docs deployment.
-
-CI is the source of truth. Local hooks are convenience checks and can be skipped;
-the CI workflow reruns the pre-commit hook set, enforces Conventional Commits
-for PRs and direct pushes, and runs the heavier Rust, docs, package, dependency,
-workflow-lint, and semver gates independently.
-
-In GitHub branch protection, require the `Required checks` status before merging
-to make skipped local hooks irrelevant.
-
-## Commit Format
-
-Use Conventional Commits so release-plz can calculate versions and changelog
-entries:
-
-- `feat: add typed endpoint` for new public functionality.
-- `fix: correct response deserialization` for bug fixes.
-- `docs: update Scalar examples` for documentation-only changes.
-- `ci: tighten release verification` for workflow-only changes.
-- `feat!: change public client API` or a `BREAKING CHANGE:` footer for
-  breaking changes.
-
-Only release-worthy commits create release PRs and changelog entries:
-
-- `feat:`, `fix:`, `perf:`, `refactor:`, `security:`
-- `build(deps):` for runtime dependency updates
-- any conventional commit marked breaking with `!`
-
-Documentation, CI, test, style, and chore commits can merge without forcing a
-crate release.
+Run `bun run docs:build` from the repository root, then serve `.local/docs/` over
+HTTP to preview the reference. GitHub Actions deploys it from `main` to GitHub
+Pages.
 
 ## Releases
 
-Releases are manual GitHub Actions runs:
+Keep the SDK, MCP, and OpenAPI versions in sync. Run `bun run pack:release` and
+`bun run check:packages` to create and verify the npm tarballs in `.local/npm/`.
 
-1. Merge normal PRs into `main` after CI passes.
-2. Run **Release** with `command=release-pr`.
-3. Review the generated version and changelog PR. Edit the changelog in that PR
-   if the wording needs cleanup.
-4. Merge the release PR.
-5. Optionally run **Release** with `command=release` and `dry-run=true`.
-6. Run **Release** with `command=release` and `dry-run=false` to publish the
-   crate, tag the commit, and create the GitHub release.
+### First npm release
 
-The **Docs** workflow deploys the generated Scalar API reference to GitHub Pages
-after relevant changes land on `main`. The root page is latest, and release
-snapshots are generated from git tags under `/v/<version>/` during docs and
-release deployment. Historical snapshots are not committed to `main`.
+A maintainer publishes the SDK before the MCP. Sign in to npm and complete the
+2FA prompt.
 
-Publishing uses release-plz with crates.io Trusted Publishing. Do not configure
-`CARGO_REGISTRY_TOKEN`; the release workflow relies on the GitHub OIDC token
-granted by `id-token: write`.
+```sh
+npm publish .local/npm/hinge-sdk.tgz --access public
+npm publish .local/npm/hinge-mcp.tgz --access public
+```
+
+Set up [trusted publishing](https://docs.npmjs.com/trusted-publishers/) for both
+packages with repository `f0rr0/hinge-mcp`, workflow `publish.yml`, and
+environment `npm`. Complete the first trusted release within two days of setup.
+Restrict that environment to release tags and enable GitHub private
+vulnerability reporting.
+
+### Later releases
+
+Merge the version bump, then push a tag such as `npm-v0.1.1` on the matching
+`main` commit. The workflow tests both tarballs and publishes them with npm
+provenance. If you rerun a release, the workflow reuses a published version only
+when the tarball matches.
