@@ -31,8 +31,9 @@ require approval to run CI on the release bot's PR. Merging the release PR
 creates an `npm-v*` tag and starts npm publishing.
 
 The publishing workflow tests both tarballs and publishes the SDK before the MCP.
-Both packages trust `publish.yml` in the tag-only `npm` environment. Rerun a failed
-publish from its Actions run, or dispatch it for the existing release tag. The
-workflow skips a published version when its tarball matches the registry.
+Both packages trust `publish.yml` in the `npm` environment. The workflow runs
+from `main` and builds the selected GitHub release tag. To retry a release, run
+`gh workflow run publish.yml --ref main -f release_tag=npm-vX.Y.Z`. The workflow
+skips a published version when its tarball matches the registry.
 
 Run `bun run pack:release` and `bun run check:packages` to verify tarballs locally.
