@@ -1,6 +1,6 @@
 {
   "name": "hinge-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Unofficial local Hinge MCP server with SMS sign-in and explicit send approval",
   "type": "module",
   "license": "MIT OR Apache-2.0",

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Hinge native API",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Unofficial Hinge API reference. Use x-hinge-sdk to check how an operation is exposed. Operations marked documented are for reference only. SDK writes require confirmation.",
     "license": {
       "name": "MIT OR Apache-2.0",
