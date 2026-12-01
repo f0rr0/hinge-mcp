@@ -50,8 +50,10 @@ try {
   assert.equal(client.getServerVersion()?.name, "hinge-mcp");
   assert.equal(client.getServerVersion()?.version, contract.info.version);
   const { tools } = await client.listTools();
-  assert.ok(tools.some(({ name }) => name === "get_conversation_context"));
-  assert.ok(tools.every(({ annotations }) => annotations?.readOnlyHint === true));
+  assert.ok(tools.some(({ name, annotations }) =>
+    name === "get_conversation_context" && annotations?.readOnlyHint === true));
+  assert.ok(tools.some(({ name, annotations }) =>
+    name === "send_approved" && annotations?.readOnlyHint === false));
 } finally {
   await client.close();
 }

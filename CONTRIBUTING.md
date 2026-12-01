@@ -18,30 +18,21 @@ Run `bun run docs:build` from the repository root, then serve `.local/docs/` ove
 HTTP to preview the reference. GitHub Actions deploys it from `main` to GitHub
 Pages.
 
-## Releases
+## Commits and releases
 
-Keep the SDK, MCP, and OpenAPI versions in sync. Run `bun run pack:release` and
-`bun run check:packages` to create and verify the npm tarballs in `.local/npm/`.
+Use [Conventional Commits](https://www.conventionalcommits.org/) for pull request
+titles and commits that land on `main`. Use `fix:` for patches, `feat:` for
+minor releases, and mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
+When squash merging, keep the conventional title in the commit message.
 
-### First npm release
+After CI passes on `main`, Release Please proposes a release PR with a changelog
+and a shared version for both packages and the OpenAPI reference. GitHub may
+require approval to run CI on the release bot's PR. Merging the release PR
+creates an `npm-v*` tag and starts npm publishing.
 
-A maintainer publishes the SDK before the MCP. Sign in to npm and complete the
-2FA prompt.
+The publishing workflow tests both tarballs and publishes the SDK before the MCP.
+Both packages trust `publish.yml` in the tag-only `npm` environment. Rerun a failed
+publish from its Actions run, or dispatch it for the existing release tag. The
+workflow skips a published version when its tarball matches the registry.
 
-```sh
-npm publish .local/npm/hinge-sdk.tgz --access public
-npm publish .local/npm/hinge-mcp.tgz --access public
-```
-
-Set up [trusted publishing](https://docs.npmjs.com/trusted-publishers/) for both
-packages with repository `f0rr0/hinge-mcp`, workflow `publish.yml`, and
-environment `npm`. Complete the first trusted release within two days of setup.
-Restrict that environment to release tags and enable GitHub private
-vulnerability reporting.
-
-### Later releases
-
-Merge the version bump, then push a tag such as `npm-v0.1.1` on the matching
-`main` commit. The workflow tests both tarballs and publishes them with npm
-provenance. If you rerun a release, the workflow reuses a published version only
-when the tarball matches.
+Run `bun run pack:release` and `bun run check:packages` to verify tarballs locally.
