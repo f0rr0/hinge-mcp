@@ -1,0 +1,17 @@
+{
+  "manifest_version": "0.3",
+  "name": "hinge-mcp",
+  "display_name": "Hinge MCP",
+  "description": "Unofficial local Hinge integration for sign-in, matches, and messaging.",
+  "author": { "name": "f0rr0", "url": "https://github.com/f0rr0" },
+  "repository": { "type": "git", "url": "https://github.com/f0rr0/hinge-mcp" },
+  "homepage": "https://github.com/f0rr0/hinge-mcp#readme",
+  "support": "https://github.com/f0rr0/hinge-mcp/issues",
+  "license": "MIT OR Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/hinge-mcp",
+    "mcp_config": { "command": "${__dirname}/server/hinge-mcp" }
+  },
+  "compatibility": { "platforms": ["darwin"] }
+}
