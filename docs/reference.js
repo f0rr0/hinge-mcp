@@ -1,5 +1,7 @@
 Scalar.createApiReference("#reference", {
   url: "./openapi.json",
+  hiddenClients: true,
+  hideClientButton: true,
   hideTestRequestButton: true,
   showDeveloperTools: "never",
   withDefaultFonts: false,

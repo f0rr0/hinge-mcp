@@ -8,6 +8,8 @@ bun run check
 bun run build
 ```
 
+The standalone MCP executable is `apps/hinge-mcp/dist/hinge-mcp`.
+
 ## API docs
 
 From `packages/hinge-sdk`, use `bun run generate:api` for OpenAPI changes and

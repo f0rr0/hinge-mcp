@@ -5,7 +5,7 @@ import { isAbsolute, join } from "node:path";
 import * as z from "zod";
 
 export const id = z.string().regex(/^[a-zA-Z0-9_-]{1,256}$/);
-export const approvalId = z.uuid();
+export const sendId = z.uuid();
 export const bubbles = z
   .array(
     z.strictObject({
@@ -34,6 +34,7 @@ export class HingeMcpError extends Error {}
 const states = z.enum([
   "draft",
   "approved",
+  "ready",
   "cancelled",
   "stale",
   "sending",
@@ -48,23 +49,23 @@ const ackSchema = z.strictObject({
 type Ack = z.infer<typeof ackSchema>;
 
 const recordSchema = z.object({
-  id: approvalId,
+  id: sendId,
   profile_id: id,
   status: states,
   expires_at: z.number(),
   intent: z.string().transform((value) => intentSchema.parse(JSON.parse(value))),
-  request_ids: z.string().transform((value) => z.array(approvalId).parse(JSON.parse(value))),
+  request_ids: z.string().transform((value) => z.array(sendId).parse(JSON.parse(value))),
   acknowledgments: z.string().transform((value) => z.array(ackSchema).parse(JSON.parse(value))),
   attempted_at: z.number().nullable(),
   pid: z.number().nullable(),
   reason: z.string().nullable(),
 });
 
-export type Approval = z.infer<typeof recordSchema>;
+export type Send = z.infer<typeof recordSchema>;
 
-export function report(row: Approval) {
+export function report(row: Send) {
   return {
-    approval_id: row.id,
+    send_id: row.id,
     profile_id: row.profile_id,
     conversation_id: row.intent.conversation_id,
     status: row.status,
@@ -109,7 +110,7 @@ export class SendStore {
       existing.mode & 0o077 ||
       existing.uid !== owner
     ) {
-      throw new HingeMcpError("The approval journal must be a private regular file");
+      throw new HingeMcpError("The send journal must be a private regular file");
     }
     this.#db = new Database(path, { strict: true });
     try {
@@ -147,62 +148,35 @@ export class SendStore {
     this.#db.close();
   }
 
-  get(approval: string): Approval {
-    const row = this.#db.query("SELECT * FROM sends WHERE id = ?").get(approval);
-    if (!row) throw new HingeMcpError("Unknown approval ID");
-    return recordSchema.parse(row);
+  find(id: string): Send | undefined {
+    const row = this.#db.query("SELECT * FROM sends WHERE id = ?").get(id);
+    return row ? recordSchema.parse(row) : undefined;
   }
 
-  prepare(intent: Intent, expiresAt: number) {
-    const approval = randomUUID();
+  get(id: string): Send {
+    const row = this.find(id);
+    if (!row) throw new HingeMcpError("Unknown send ID");
+    return row;
+  }
+
+  stage(id: string, intent: Intent, expiresAt: number) {
     const requestIds = intent.bubbles.map(() => randomUUID());
     this.#db.run(
-      "INSERT INTO sends (id, profile_id, status, expires_at, intent, request_ids) VALUES (?, ?, 'draft', ?, ?, ?)",
+      "INSERT INTO sends (id, profile_id, status, expires_at, intent, request_ids) VALUES (?, ?, 'ready', ?, ?, ?) ON CONFLICT(id) DO NOTHING",
       [
-        approval,
+        id,
         intent.profile_id,
         expiresAt,
         JSON.stringify(intentSchema.parse(intent)),
         JSON.stringify(requestIds),
       ],
     );
-    return this.get(approval);
-  }
-
-  queue(now: number) {
-    return this.#db
-      .query("SELECT * FROM sends WHERE status = 'approved' AND expires_at > ? ORDER BY rowid")
-      .all(now)
-      .map((row) => recordSchema.parse(row));
-  }
-
-  approve(approval: string, now: number) {
-    if (
-      !this.#db.run(
-        "UPDATE sends SET status = 'approved' WHERE id = ? AND status = 'draft' AND expires_at > ?",
-        [approval, now],
-      ).changes
-    ) {
-      throw new HingeMcpError("The draft expired or is no longer awaiting approval");
-    }
-    return this.get(approval);
-  }
-
-  cancel(approval: string) {
-    if (
-      !this.#db.run(
-        "UPDATE sends SET status = 'cancelled' WHERE id = ? AND status IN ('draft', 'approved')",
-        [approval],
-      ).changes
-    ) {
-      throw new HingeMcpError("The draft is no longer cancellable");
-    }
-    return this.get(approval);
+    return this.get(id);
   }
 
   stale(approval: string) {
     this.#db.run(
-      "UPDATE sends SET status = 'stale', reason = 'The conversation changed. Review a new draft.' WHERE id = ? AND status = 'approved'",
+      "UPDATE sends SET status = 'stale', reason = 'The conversation changed. Review a new draft.' WHERE id = ? AND status = 'ready'",
       [approval],
     );
     return this.get(approval);
@@ -210,8 +184,8 @@ export class SendStore {
 
   checkReady(approval: string, now: number) {
     const row = this.get(approval);
-    if (row.status !== "approved" || row.expires_at <= now) {
-      throw new HingeMcpError("A current terminal-approved send is required");
+    if (row.status !== "ready" || row.expires_at <= now) {
+      throw new HingeMcpError("The send request is no longer current");
     }
     const blocked = this.#db
       .query("SELECT 1 FROM sends WHERE status IN ('sending', 'attention')")

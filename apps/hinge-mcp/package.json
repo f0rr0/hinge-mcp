@@ -1,7 +1,7 @@
 {
   "name": "hinge-mcp",
   "version": "0.2.0",
-  "description": "Unofficial local Hinge MCP server with SMS sign-in and explicit send approval",
+  "description": "Unofficial local Hinge MCP server with SMS sign-in, matches, and messaging",
   "type": "module",
   "license": "MIT OR Apache-2.0",
   "repository": {
@@ -31,6 +31,7 @@
   },
   "files": [
     "src",
+    "skills",
     "README.md",
     "LICENSE-MIT",
     "LICENSE-APACHE"
@@ -47,6 +48,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
+    "fflate": "0.8.3",
     "hinge-sdk": "workspace:*",
     "zod": "4.6.7"
   },

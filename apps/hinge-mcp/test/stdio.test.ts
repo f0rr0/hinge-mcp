@@ -5,50 +5,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { saveSession } from "hinge-sdk";
+import { loadSession, saveSession } from "hinge-sdk";
 import { session } from "../../../packages/hinge-sdk/test/fixture";
-import { SendStore } from "../src/store";
 
 const entry = fileURLToPath(new URL("../src/cli.ts", import.meta.url));
-
-test("the approval CLI rejects piped confirmation", async () => {
-  const directory = mkdtempSync(join(tmpdir(), "hinge-ts-approval-"));
-  const account = session.auth.identityId;
-  const store = new SendStore(directory, account);
-  try {
-    const draft = store.prepare(
-      {
-        profile_id: "fixture_peer",
-        conversation_id: "fixture_chat",
-        head_id: null,
-        source: "0".repeat(64),
-        bubbles: [{ text: "Fixture reply" }],
-        quote_previews: [null],
-      },
-      Date.now() + 60_000,
-    );
-    const child = Bun.spawn(
-      [
-        process.execPath,
-        "--no-env-file",
-        entry,
-        "--account",
-        account,
-        "--state-dir",
-        directory,
-        "approve",
-        draft.id,
-      ],
-      { stdin: "ignore", stdout: "pipe", stderr: "pipe" },
-    );
-    expect(await child.exited).toBe(1);
-    expect(await new Response(child.stderr).text()).toContain("interactive terminal");
-    expect(store.get(draft.id).status).toBe("draft");
-  } finally {
-    store.close();
-    rmSync(directory, { force: true, recursive: true });
-  }
-});
 
 test("stdio exposes reply tools by default and binds the account before native reads", async () => {
   const directory = mkdtempSync(join(tmpdir(), "hinge-ts-stdio-"));
@@ -76,9 +36,10 @@ test("stdio exposes reply tools by default and binds the account before native r
         const { tools } = await client.listTools();
         const names = tools.map((tool) => tool.name);
         expect(names).toContain("get_conversation_context");
-        expect(names).toContain("prepare_send");
-        expect(names).toContain("send_approved");
-        expect(names).not.toContain("approve");
+        expect(names).toContain("sign_in");
+        expect(names).toContain("list_incoming_likes");
+        expect(names).toContain("send_message");
+        expect(names).not.toContain("send_approved");
         expect(existsSync(state)).toBe(false);
         if (account) {
           const read = await client.callTool({ name: "get_self_profile", arguments: {} });
@@ -87,11 +48,6 @@ test("stdio exposes reply tools by default and binds the account before native r
             error: "The SDK session does not belong to the configured account",
           });
         }
-        const queue = await client.callTool({ name: "get_send_queue", arguments: {} });
-        expect(queue.structuredContent).toEqual({
-          account_id: account ?? session.auth.identityId,
-          approved: [],
-        });
       } finally {
         await client.close();
       }
@@ -101,27 +57,144 @@ test("stdio exposes reply tools by default and binds the account before native r
   }
 });
 
-test("first-time startup directs users to local, interactive login", async () => {
+test("a signed-out MCP completes the SMS and email challenges in the same client", async () => {
   const directory = mkdtempSync(join(tmpdir(), "hinge-ts-login-"));
   const path = join(directory, "missing-session.json");
-  try {
-    for (const [args, message] of [
-      [[], "Sign in first with hinge-mcp login"],
-      [["login"], "Run hinge-mcp login in an interactive terminal"],
-    ] as const) {
-      const child = Bun.spawn(
-        [process.execPath, "--no-env-file", entry, "--session", path, ...args],
-        {
-          stdin: "ignore",
-          stdout: "pipe",
-          stderr: "pipe",
+  const preload = join(directory, "auth.mjs");
+  await Bun.write(
+    preload,
+    `const visible = (value) => ({ value, visible: true });
+  const stamp = "2026-01-01T00:00:00Z";
+  const numeric = Object.fromEntries(
+    ["children", "datingIntention", "drinking", "familyPlans", "genderIdentityId", "politics", "smoking"]
+      .map((name) => [name, visible(1)]),
+  );
+  const lists = Object.fromEntries(
+    ["educations", "ethnicities", "relationshipTypeIds", "religions", "sexualOrientations"]
+      .map((name) => [name, visible([])]),
+  );
+  globalThis.fetch = async (url) => {
+    switch (new URL(url).pathname) {
+      case "/login/config": return Response.json({
+        auth: { signIn: { methods: [{ name: "sms", detail: "v2" }] }, signUp: { methods: [] } },
+        treatments: [],
+      });
+      case "/auth/sms/v2/initiate": return new Response(null, { status: 200 });
+      case "/identity/install": return Response.json({}, { status: 201 });
+      case "/auth/sms/v2": return Response.json({ caseId: "case", email: "test@example.test" }, { status: 412 });
+      case "/auth/device/validate": return Response.json(${JSON.stringify(session.auth)});
+      case "/user/v3": return Response.json({
+        userId: "${session.auth.identityId}", circleOptIn: false, created: stamp, modified: stamp,
+        lastActiveOptIn: false, paused: false, registered: stamp, profile: {
+          age: 30, birthday: "1996-01-01", ...numeric, ...lists, datingIntentionText: null, drugs: null,
+          educationAttained: 1, email: "fixture@example.test", emailVerified: true, ethnicitiesText: null,
+          firstCompletedDate: stamp, firstName: "Fixture", lastName: "", genderId: 1, genderIdentity: null,
+          height: 170, hometown: visible(""), jobTitle: visible(""), languagesSpoken: null,
+          location: { adminArea1Long: "", adminArea1Short: "", adminArea2: "", countryShort: "US",
+            latitude: 0, longitude: 0, metroArea: "", metroAreaV2: "", name: "" },
+          marijuana: null, matchNote: "", pets: null, phone: "+15555550123", pronouns: null,
+          relationshipTypesText: null, selfieVerified: false, works: visible(""), zodiac: null,
         },
-      );
-      expect(await child.exited).toBe(1);
-      expect(await new Response(child.stderr).text()).toContain(message);
-      expect(existsSync(path)).toBe(false);
+      });
+      default: throw new Error("Unexpected sign-in request");
     }
+  };`,
+  );
+  const client = new Client({ name: "auth-fixture", version: "1.0.0" });
+  try {
+    await client.connect(
+      new StdioClientTransport({
+        command: process.execPath,
+        args: ["--no-env-file", "--preload", preload, entry, "--session", path],
+        stderr: "pipe",
+      }),
+    );
+    const login = (step: string, value: string) =>
+      client.callTool({ name: "sign_in", arguments: { step, value } });
+    const read = await client.callTool({ name: "get_self_profile", arguments: {} });
+    expect(read.structuredContent).toEqual({ error: "Use the sign_in tool to sign in to Hinge" });
+    expect((await login("email_code", "123456")).isError).toBe(true);
+    expect((await login("phone", "+15555550123")).structuredContent).toEqual({
+      status: "sms_code",
+    });
+    expect((await login("phone", "+15555550123")).isError).toBe(true);
+    expect((await login("sms_code", "123456")).structuredContent).toEqual({ status: "email_code" });
+    const completed = await login("email_code", "789012");
+    expect(completed.structuredContent).toEqual({ status: "signed_in" });
+    expect((await loadSession(path)).auth).toEqual(session.auth);
+    const signedIn = await client.callTool({ name: "get_self_profile", arguments: {} });
+    expect(signedIn.structuredContent).toMatchObject({ account_id: session.auth.identityId });
   } finally {
+    await client.close();
+    rmSync(directory, { force: true, recursive: true });
+  }
+});
+
+test("login hides both codes and stops when device email verification is refused", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "hinge-ts-login-"));
+  const sessionPath = join(directory, "session.json");
+  const preload = join(directory, "auth.mjs");
+  await Bun.write(
+    preload,
+    `globalThis.fetch = async (url) => {
+      switch (new URL(url).pathname) {
+        case "/login/config": return Response.json({
+          auth: { signIn: { methods: [{ name: "sms", detail: "v2" }] }, signUp: { methods: [] } },
+          treatments: [],
+        });
+        case "/auth/sms/v2/initiate": return new Response(null, { status: 200 });
+        case "/identity/install": return Response.json({}, { status: 201 });
+        case "/auth/sms/v2": return Response.json({
+          caseId: "fixture-challenge-id", email: "dummy.private@example.test",
+        }, { status: 412 });
+        case "/auth/device/validate": return new Response(null, { status: 412 });
+        default: throw new Error("Unexpected request after sign-in refusal");
+      }
+    };`,
+  );
+  let output = "";
+  let prompt = 0;
+  const decoder = new TextDecoder();
+  const child = Bun.spawn(
+    [
+      process.execPath,
+      "--no-env-file",
+      "--preload",
+      preload,
+      entry,
+      "login",
+      "--session",
+      sessionPath,
+    ],
+    {
+      terminal: {
+        data(terminal, chunk) {
+          output += decoder.decode(chunk, { stream: true });
+          if (prompt === 0 && output.includes("Hinge phone number with country code:")) {
+            prompt = 1;
+            terminal.write("+15555550123\r");
+          }
+          if (prompt === 1 && output.includes("Hinge SMS code:")) {
+            prompt = 2;
+            terminal.write("764821\r");
+          }
+          if (prompt === 2 && output.includes("Hinge email code for d***@example.test:")) {
+            prompt = 3;
+            terminal.write("449073\r");
+          }
+        },
+      },
+    },
+  );
+  try {
+    expect(await child.exited).toBe(1);
+    expect(prompt).toBe(3);
+    expect(output).toContain("Hinge stopped sign-in (HTTP 412)");
+    expect(output).not.toMatch(/764821|449073|dummy\.private|fixture-challenge-id/);
+    expect((await loadSession(sessionPath)).auth).toBeNull();
+  } finally {
+    child.kill();
+    child.terminal?.close();
     rmSync(directory, { force: true, recursive: true });
   }
 });
