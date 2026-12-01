@@ -19,6 +19,8 @@ jobs:
   package:
     if: github.ref == 'refs/heads/main' && startsWith(inputs.release_tag, 'npm-v')
     runs-on: ubuntu-latest
+    outputs:
+      desktop: ${{ steps.distribution.outputs.desktop }}
     steps:
       - name: Require a published npm release
         env:
@@ -34,6 +36,12 @@ jobs:
           persist-credentials: false
       - name: Require a main-branch release commit
         run: git merge-base --is-ancestor HEAD refs/remotes/origin/main
+      - name: Detect desktop distribution support
+        id: distribution
+        run: |
+          if [[ -f scripts/pack-desktop.sh ]]; then
+            echo 'desktop=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
@@ -91,3 +99,97 @@ jobs:
               exit 1
             fi
           done
+
+  desktop:
+    needs: package
+    if: needs.package.outputs.desktop == 'true'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ inputs.release_tag }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - run: bun run pack:desktop "${{ runner.temp }}/desktop"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-extension
+          path: ${{ runner.temp }}/desktop/hinge-mcp.mcpb
+          if-no-files-found: error
+
+  release-assets:
+    needs: [publish, desktop]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      bundle_sha256: ${{ steps.upload.outputs.bundle_sha256 }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: desktop-extension
+          path: desktop
+      - name: Attach the Claude Desktop extension
+        id: upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          asset_digest() {
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" \
+              --jq '.assets[] | select(.name == "hinge-mcp.mcpb" and .state == "uploaded") | .digest // empty'
+          }
+          digest=$(asset_digest)
+          if [[ -z "$digest" ]]; then
+            gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" desktop/hinge-mcp.mcpb
+            digest=$(asset_digest)
+            expected=$(sha256sum desktop/hinge-mcp.mcpb | cut -d ' ' -f 1)
+            test "$digest" = "sha256:$expected"
+          fi
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "bundle_sha256=${digest#sha256:}" >> "$GITHUB_OUTPUT"
+
+  registry:
+    needs: release-assets
+    if: vars.MCP_REGISTRY_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ inputs.release_tag }}
+          persist-credentials: false
+      - name: Prepare the registry listing
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          BUNDLE_SHA256: ${{ needs.release-assets.outputs.bundle_sha256 }}
+        run: |
+          version=$(jq -er .version server.json)
+          curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 10 \
+            "https://registry.npmjs.org/hinge-mcp/$version" |
+            jq -e --arg name "$(jq -er .name server.json)" '.mcpName == $name'
+          jq --arg url "https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG/hinge-mcp.mcpb" \
+            --arg sha "$BUNDLE_SHA256" \
+            '.packages += [{registryType: "mcpb", identifier: $url, fileSha256: $sha, transport: {type: "stdio"}}]' \
+            server.json > "$RUNNER_TEMP/server.json"
+      - name: Publish to the MCP Registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive=mcp-publisher_linux_amd64.tar.gz
+          gh release download v1.8.21 --repo modelcontextprotocol/registry \
+            --pattern "$archive" --dir "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          echo "ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59  $archive" | sha256sum --check
+          tar -xzf "$archive" mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

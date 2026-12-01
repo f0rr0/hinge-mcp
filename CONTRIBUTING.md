@@ -39,3 +39,9 @@ from `main` and builds the selected GitHub release tag. To retry a release, run
 skips a published version when its tarball matches the registry.
 
 Run `bun run pack:release` and `bun run check:packages` to verify tarballs locally.
+On macOS, `bun run pack:desktop` builds and smoke-tests the Claude Desktop
+extension. The release workflow attaches the bundle to the GitHub release.
+
+The MCP Registry job runs after the npm publish and bundle upload when the
+repository variable `MCP_REGISTRY_PUBLISH` is `true`. Enable it once the project
+has the third-party permission required for listing. [Registry terms](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/terms-of-service.mdx)

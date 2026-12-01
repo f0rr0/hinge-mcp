@@ -75,6 +75,8 @@ jobs:
       - run: bun run check:packages
       - run: bun run build
       - run: apps/hinge-mcp/dist/hinge-mcp --help
+      - if: runner.os == 'macOS'
+        run: bun run pack:desktop
 
   docs:
     name: Build API reference

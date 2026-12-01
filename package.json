@@ -15,6 +15,7 @@
     "format": "bun run --filter '*' format",
     "test": "bun run --filter hinge-sdk build && bun test packages/hinge-sdk apps/hinge-mcp",
     "docs:build": "bash scripts/build-docs.sh",
+    "pack:desktop": "bash scripts/pack-desktop.sh",
     "pack:release": "bash scripts/pack.sh",
     "check:packages": "bash scripts/check-packages.sh"
   },

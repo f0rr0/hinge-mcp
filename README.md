@@ -7,7 +7,17 @@ Draft replies and send them on request. This is an unofficial integration.
 
 ## Install and connect
 
-Use macOS or Linux with Bun 1.4.4 or later. [Install Bun](https://bun.com/docs/installation)
+### Claude Desktop on macOS
+
+Download [hinge-mcp.mcpb](https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb).
+In Claude Desktop, go to **Settings → Desktop app → Extensions → Manage → Advanced settings**
+and choose **Install Extension**. Select the downloaded file, then ask Claude
+“Sign in to Hinge.” The extension includes the server for Apple Silicon and Intel
+Macs. [Claude Desktop extension guide](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
+
+### npm install on macOS or Linux
+
+Use Bun 1.4.4 or later. [Install Bun](https://bun.com/docs/installation)
 
 ```sh
 npm install -g hinge-mcp
