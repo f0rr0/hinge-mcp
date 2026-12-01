@@ -111,7 +111,10 @@ export interface paths {
         };
         readonly get?: never;
         readonly put?: never;
-        /** Validate a device sign-in challenge */
+        /**
+         * Validate a device sign-in challenge
+         * @description Submit one code entered by the user for the exact device, installation, and case ID returned by SMS sign-in. A failed validation stops this client.
+         */
         readonly post: operations["validateDeviceAuthChallenge"];
         readonly delete?: never;
         readonly options?: never;
@@ -3305,10 +3308,10 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": {
-                        readonly identityId?: string | null;
-                        readonly token?: string | null;
+                        readonly identityId: string;
+                        readonly token: string;
                         /** Format: date-time */
-                        readonly expires?: string | null;
+                        readonly expires: string;
                         readonly migratedUser?: boolean | null;
                         readonly returningUser?: boolean | null;
                     } & {
@@ -3637,6 +3640,13 @@ export interface operations {
                         readonly [key: string]: unknown;
                     };
                 };
+            };
+            /** @description A response with a caseId and email can require device email verification. Other preconditions stop sign-in. */
+            readonly 412: {
+                headers: {
+                    readonly [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Unexpected status. Inspect the actual response before taking another action. */
             readonly default: {

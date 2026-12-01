@@ -20,11 +20,18 @@ bun --no-env-file - <<'CHECK_VERSIONS'
   }
 CHECK_VERSIONS
 
+bun run --filter hinge-sdk build
+
+stage="$(mktemp -d)"
+trap 'rm -rf -- "$stage"' EXIT
+cp package.json "$stage/"
 for package in packages/hinge-sdk apps/hinge-mcp; do
   cmp LICENSE-MIT "$package/LICENSE-MIT"
   cmp LICENSE-APACHE "$package/LICENSE-APACHE"
+  mkdir -p "$stage/$package"
+  cp "$package/package.json" README.md LICENSE-MIT LICENSE-APACHE "$stage/$package/"
 done
-
-bun run --filter hinge-sdk build
-(cd packages/hinge-sdk && bun pm pack --ignore-scripts --filename "$output/hinge-sdk.tgz")
-(cd apps/hinge-mcp && bun pm pack --ignore-scripts --filename "$output/hinge-mcp.tgz")
+cp -R packages/hinge-sdk/dist "$stage/packages/hinge-sdk/"
+cp -R apps/hinge-mcp/src apps/hinge-mcp/skills "$stage/apps/hinge-mcp/"
+(cd "$stage/packages/hinge-sdk" && bun pm pack --ignore-scripts --filename "$output/hinge-sdk.tgz")
+(cd "$stage/apps/hinge-mcp" && bun pm pack --ignore-scripts --filename "$output/hinge-mcp.tgz")

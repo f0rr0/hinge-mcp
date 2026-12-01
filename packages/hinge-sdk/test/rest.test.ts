@@ -299,6 +299,72 @@ test("SMS actions carry only the configured installation context and persist aut
   }
 });
 
+test("device email verification uses only the case and device from the current login", async () => {
+  const clientSession = newSession(session.device);
+  const { deviceId, installId } = clientSession.device;
+  const client = new HingeClient({
+    session: clientSession,
+    fetch: async (url, init) => {
+      const request = new Request(url, init);
+      switch (new URL(request.url).pathname) {
+        case "/login/config":
+          return Response.json({
+            auth: { signIn: { methods: [{ name: "sms", detail: "v2" }] }, signUp: { methods: [] } },
+            treatments: [],
+          });
+        case "/auth/sms/v2/initiate":
+          return new Response(null);
+        case "/identity/install":
+          return Response.json({}, { status: 201 });
+        case "/auth/sms/v2":
+          return Response.json(
+            { caseId: "fixture-case", email: "private@example.test" },
+            { status: 412 },
+          );
+        case "/auth/device/validate":
+          expect(request.headers.has("authorization")).toBe(false);
+          expect(await request.json()).toEqual({
+            caseId: "fixture-case",
+            deviceId,
+            installId,
+            code: "582914",
+          });
+          return Response.json({ ...session.auth, returningUser: false });
+        default:
+          throw new Error("Unexpected request");
+      }
+    },
+  });
+  try {
+    const body = { caseId: "unbound-case", deviceId, installId, code: "582914" };
+    await expect(
+      client.write("validateDeviceAuthChallenge", { confirm: true, body }),
+    ).rejects.toThrow("challenge issued");
+    await client.signInWithSms(
+      "+15555550123",
+      async () => "123456",
+      async (email) => {
+        expect(email).toBe("p***@example.test");
+        expect(client.snapshot().auth).toBeNull();
+        await expect(client.read("getLoginConfig")).rejects.toThrow("stopped");
+        await expect(
+          client.write("validateDeviceAuthChallenge", { confirm: true, body }),
+        ).rejects.toThrow("challenge issued");
+        return "582914";
+      },
+    );
+    expect(client.snapshot().auth).toEqual(session.auth);
+    await expect(
+      client.write("validateDeviceAuthChallenge", {
+        confirm: true,
+        body: { ...body, caseId: "fixture-case" },
+      }),
+    ).rejects.toThrow("challenge issued");
+  } finally {
+    client.close();
+  }
+});
+
 test("profile presentation uses verified enum labels and leaves unknown IDs numeric", () => {
   expect(label("Drinking", 1)).toBe("Yes");
   expect(label("Drinking", 3)).toBe("No");

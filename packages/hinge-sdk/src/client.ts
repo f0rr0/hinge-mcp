@@ -78,6 +78,21 @@ type Cached = {
 };
 type Skip = Pick<RequestBody<"rateOrSkipUser">, "subjectId" | "ratingToken" | "ratingId">;
 
+function readDeviceChallenge(value: unknown) {
+  if (
+    typeof value !== "object" ||
+    value === null ||
+    !("caseId" in value) ||
+    typeof value.caseId !== "string" ||
+    !/^[\x21-\x7e]{1,256}$/.test(value.caseId) ||
+    !("email" in value) ||
+    typeof value.email !== "string"
+  )
+    return undefined;
+  const email = /^([a-z0-9*])[^\s@]{0,63}@([a-z0-9.*-]{1,253})$/i.exec(value.email);
+  return email ? { caseId: value.caseId, maskedEmail: `${email[1]}***@${email[2]}` } : undefined;
+}
+
 /** A single account/device context. Construction performs no I/O. */
 export class HingeClient {
   #session: Session;
@@ -99,6 +114,7 @@ export class HingeClient {
   #smsSupported = false;
   #smsPhone: string | undefined;
   #signingIn = false;
+  #deviceChallenge: ReturnType<typeof readDeviceChallenge>;
   readonly chat: ChatClient;
 
   constructor(options: ClientOptions) {
@@ -163,8 +179,12 @@ export class HingeClient {
     return validateSession({ ...this.#session, cookies });
   }
 
-  /** Request one SMS and submit the code supplied by the caller. */
-  async signInWithSms(phoneNumber: string, readCode: () => Promise<string>): Promise<void> {
+  /** Request one SMS and, if requested by Hinge, prompt for device email verification. */
+  async signInWithSms(
+    phoneNumber: string,
+    readCode: () => Promise<string>,
+    readEmailCode?: (maskedEmail: string) => Promise<string>,
+  ): Promise<void> {
     if (this.#signingIn) throw new Error("SMS sign-in is already in progress");
     if (this.#session.auth) throw new Error("Start SMS sign-in with a signed-out session");
     if (!/^\+[1-9]\d{1,14}$/.test(phoneNumber))
@@ -180,13 +200,19 @@ export class HingeClient {
       }
       const otp = (await readCode()).trim();
       if (!/^\d{6}$/.test(otp)) throw new Error("Enter the six-digit code from Hinge");
-      const { data } = await this.write("submitSmsOtp", {
-        confirm: true,
-        body: { deviceId, installId, phoneNumber, otp },
-      });
-      if (!data.returningUser) {
-        this.#session = { ...this.#session, auth: null };
-        throw new Error("Set up your Hinge account in the app before using SMS sign-in here");
+      try {
+        await this.write("submitSmsOtp", {
+          confirm: true,
+          body: { deviceId, installId, phoneNumber, otp },
+        });
+      } catch (error) {
+        const challenge = this.#deviceChallenge;
+        if (!challenge || !readEmailCode) throw error;
+        const code = (await readEmailCode(challenge.maskedEmail)).trim();
+        await this.write("validateDeviceAuthChallenge", {
+          confirm: true,
+          body: { deviceId, installId, caseId: challenge.caseId, code },
+        });
       }
     } finally {
       this.#signingIn = false;
@@ -194,6 +220,7 @@ export class HingeClient {
   }
 
   close(): void {
+    this.#deviceChallenge = undefined;
     this.#lifetime.abort();
     this.chat.close();
     this.#cache.clear();
@@ -225,7 +252,8 @@ export class HingeClient {
     if (!Object.hasOwn(routes, operation) || routes[operation].access !== access) {
       throw new Error("Unsupported Hinge operation");
     }
-    if (this.#blocked) throw new Error("Hinge client stopped", { cause: this.#blocked });
+    if (this.#blocked && !(operation === "validateDeviceAuthChallenge" && this.#deviceChallenge))
+      throw new Error("Hinge client stopped", { cause: this.#blocked });
     input.signal?.throwIfAborted();
     if (access === "write" && input.confirm !== true)
       throw new Error("Explicit action confirmation is required");
@@ -267,6 +295,18 @@ export class HingeClient {
     const wireBody = body === undefined ? undefined : parseJson(body);
     if (wireBody !== undefined && requestSchema)
       validate(requestSchema, wireBody, `${operation} request body`);
+    if (operation === "validateDeviceAuthChallenge") {
+      const challenge = wireBody as RequestBody<"validateDeviceAuthChallenge">;
+      const device = this.#session.device;
+      if (
+        !this.#deviceChallenge ||
+        this.#session.auth ||
+        challenge.caseId !== this.#deviceChallenge.caseId ||
+        challenge.deviceId !== device.deviceId ||
+        challenge.installId !== device.installId
+      )
+        throw new Error("Use the email challenge issued to this Hinge sign-in");
+    }
     if (operation === "updateSelfPreferences") {
       const [preferences] = wireBody as RequestBody<"updateSelfPreferences">;
       if (!preferences) throw new Error("Select one set of preference edits");
@@ -447,6 +487,7 @@ export class HingeClient {
       ]);
       signal.throwIfAborted();
       if (operation === "initiateSmsLogin") this.#smsPhone = undefined;
+      if (operation === "validateDeviceAuthChallenge") this.#deviceChallenge = undefined;
       if (ratingKey) this.#attemptedRatings.add(ratingKey);
       if (freshRatingAfterUndo) this.#undoneSkip = undefined;
       const undone = operation === "consumeSkipUndo" ? this.#lastSkip : undefined;
@@ -480,13 +521,14 @@ export class HingeClient {
       allowedHeaders.delete("set-cookie");
       const revalidated = status === 304 && cached;
       const stopped = restrictions.has(status) || (status >= 300 && status < 400 && !revalidated);
+      const possibleChallenge = operation === "submitSmsOtp" && status === 412;
       if (stopped) {
         this.#blocked = new HingeHttpError(operation, {
           status,
           headers: allowedHeaders,
           data: undefined,
         });
-        this.chat.close();
+        if (!possibleChallenge) this.chat.close();
       }
       const newCookies = response.headers.getSetCookie();
       if (newCookies.length) {
@@ -512,6 +554,7 @@ export class HingeClient {
         return this.#copy(result) as RawResponse<ResponseData<N>>;
       }
       const source = await response.text().catch((error: unknown) => {
+        if (possibleChallenge) this.chat.close();
         if (stopped && this.#blocked) throw this.#blocked;
         throw error;
       });
@@ -530,6 +573,11 @@ export class HingeClient {
         }
       }
       const result = { status, data, headers: allowedHeaders };
+      if (possibleChallenge) {
+        this.#smsPhone = undefined;
+        this.#deviceChallenge = readDeviceChallenge(data);
+        if (!this.#deviceChallenge) this.chat.close();
+      }
       if (!response.ok) throw new HingeHttpError(operation, result);
       if (!responseContract)
         throw new Error(`Unverified success status ${status} for ${operation}`);
@@ -544,6 +592,10 @@ export class HingeClient {
       if (operation === "submitSmsOtp") {
         this.#session = validateSession({ ...this.#session, auth: data });
         this.#smsPhone = undefined;
+      }
+      if (operation === "validateDeviceAuthChallenge") {
+        this.#session = validateSession({ ...this.#session, auth: data });
+        this.#blocked = undefined;
       }
       if (operation === "initiateSmsLogin") {
         this.#smsPhone = (wireBody as RequestBody<"initiateSmsLogin">).phoneNumber;

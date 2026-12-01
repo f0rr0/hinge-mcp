@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Hinge native API",
+    "title": "Hinge SDK API reference",
     "version": "0.2.0",
-    "description": "Unofficial Hinge API reference. Use x-hinge-sdk to check how an operation is exposed. Operations marked documented are for reference only. SDK writes require confirmation.",
+    "description": "Native routes and schemas for the unofficial TypeScript package hinge-sdk. The x-hinge-sdk field identifies callable SDK reads and writes. Operations marked documented are for reference. SDK writes require confirmation.\n\n[Install and use hinge-sdk](https://github.com/f0rr0/hinge-mcp#typescript-sdk)",
     "license": {
       "name": "MIT OR Apache-2.0",
       "identifier": "MIT OR Apache-2.0"
@@ -1543,6 +1543,7 @@
         ],
         "operationId": "validateDeviceAuthChallenge",
         "summary": "Validate a device sign-in challenge",
+        "description": "Submit one code entered by the user for the exact device, installation, and case ID returned by SMS sign-in. A failed validation stops this client.",
         "security": [],
         "requestBody": {
           "required": true,
@@ -1552,7 +1553,10 @@
                 "type": "object",
                 "properties": {
                   "code": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32,
+                    "pattern": "^[a-zA-Z0-9]+$"
                   },
                   "caseId": {
                     "type": "string"
@@ -1584,22 +1588,15 @@
                   "type": "object",
                   "properties": {
                     "identityId": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": "string",
+                      "minLength": 1
                     },
                     "token": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": "string",
+                      "minLength": 1
                     },
                     "expires": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
+                      "type": "string",
                       "format": "date-time"
                     },
                     "migratedUser": {
@@ -1615,14 +1612,18 @@
                       ]
                     }
                   },
-                  "required": [],
+                  "required": [
+                    "identityId",
+                    "token",
+                    "expires"
+                  ],
                   "additionalProperties": true
                 }
               }
             }
           }
         },
-        "x-hinge-sdk": "documented"
+        "x-hinge-sdk": "write"
       }
     },
     "/auth/google": {
@@ -2167,6 +2168,9 @@
                 }
               }
             }
+          },
+          "412": {
+            "description": "A response with a caseId and email can require device email verification. Other preconditions stop sign-in."
           },
           "default": {
             "description": "Unexpected status. Inspect the actual response before taking another action."

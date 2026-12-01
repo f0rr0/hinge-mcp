@@ -9,10 +9,9 @@ import {
   presentPreferences,
   presentProfile,
 } from "hinge-sdk";
-import { type Approval, HingeMcpError, type Intent, type SendStore } from "./store";
+import { HingeMcpError, type Intent, type Send, type SendStore } from "./store";
 
 const headLifetime = 5 * 60_000;
-const approvalLifetime = 30 * 60_000;
 const sendFailure =
   "The send or its outcome could not be confirmed. Check Hinge before reconciling.";
 
@@ -29,6 +28,10 @@ type NativeClient = Pick<HingeClient, "read" | "close"> & {
   >;
 };
 type Key = Pick<Intent, "profile_id" | "conversation_id">;
+type Selection = {
+  profile_id: Key["profile_id"];
+  conversation_id?: Key["conversation_id"] | undefined;
+};
 type Cursor = { timestamp: string; message_id: string };
 type Evidence = ReturnType<typeof headEvidence>;
 
@@ -73,6 +76,11 @@ export class Account {
 
   close() {
     this.#client?.close();
+  }
+
+  reset() {
+    if (this.#busy) throw new HingeMcpError("Another account operation is still running");
+    this.close();
   }
 
   async #run<T>(signal: AbortSignal, operation: (client: NativeClient) => Promise<T>) {
@@ -134,6 +142,21 @@ export class Account {
     });
   }
 
+  likes(signal: AbortSignal) {
+    return this.#run(signal, async (client) => {
+      const { data } = await client.read("listLikes", { signal });
+      return {
+        account_id: this.id,
+        likes: data.likes.map((like) => ({
+          profile_id: like.subjectId,
+          received_at: like.created,
+          kind: like.initiatedWith,
+        })),
+        hidden_count: data.hiddenLikes.length,
+      };
+    });
+  }
+
   profile(profileId: string, signal: AbortSignal) {
     return this.#run(signal, async (client) => {
       this.#distinctPeer(profileId);
@@ -171,19 +194,23 @@ export class Account {
     });
   }
 
-  async context(key: Key, before: Cursor | undefined, signal: AbortSignal) {
+  async context(selection: Selection, before: Cursor | undefined, signal: AbortSignal) {
     return this.#run(signal, async (client) => {
-      const page = await this.#page(client, key, before, signal);
+      const page = await this.#page(client, selection, before, signal);
       const checked = page.checkedAt;
       const evidence = headEvidence(page.messages, page.hidden);
       let contextId: string | null = null;
-      if (before === undefined) {
+      if (page.conversationId !== null && before === undefined) {
         for (const [id, context] of this.#contexts) {
           if (checked - context.checked > headLifetime || this.#contexts.size >= 32)
             this.#contexts.delete(id);
         }
         contextId = randomUUID();
-        this.#contexts.set(contextId, { key, evidence, checked });
+        this.#contexts.set(contextId, {
+          key: { profile_id: selection.profile_id, conversation_id: page.conversationId },
+          evidence,
+          checked,
+        });
       }
       const oldest = page.messages.reduce<Message | undefined>(
         (previous, message) =>
@@ -196,7 +223,9 @@ export class Account {
       );
       return {
         account_id: this.id,
-        ...key,
+        profile_id: selection.profile_id,
+        conversation_id: page.conversationId,
+        status: page.conversationId === null ? "no_chat" : "active",
         context_id: contextId,
         checked_at: new Date(checked).toISOString(),
         hidden: page.hidden,
@@ -211,7 +240,7 @@ export class Account {
     });
   }
 
-  prepare(contextId: string, messages: Intent["bubbles"], validUntil?: string) {
+  #stage(contextId: string, messages: Intent["bubbles"], validUntil: string | undefined) {
     const context = this.#contexts.get(contextId);
     const now = this.now();
     if (!context || now - context.checked > headLifetime) {
@@ -229,12 +258,13 @@ export class Account {
       return target.text ?? target.attachmentType ?? "Unsupported message";
     });
     const expiresAt = Math.min(
-      now + approvalLifetime,
+      context.checked + headLifetime,
       validUntil ? Date.parse(validUntil) : Infinity,
     );
     if (!Number.isFinite(expiresAt) || expiresAt <= now)
-      throw new HingeMcpError("The draft's validity window has passed");
-    return this.store().prepare(
+      throw new HingeMcpError("The message's validity window has passed");
+    return this.store().stage(
+      contextId,
       {
         ...key,
         head_id: evidence.headId,
@@ -246,9 +276,22 @@ export class Account {
     );
   }
 
-  async send(approvalId: string, signal: AbortSignal): Promise<Approval> {
+  sendStatus(sendId: string) {
+    return this.store().get(sendId);
+  }
+
+  async sendMessage(
+    contextId: string,
+    messages: Intent["bubbles"],
+    validUntil: string | undefined,
+    signal: AbortSignal,
+  ): Promise<Send> {
     const store = this.store();
-    const previous = store.get(approvalId);
+    signal.throwIfAborted();
+    const previous = store.find(contextId) ?? this.#stage(contextId, messages, validUntil);
+    if (JSON.stringify(previous.intent.bubbles) !== JSON.stringify(messages))
+      throw new HingeMcpError("That context ID is already bound to a different message");
+    const approvalId = previous.id;
     if (previous.attempted_at !== null || previous.status === "stale") return previous;
     const ready = store.checkReady(approvalId, this.now());
     return this.#run(signal, async (client) => {
@@ -274,7 +317,7 @@ export class Account {
           const requestId = claim.request_ids[index];
           if (!requestId) throw new Error("Missing native send ID");
           const remaining = claim.expires_at - this.now();
-          if (remaining <= 0) throw new Error("Approval expired");
+          if (remaining <= 0) throw new Error("Send request expired");
           const response = await client.chat.sendText({
             subjectId: intent.profile_id,
             conversationId: intent.conversation_id,
@@ -326,20 +369,35 @@ export class Account {
     return data;
   }
 
-  async #page(client: NativeClient, key: Key, before: Cursor | undefined, signal: AbortSignal) {
-    const { profile_id: peer, conversation_id: thread } = key;
+  async #page(
+    client: NativeClient,
+    selection: Selection,
+    before: Cursor | undefined,
+    signal: AbortSignal,
+  ) {
+    const { profile_id: peer, conversation_id: requestedThread } = selection;
     this.#distinctPeer(peer);
     const match = await this.#match(client, peer, signal);
     const conversation = await client.chat.findConversation(peer, signal);
+    if (!conversation && requestedThread === undefined && before === undefined) {
+      return {
+        conversationId: null,
+        messages: [],
+        hasMore: false,
+        hidden: match.isHidden,
+        checkedAt: this.now(),
+      };
+    }
     if (
       !conversation ||
-      conversation.conversationId !== thread ||
+      (requestedThread !== undefined && conversation.conversationId !== requestedThread) ||
       conversation.isFrozen ||
       conversation.memberIds.length !== 2 ||
       !conversation.memberIds.includes(this.id) ||
       !conversation.memberIds.includes(peer)
     )
       throw new UnavailableConversation();
+    const thread = conversation.conversationId;
     const beforeTimestamp = before ? BigInt(before.timestamp) : undefined;
     const page = await client.chat.listMessages(
       {
@@ -366,6 +424,12 @@ export class Account {
       )
     )
       throw new Error("Hinge returned unrelated or invalid messages");
-    return { messages: page.messages, hasMore: page.hasMore, hidden: match.isHidden, checkedAt };
+    return {
+      conversationId: thread,
+      messages: page.messages,
+      hasMore: page.hasMore,
+      hidden: match.isHidden,
+      checkedAt,
+    };
   }
 }

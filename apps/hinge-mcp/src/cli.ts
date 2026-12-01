@@ -1,20 +1,23 @@
 #!/usr/bin/env -S bun --no-env-file
-import { randomBytes, randomUUID } from "node:crypto";
-import { mkdir, open, rm } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
 import { homedir } from "node:os";
-import { dirname, isAbsolute, join } from "node:path";
+import { isAbsolute, join } from "node:path";
 import { createInterface } from "node:readline/promises";
+import { Writable } from "node:stream";
 import { parseArgs } from "node:util";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { type GrpcPort, HingeClient, loadSession, newSession, saveSession } from "hinge-sdk";
+import { type GrpcPort, HingeClient } from "hinge-sdk";
 import { Account } from "./account";
+import { createLogin, readLocalSession, signIn } from "./login";
 import { createServer } from "./server";
-import { type Approval, approvalId, HingeMcpError, id, report, SendStore } from "./store";
+import { setup } from "./setup";
+import { HingeMcpError, id, report, type Send, SendStore, sendId } from "./store";
 
 const usage = `Usage:
   hinge-mcp
   hinge-mcp login
-  hinge-mcp approve|cancel|reconcile APPROVAL_ID
+  hinge-mcp setup [codex|claude-code|claude-desktop] [--print]
+  hinge-mcp reconcile SEND_ID
 
 Options:
   --session /absolute/session.json  Default: ~/.config/hinge-mcp/session.json
@@ -30,75 +33,49 @@ function port(value: string | undefined): GrpcPort {
   throw new HingeMcpError("Use native gRPC port 443 or 50051");
 }
 
-async function readLocalSession(path: string) {
-  try {
-    return await loadSession(path);
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
-    throw new HingeMcpError("Could not read the session. Use a private, owner-only session file.");
-  }
-}
-
 async function login(path: string, expectedAccount: string | undefined) {
   if (!process.stdin.isTTY || !process.stdout.isTTY)
     throw new HingeMcpError("Run hinge-mcp login in an interactive terminal");
-  const previous = await readLocalSession(path);
-  const boundAccount = previous?.auth?.identityId ?? expectedAccount;
-  if (expectedAccount && boundAccount !== expectedAccount)
-    throw new HingeMcpError("The saved session belongs to a different Hinge account");
-
-  const session = previous ?? newSession();
-  const client = new HingeClient({
-    session: {
-      ...session,
-      device: { ...session.device, sessionId: randomUUID() },
-      auth: null,
-      cookies: [],
+  let readingCode = false;
+  const output = new Writable({
+    write(chunk, _encoding, callback) {
+      if (readingCode) callback();
+      else process.stdout.write(chunk, callback);
     },
   });
-  const terminal = createInterface({ input: process.stdin, output: process.stdout });
-  let saved = previous;
-  const persist = async () => {
-    await mkdir(dirname(path), { recursive: true, mode: 0o700 });
-    const lockPath = `${path}.login.lock`;
-    const lock = await open(lockPath, "wx", 0o600);
+  const terminal = createInterface({ input: process.stdin, output, terminal: true });
+  const readVerificationCode = async (prompt: string) => {
+    process.stdout.write(prompt);
+    readingCode = true;
     try {
-      const current = await readLocalSession(path);
-      if (JSON.stringify(current) !== JSON.stringify(saved))
-        throw new HingeMcpError("The session file changed during sign-in");
-      saved = client.snapshot();
-      await saveSession(path, saved);
+      return await terminal.question("");
     } finally {
-      await lock.close();
-      await rm(lockPath);
+      readingCode = false;
+      process.stdout.write("\n");
     }
   };
   try {
     const phone = (await terminal.question("Hinge phone number with country code: ")).trim();
-    await client.signInWithSms(phone, async () => {
-      if (!previous?.auth) await persist();
-      return terminal.question("Hinge SMS code: ");
-    });
-    const account = client.snapshot().auth?.identityId;
-    if (!id.safeParse(account).success || (boundAccount && account !== boundAccount))
-      throw new HingeMcpError("The sign-in does not match the expected Hinge account");
-    const { data } = await client.read("getSelfProfile");
-    if (data.userId !== account)
-      throw new HingeMcpError("The Hinge profile does not match the signed-in account");
-    await persist();
+    await signIn(
+      path,
+      expectedAccount,
+      phone,
+      () => readVerificationCode("Hinge SMS code: "),
+      (email) => readVerificationCode(`Hinge email code for ${email}: `),
+    );
     console.log("Signed in to Hinge. You can now start hinge-mcp.");
   } catch (error) {
-    const reason = error instanceof Error ? error.message : "Unexpected error";
-    throw new HingeMcpError(`Could not sign in. ${reason}`);
+    throw new HingeMcpError(
+      `Could not sign in. ${error instanceof Error ? error.message : "Unexpected error"}`,
+    );
   } finally {
     terminal.close();
-    client.close();
   }
 }
 
-async function confirm(action: "approve" | "reconcile", account: string, row: Approval) {
+async function confirmReconciliation(account: string, row: Send) {
   if (!process.stdin.isTTY || !process.stdout.isTTY)
-    throw new HingeMcpError("Approval and reconciliation require an interactive terminal");
+    throw new HingeMcpError("Reconciliation requires an interactive terminal");
   const terminal = createInterface({ input: process.stdin, output: process.stdout });
   try {
     const value = {
@@ -114,12 +91,10 @@ async function confirm(action: "approve" | "reconcile", account: string, row: Ap
         char === "\n" ? char : `\\u{${char.codePointAt(0)?.toString(16)}}`,
       ),
     );
-    if (action === "reconcile") {
-      console.log(
-        "Check the exact conversation in Hinge first. This clears the local pause and preserves the original attempt and its acknowledgments.",
-      );
-    }
-    const phrase = `${action} ${randomBytes(3).toString("hex")}`;
+    console.log(
+      "Check the exact conversation in Hinge first. This clears the local pause and preserves the original attempt and its acknowledgments.",
+    );
+    const phrase = `reconcile ${randomBytes(3).toString("hex")}`;
     if ((await terminal.question(`Type "${phrase}" to confirm: `)).trim() !== phrase)
       throw new HingeMcpError("Confirmation did not match");
   } finally {
@@ -138,6 +113,7 @@ async function main() {
       "chat-port": { type: "string" },
       "presence-port": { type: "string" },
       "enable-sends": { type: "boolean" }, // Accepted by existing client configurations.
+      print: { type: "boolean" },
       help: { type: "boolean", short: "h" },
     },
   });
@@ -152,37 +128,45 @@ async function main() {
   if (values.account !== undefined && !id.safeParse(values.account).success)
     throw new HingeMcpError("Supply the exact Hinge account identity with --account");
 
-  const [command, approval] = positionals;
+  const [command, argument] = positionals;
+  if (command === "setup") {
+    if (positionals.length > 2)
+      throw new HingeMcpError("Choose one client or let setup detect them");
+    if (values["state-dir"] !== undefined && !isAbsolute(values["state-dir"]))
+      throw new HingeMcpError("Use an absolute state directory");
+    port(values["chat-port"]);
+    port(values["presence-port"]);
+    const args = (
+      ["session", "account", "state-dir", "chat-port", "presence-port"] as const
+    ).flatMap((key) => (values[key] === undefined ? [] : [`--${key}`, values[key]]));
+    await setup(args, argument, values.print);
+    return;
+  }
+  if (values.print) throw new HingeMcpError("Use --print with hinge-mcp setup");
   if (command === "login") {
     if (positionals.length !== 1) throw new HingeMcpError("Run hinge-mcp login in your terminal");
     await login(path, values.account);
     return;
   }
-  const account = id.safeParse(values.account ?? (await readLocalSession(path))?.auth?.identityId);
-  if (!account.success) throw new HingeMcpError("Sign in first with hinge-mcp login");
-  const accountId = account.data;
-  // Keep the existing journal path so renaming the command preserves send history.
-  const directory =
-    values["state-dir"] ?? join(homedir(), ".local", "state", "hinge-ts-mcp", accountId);
-  if (!isAbsolute(directory)) throw new HingeMcpError("Use an absolute state directory");
+  const configuredDirectory = values["state-dir"];
+  if (configuredDirectory !== undefined && !isAbsolute(configuredDirectory))
+    throw new HingeMcpError("Use an absolute state directory");
+  const directory = (accountId: string) =>
+    configuredDirectory ?? join(homedir(), ".local", "state", "hinge-ts-mcp", accountId);
+  const binding = values.account ?? (await readLocalSession(path))?.auth?.identityId;
   if (command) {
     if (
-      (command !== "approve" && command !== "cancel" && command !== "reconcile") ||
+      command !== "reconcile" ||
       positionals.length !== 2 ||
-      !approval ||
-      !approvalId.safeParse(approval).success
+      !argument ||
+      !sendId.safeParse(argument).success
     )
-      throw new HingeMcpError("Use approve, cancel or reconcile with an exact approval ID");
-    const store = new SendStore(directory, accountId);
+      throw new HingeMcpError("Use reconcile with an exact send ID");
+    if (!binding) throw new HingeMcpError("Sign in before reconciling a send");
+    const store = new SendStore(directory(binding), binding);
     try {
-      if (command !== "cancel") await confirm(command, accountId, store.get(approval));
-      const result =
-        command === "approve"
-          ? store.approve(approval, Date.now())
-          : command === "cancel"
-            ? store.cancel(approval)
-            : store.reconcile(approval);
-      console.log(JSON.stringify(report(result)));
+      await confirmReconciliation(binding, store.get(argument));
+      console.log(JSON.stringify(report(store.reconcile(argument))));
     } finally {
       store.close();
     }
@@ -190,34 +174,43 @@ async function main() {
   }
 
   const grpc = { chatPort: port(values["chat-port"]), presencePort: port(values["presence-port"]) };
+  const loginFlow = createLogin(path, binding);
   let journal: SendStore | undefined;
-  const store = () => (journal ??= new SendStore(directory, accountId));
-  const hinge = new Account(
-    accountId,
-    async (signal) => {
-      const session = await readLocalSession(path);
-      if (!session?.auth) throw new HingeMcpError("Sign in first with hinge-mcp login");
-      if (session.auth.identityId !== accountId) {
-        throw new HingeMcpError("The SDK session does not belong to the configured account");
-      }
-      if (session.auth.expires && Date.parse(session.auth.expires) <= Date.now())
-        throw new HingeMcpError("The Hinge session expired. Run hinge-mcp login and reconnect.");
-      const client = new HingeClient({ session, grpc });
-      try {
-        const { data } = await client.read("getSelfProfile", { signal });
-        if (data.userId !== accountId)
-          throw new Error("The native account differs from the configured account");
-        return client;
-      } catch (error) {
-        client.close();
-        throw error;
-      }
-    },
-    store,
-  );
-  const server = createServer(hinge, store);
+  let hinge: Account | undefined;
+  let connectedToken: string | undefined;
+  const getAccount = async () => {
+    const session = await readLocalSession(path);
+    if (!session?.auth) throw new HingeMcpError("Use the sign_in tool to sign in to Hinge");
+    const accountId = binding ?? session.auth.identityId;
+    if (session.auth.identityId !== accountId || (hinge && hinge.id !== accountId))
+      throw new HingeMcpError("The SDK session does not belong to the configured account");
+    if (session.auth.expires && Date.parse(session.auth.expires) <= Date.now())
+      throw new HingeMcpError("The Hinge session expired. Use the sign_in tool to reconnect.");
+    if (hinge && connectedToken === session.auth.token) return hinge;
+    hinge?.reset();
+    connectedToken = session.auth.token;
+    hinge = new Account(
+      accountId,
+      async (signal) => {
+        const client = new HingeClient({ session, grpc });
+        try {
+          const { data } = await client.read("getSelfProfile", { signal });
+          if (data.userId !== accountId)
+            throw new Error("The native account differs from the configured account");
+          return client;
+        } catch (error) {
+          client.close();
+          throw error;
+        }
+      },
+      () => (journal ??= new SendStore(directory(accountId), accountId)),
+    );
+    return hinge;
+  };
+  const server = createServer(getAccount, loginFlow.submit);
   server.server.onclose = () => {
-    hinge.close();
+    loginFlow.close();
+    hinge?.close();
     journal?.close();
   };
   await server.connect(new StdioServerTransport());

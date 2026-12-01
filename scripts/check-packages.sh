@@ -15,6 +15,7 @@ npm install --ignore-scripts --no-audit --no-fund --no-package-lock \
 
 node --input-type=module - <<'CHECK_PACKAGES'
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { HingeClient, newSession } from "hinge-sdk";
 import contract from "hinge-sdk/openapi.json" with { type: "json" };
@@ -40,9 +41,11 @@ try {
 }
 
 const client = new Client({ name: "package-check", version: "1.0.0" });
+const { mcpServers } = JSON.parse(execFileSync(resolve("node_modules/.bin/hinge-mcp"), [
+  "setup", "--print", "--account", "fixture", "--session", resolve("missing-session.json"),
+], { encoding: "utf8" }));
 const transport = new StdioClientTransport({
-  command: resolve("node_modules/.bin/hinge-mcp"),
-  args: ["--account", "fixture", "--session", resolve("missing-session.json")],
+  ...mcpServers["hinge-mcp"],
   stderr: "pipe",
 });
 try {
@@ -53,15 +56,18 @@ try {
   assert.ok(tools.some(({ name, annotations }) =>
     name === "get_conversation_context" && annotations?.readOnlyHint === true));
   assert.ok(tools.some(({ name, annotations }) =>
-    name === "send_approved" && annotations?.readOnlyHint === false));
+    name === "send_message" && annotations?.readOnlyHint === false));
 } finally {
   await client.close();
 }
 CHECK_PACKAGES
 
 for package in hinge-sdk hinge-mcp; do
+  cmp "$root/README.md" "node_modules/$package/README.md"
   cmp "$root/LICENSE-MIT" "node_modules/$package/LICENSE-MIT"
   cmp "$root/LICENSE-APACHE" "node_modules/$package/LICENSE-APACHE"
 done
 cmp "$root/packages/hinge-sdk/openapi/hinge.openapi.json" \
   "node_modules/hinge-sdk/dist/openapi/hinge.openapi.json"
+cmp "$root/apps/hinge-mcp/skills/hinge-mcp/SKILL.md" \
+  "node_modules/hinge-mcp/skills/hinge-mcp/SKILL.md"
