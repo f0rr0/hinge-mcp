@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v1.0.0...npm-v1.1.0) (2026-12-01)
+
+
+### Features
+
+* **distribution:** add a Claude Desktop extension ([#42](https://github.com/f0rr0/hinge-mcp/issues/42)) ([081f31d](https://github.com/f0rr0/hinge-mcp/commit/081f31dc56e17b0e51bdb61edaab94a5184e258f))
+
 ## [1.0.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v0.2.0...npm-v1.0.0) (2026-12-01)
 
 
