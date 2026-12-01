@@ -1,9 +1,12 @@
 name: Publish to npm
 
 on:
-  push:
-    tags: ["npm-v*"]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published npm release tag
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -14,11 +17,19 @@ concurrency:
 
 jobs:
   package:
-    if: startsWith(github.ref, 'refs/tags/npm-v')
+    if: github.ref == 'refs/heads/main' && startsWith(inputs.release_tag, 'npm-v')
     runs-on: ubuntu-latest
     steps:
+      - name: Require a published npm release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,tagName |
+            jq -e --arg tag "$RELEASE_TAG" '.tagName == $tag and (.isDraft | not)'
       - uses: actions/checkout@v6
         with:
+          ref: refs/tags/${{ inputs.release_tag }}
           fetch-depth: 0
           persist-credentials: false
       - name: Require a main-branch release commit
@@ -32,7 +43,10 @@ jobs:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
       - run: bun run check
-      - run: bun run pack:release "${{ runner.temp }}/npm"
+      - name: Pack the tagged release
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: GITHUB_REF_TYPE=tag GITHUB_REF_NAME="$RELEASE_TAG" bun run pack:release "${{ runner.temp }}/npm"
       - run: bun run check:packages "${{ runner.temp }}/npm"
       - uses: actions/upload-artifact@v7
         with:
@@ -71,7 +85,7 @@ jobs:
               fi
               echo "$spec is already published with this tarball"
             elif [[ "$(jq -r '.error.code // empty' <<<"$existing")" == E404 ]]; then
-              npm publish "$tarball" --access public
+              npm publish "./$tarball" --access public
             else
               echo "Could not check $spec on npm" >&2
               exit 1
