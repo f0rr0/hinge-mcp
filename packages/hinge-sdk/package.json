@@ -1,6 +1,6 @@
 {
   "name": "hinge-sdk",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Unofficial TypeScript SDK for Hinge REST and gRPC chat",
   "type": "module",
   "license": "MIT OR Apache-2.0",

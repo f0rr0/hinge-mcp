@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v0.2.0...npm-v1.0.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **mcp:** Use send_message with a fresh conversation context. The prepare_send, get_send_queue, and send_approved tools and terminal approval commands have been removed.
+
+### Features
+
+* **mcp:** add in-chat sign-in and direct messaging ([#39](https://github.com/f0rr0/hinge-mcp/issues/39)) ([fda30c3](https://github.com/f0rr0/hinge-mcp/commit/fda30c3d4826aa9dc434947174eaa0a6d2a6ef88))
+
 ## [0.2.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v0.1.0...npm-v0.2.0) (2026-12-01)
 
 
