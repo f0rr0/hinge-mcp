@@ -3,16 +3,21 @@
   "name": "io.github.f0rr0/hinge-mcp",
   "title": "Hinge MCP",
   "description": "Unofficial local Hinge MCP server with SMS sign-in, matches, and messaging.",
-  "version": "1.0.0",
-  "repository": { "url": "https://github.com/f0rr0/hinge-mcp", "source": "github" },
+  "version": "1.1.0",
+  "repository": {
+    "url": "https://github.com/f0rr0/hinge-mcp",
+    "source": "github"
+  },
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "hinge-mcp",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "runtimeHint": "bunx",
-      "transport": { "type": "stdio" }
+      "transport": {
+        "type": "stdio"
+      }
     }
   ]
 }
