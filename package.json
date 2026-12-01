@@ -1,10 +1,13 @@
 {
   "name": "hinge-workspace",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",
-  "workspaces": ["packages/hinge-sdk", "apps/hinge-mcp"],
+  "workspaces": [
+    "packages/hinge-sdk",
+    "apps/hinge-mcp"
+  ],
   "scripts": {
     "build": "bun run --filter hinge-sdk build && bun run --filter hinge-mcp build",
     "check": "bun run --filter hinge-sdk build && bun run --filter '*' check",
