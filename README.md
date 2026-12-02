@@ -3,6 +3,8 @@
 Read your Hinge profile, likes, matches, and chats from a local AI client.
 Draft replies and send them on request. This is an unofficial integration.
 
+[![Hinge MCP on Glama](https://glama.ai/mcp/servers/f0rr0/hinge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/f0rr0/hinge-mcp)
+
 ![Hinge MCP demo in Claude Desktop at 1.5× speed. Sign in, view likes and matches, and send an opener.](docs/claude-demo.gif)
 
 ## Install and connect
