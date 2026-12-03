@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v1.2.0...npm-v2.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **license:** New distributions use PolyForm Shield 1.0.0. Previously released code retains its existing license grants.
+
+### Features
+
+* **license:** adopt PolyForm Shield for future releases ([#49](https://github.com/f0rr0/hinge-mcp/issues/49)) ([6f8762a](https://github.com/f0rr0/hinge-mcp/commit/6f8762afc602381c24a423c1df6d8cb66e11065f))
+
 ## [1.2.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v1.1.0...npm-v1.2.0) (2026-12-03)
 
 
