@@ -195,6 +195,9 @@ code { font-size: .92em; }
   .home .site-header .brand { font-size: .875rem; }
   .home .site-header nav { gap: .5rem; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  html.home { scroll-behavior: smooth; }
+}
 @media (prefers-reduced-motion: reduce) {
   .button { transition: none; }
   .button:active { scale: none; }
