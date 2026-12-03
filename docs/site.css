@@ -8,6 +8,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Hinge Site Sans";
+  src: url("./media/fonts/github-star.woff2") format("woff2");
+  font-weight: 500 600;
+  font-display: swap;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -144,31 +151,66 @@ nav a:hover { text-decoration: underline; }
 .button-secondary { color: var(--color-ink); border-color: var(--color-line); background: var(--color-surface); }
 .button-secondary:hover { background: var(--color-soft); }
 
-.github-star { white-space: nowrap; }
-.github-star-icon { font-size: 1.2em; line-height: 1; }
-.github-star-count {
-  padding-inline: .375rem;
-  border-radius: .375rem;
-  color: var(--color-accent);
-  background: var(--color-soft);
-  font-variant-numeric: tabular-nums;
-}
-.home .site-header .github-star {
-  justify-content: center;
-  min-inline-size: 5.375rem;
-  gap: .25rem;
-  padding-inline: .375rem;
-  border: 1px solid color-mix(in oklch, var(--color-on-dark) 36%, transparent);
-  border-radius: var(--radius-sm);
-  background: color-mix(in oklch, var(--color-dark) 28%, transparent);
-}
-.home .site-header .github-star:hover {
-  background: color-mix(in oklch, var(--color-dark) 60%, transparent);
+/* Primer small default Button and secondary CounterLabel. See media/primer.LICENSE.txt. */
+.github-star {
+  --github-button-background: #f6f8fa;
+  --github-button-hover: #eff2f5;
+  --github-button-active: #e6eaef;
+  --github-button-border: #d1d9e0;
+  --github-button-text: #25292e;
+  --github-button-icon: #59636e;
+  --github-counter-background: #818b981f;
+  --github-counter-text: #1f2328;
+  --github-button-shadow: 0 1px 0 #1f23280a;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
   text-decoration: none;
 }
-.home .site-header .github-star-count {
-  color: inherit;
-  background: color-mix(in oklch, var(--color-on-dark) 18%, transparent);
+.github-star:hover { text-decoration: none; }
+.github-star-control {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  block-size: 1.75rem;
+  padding-inline: .5rem;
+  border: 1px solid var(--github-button-border);
+  border-radius: .375rem;
+  color: var(--github-button-text);
+  background: var(--github-button-background);
+  box-shadow: var(--github-button-shadow);
+  font: 500 .75rem/1.625 "Hinge Site Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  white-space: nowrap;
+}
+.github-star:hover .github-star-control { background: var(--github-button-hover); }
+.github-star:active .github-star-control { background: var(--github-button-active); }
+.github-star-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: var(--github-button-icon);
+  mask: url("./media/octicon-star.svg") center / contain no-repeat;
+}
+.github-star-count {
+  padding: .125rem .375rem;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  color: var(--github-counter-text);
+  background: var(--github-counter-background);
+  font-weight: 600;
+  line-height: 1;
+}
+.home .site-header .github-star {
+  --github-button-background: #212830;
+  --github-button-hover: #262c36;
+  --github-button-active: #2a313c;
+  --github-button-border: #3d444d;
+  --github-button-text: #f0f6fc;
+  --github-button-icon: #9198a1;
+  --github-counter-background: #656c7633;
+  --github-counter-text: #f0f6fc;
+  --github-button-shadow: none;
+  justify-content: flex-end;
+  min-inline-size: 5.375rem;
 }
 
 .hero .button-primary { background: var(--hero-cream); color: var(--color-dark); }
