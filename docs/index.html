@@ -4,19 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hinge MCP | Open-Source AI Dating Assistant for Hinge</title>
-  <meta name="description" content="See your Hinge likes and matches in Claude or ChatGPT, draft openers and replies using real context, and decide what to send. Free and open source.">
+  <meta name="description" content="Get Hinge reply help, review chats that went quiet, and plan a first date in Claude or ChatGPT. Free and open source.">
   <link rel="canonical" href="https://f0rr0.github.io/hinge-mcp/">
   <meta name="theme-color" content="#f6f2e9">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hinge MCP | An AI dating assistant for Hinge">
-  <meta property="og:description" content="See who liked you. Draft a better opener from their profile. You decide what to send.">
+  <meta property="og:description" content="See likes and matches. Draft a better opener from their profile. You decide what to send.">
   <meta property="og:url" content="https://f0rr0.github.io/hinge-mcp/">
   <meta property="og:image" content="https://f0rr0.github.io/hinge-mcp/media/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A fictional Hinge profile prompt about bookshops alongside a draft opener.">
+  <meta property="og:image:alt" content="A sample Hinge conversation review and a suggested next step.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./media/icon.png" type="image/png">
+  <link rel="preload" href="./media/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./site.css">
   <script type="application/ld+json">
   {
@@ -25,7 +26,7 @@
     "@id": "https://f0rr0.github.io/hinge-mcp/#software",
     "name": "Hinge MCP",
     "url": "https://f0rr0.github.io/hinge-mcp/",
-    "description": "An open-source AI dating assistant for Hinge. See likes and matches, draft openers and replies, and approve sends in a compatible MCP client.",
+    "description": "An open-source AI dating assistant for Hinge. Get help with replies, review chats, and plan dates in a compatible local AI client.",
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": "macOS, Linux",
     "softwareRequirements": "Compatible local MCP client. npm installation requires Bun.",
@@ -41,6 +42,7 @@
   <header class="site-header shell">
     <a class="brand" href="./"><img src="./media/icon.png" alt="" width="32" height="32"> Hinge MCP</a>
     <nav aria-label="Main navigation">
+      <a class="nav-use-cases" href="#use-cases">Use cases</a>
       <a href="./watch/">Demo</a>
       <a href="#setup">Setup</a>
       <a href="https://github.com/f0rr0/hinge-mcp">GitHub <span aria-hidden="true">↗</span></a>
@@ -48,42 +50,62 @@
   </header>
   <main id="main">
     <section class="hero shell" aria-labelledby="intro">
-      <div>
-        <h1 id="intro">An open-source AI dating assistant <em>for Hinge.</em></h1>
-        <p class="lede">See your likes and matches in Claude or ChatGPT. Draft an opener from their profile or a reply from your chat. Edit the words and decide what to send.</p>
+      <div class="hero-copy">
+        <h1 id="intro">Your AI dating assistant <em>for Hinge.</em></h1>
+        <p class="lede">Get a second opinion on a reply, learn from chats that went quiet, and work out how to ask someone out. Use it in Claude or ChatGPT.</p>
         <div class="actions">
-          <a class="button button-primary" href="./watch/"><span aria-hidden="true">▶</span> Watch the demo</a>
-          <a class="button button-secondary" href="#setup">Set it up</a>
+          <a class="button button-primary" href="#setup">Set up Hinge MCP <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="./watch/"><span aria-hidden="true">▶</span> Watch the demo</a>
         </div>
+        <p class="license-line">Free and <a href="https://github.com/f0rr0/hinge-mcp">open source</a></p>
       </div>
-      <figure class="example" aria-label="Example of a Hinge profile prompt and a draft opener">
-        <figcaption class="example-caption"><span>From profile to opener</span><span>Sample conversation</span></figcaption>
-        <div class="prompt">
-          <span class="message-label">Their Hinge prompt</span>
-          <blockquote>“My ideal Sunday is getting lost in a bookshop.”</blockquote>
-        </div>
-        <div class="draft">
-          <span class="message-label"><span class="draft-dot" aria-hidden="true"></span> Draft · unsent</span>
-          <blockquote>“What’s the last book you bought without reading the back?”</blockquote>
+      <figure class="example">
+        <figcaption class="example-header">
+          <span>Review a conversation</span>
+          <span class="example-note">Sample conversation</span>
+        </figcaption>
+        <div class="example-content">
+          <div class="profile-panel">
+            <div class="profile-heading">
+              <span class="avatar" aria-hidden="true">M</span>
+              <div><strong>Maya</strong><span>Hinge match</span></div>
+            </div>
+            <dl class="profile-prompt">
+              <dt>Your last message</dt>
+              <dd>“We should play trivia sometime.”</dd>
+            </dl>
+          </div>
+          <div class="conversation-panel">
+            <p class="user-request">This chat went quiet. What could I do differently?</p>
+            <div class="draft">
+              <span class="draft-label">One thing to try</span>
+              <blockquote>You suggested an activity and left the timing open. If you still want to meet, offer a day and see if it works for her.</blockquote>
+            </div>
+          </div>
         </div>
       </figure>
     </section>
 
-    <section class="features" aria-labelledby="capabilities">
+    <section class="features" id="use-cases" aria-labelledby="capabilities">
       <div class="shell section-inner">
-        <h2 id="capabilities">From a like to a conversation.</h2>
+        <h2 id="capabilities">What do you need help with?</h2>
         <div class="feature-list">
           <article>
-            <h3>See who liked you</h3>
-            <p>Ask for your incoming likes and active matches. Pull up a match’s profile and prompts when you want to see more.</p>
+            <h3>Find the right words</h3>
+            <p>Ask for an opener from their profile, a reply to your match’s latest message, or a second opinion on a draft you wrote.</p>
           </article>
           <article>
-            <h3>Find something to say</h3>
-            <p>Ask for a Hinge opener based on their profile. For an existing chat, ask for a reply that takes the conversation into account.</p>
+            <h3>Learn from a chat that went quiet</h3>
+            <p>Look at what happened in one conversation or compare a few you choose. Get a concrete change to try next time.</p>
+            <a class="text-link" href="./watch/">Watch a conversation review <span aria-hidden="true">→</span></a>
           </article>
           <article>
-            <h3>Make it sound like you</h3>
-            <p>Read the draft, change the wording, and tell your assistant exactly what to send to the match you chose.</p>
+            <h3>Ask someone out</h3>
+            <p>Use a shared interest to suggest a date idea and put it into words. You choose the plan and decide whether to send it.</p>
+          </article>
+          <article>
+            <h3>Review your Hinge inbox</h3>
+            <p>Pull up likes and matches, skim selected chats, and prepare replies to review in one session.</p>
           </article>
         </div>
       </div>
@@ -91,8 +113,8 @@
 
     <section class="shell section-inner setup" id="setup" aria-labelledby="setup-title">
       <div>
-        <h2 id="setup-title">Bring Hinge into your AI client.</h2>
-        <p>The Hinge MCP server runs on your computer. Connect it to a client you use and sign into your Hinge account.</p>
+        <h2 id="setup-title">Set up Hinge MCP</h2>
+        <p>Connect Hinge to your AI client using the local MCP server. Pick your client to get started.</p>
         <a class="text-link" href="https://github.com/f0rr0/hinge-mcp#install-and-connect">Full setup instructions <span aria-hidden="true">↗</span></a>
       </div>
       <div class="setup-options">
@@ -112,7 +134,7 @@ hinge-mcp setup codex</code></pre>
     </section>
 
     <section class="shell section-inner faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Good to know.</h2>
+      <h2 id="faq-title">Common questions</h2>
       <dl>
         <div>
           <dt>Is Hinge MCP free?</dt>
