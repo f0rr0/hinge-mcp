@@ -40,6 +40,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy API reference
+      - name: Deploy site and API reference
         id: deployment
         uses: actions/deploy-pages@v4

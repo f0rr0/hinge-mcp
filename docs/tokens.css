@@ -1,0 +1,33 @@
+:root {
+  --color-paper: oklch(98% .004 342);
+  --color-surface: oklch(100% 0 0);
+  --color-ink: oklch(23% .027 338);
+  --color-muted: oklch(43% .028 338);
+  --color-accent: oklch(39% .118 337);
+  --color-accent-press: oklch(32% .108 337);
+  --color-soft: oklch(95% .024 330);
+  --color-line: oklch(89% .019 329);
+  --color-dark: oklch(23% .035 330);
+  --color-on-dark: oklch(97% .015 330);
+  --color-dark-muted: oklch(84% .034 330);
+  --color-focus: oklch(45% .174 318);
+  --shadow-demo: 0 24px 64px -36px oklch(26% .066 332 / .48), 0 3px 8px oklch(26% .066 332 / .1);
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --text-label: .875rem;
+  --text-body: 1rem;
+  --text-lede: clamp(1rem, 1.1vw + .65rem, 1.2rem);
+  --text-subhead: 1.125rem;
+  --text-heading: clamp(1.875rem, 4vw, 2.75rem);
+  --text-display: clamp(2.5rem, 6vw, 4.65rem);
+  --space-xs: .5rem;
+  --space-sm: .75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --radius-sm: .625rem;
+  --radius-lg: 1.625rem;
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+  --dur-quick: 120ms;
+}

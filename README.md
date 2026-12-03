@@ -1,11 +1,15 @@
 # Hinge MCP
 
-Read your Hinge profile, likes, matches, and chats from a local AI client.
-Draft replies and send them on request. This is an unofficial integration.
+An open-source AI dating assistant for Hinge. Get a second opinion on a
+reply, review chats that went quiet, or work out how to ask someone out
+using your Hinge context in Claude or ChatGPT. This is an unofficial
+integration.
+
+[Watch the demo](https://f0rr0.github.io/hinge-mcp/watch/) · [Set it up](#install-and-connect)
 
 [![Hinge MCP on Glama](https://glama.ai/mcp/servers/f0rr0/hinge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/f0rr0/hinge-mcp)
 
-![Hinge MCP demo in Claude Desktop at 1.5× speed. Sign in, view likes and matches, and send an opener.](docs/claude-demo.gif)
+[![A sample Hinge conversation review and one change to try](docs/media/share.jpg)](https://f0rr0.github.io/hinge-mcp/watch/)
 
 ## Install and connect
 
@@ -46,9 +50,16 @@ and arguments. Use the desktop app to connect locally in ChatGPT. [ChatGPT MCP s
 Ask “Sign in to Hinge” and provide your phone number with its country code.
 Enter the SMS code when asked. Hinge may also ask for an email code.
 
-Try “Show my incoming likes and matches” or “Draft an opener for my latest
-match.” When you’re happy with a draft, tell your client to send it to that
-match. The server rechecks the conversation before sending.
+Try one of these in your AI client:
+
+- “Does this reply sound like me? Keep my point and give me one shorter version.”
+- “Compare these three Hinge chats. Where did the conversation slow down, and what can I try next time?”
+- “Use something we both brought up to suggest a first date and draft a low-pressure invite.”
+- “Show my incoming likes and matches. Pull up the chats I select and draft replies for my review.”
+
+If a chat is unavailable, you can ask for feedback using a redacted excerpt.
+When you’re happy with a draft, tell your client the exact text and match.
+The server rechecks the conversation before sending.
 
 If a send is interrupted, check the chat in Hinge before using
 `hinge-mcp reconcile SEND_ID`. To sign in without entering codes in chat,
@@ -85,6 +96,6 @@ try {
 
 Use `hinge.chat` for chat operations. SDK writes require `confirm: true`.
 The OpenAPI contract is also available as `hinge-sdk/openapi.json`.
-[SDK API reference](https://f0rr0.github.io/hinge-mcp/)
+[SDK API reference](https://f0rr0.github.io/hinge-mcp/api.html)
 
 [Contributing](https://github.com/f0rr0/hinge-mcp/blob/main/CONTRIBUTING.md) · [MIT](https://github.com/f0rr0/hinge-mcp/blob/main/LICENSE-MIT) or [Apache-2.0](https://github.com/f0rr0/hinge-mcp/blob/main/LICENSE-APACHE)
