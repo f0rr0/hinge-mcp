@@ -86,7 +86,6 @@ nav a:hover { text-decoration: underline; }
 .button-secondary { color: var(--color-ink); border-color: var(--color-line); background: var(--color-surface); }
 .button-secondary:hover { background: var(--color-soft); }
 .button-secondary span { font-size: .68em; }
-.license-line { margin-block-start: var(--space-sm); font-size: var(--text-label); }
 
 .example {
   max-inline-size: 58rem;
@@ -142,7 +141,7 @@ code { font-size: .92em; }
 }
 @media (max-width: 36rem) {
   .shell { width: calc(100% - 2 * var(--space-md)); }
-  .hero { padding-block: var(--space-2xl); }
+  .hero { padding-block: var(--space-xl) var(--space-2xl); }
   nav { gap: var(--space-sm); }
   .nav-use-cases { display: none; }
   .hero .actions { display: grid; inline-size: min(100%, 22rem); justify-content: stretch; }
