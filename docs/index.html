@@ -132,17 +132,15 @@
         </div>
         <details class="setup-prompt">
           <summary>View setup prompt</summary>
-          <textarea aria-label="Agent setup prompt" rows="12" readonly spellcheck="false">Install Hinge MCP from https://github.com/f0rr0/hinge-mcp and connect it to my local MCP client. Work on my computer if you have local terminal access. If you only have a remote terminal or no terminal, give me the commands to run locally. Ask which MCP client to configure if it is unclear.
+          <textarea aria-label="Agent setup prompt" rows="12" readonly spellcheck="false">Set up Hinge MCP for my app using https://github.com/f0rr0/hinge-mcp#install-and-connect. Ask which app I use if it is unclear. Use my local terminal if available, or give me the steps to run on my computer.
 
-1. On macOS or Linux, use Node.js 22.13 or later and npm. Use https://nodejs.org/en/download if needed. Run `npm install -g 'hinge-mcp@>1.1.0'`. If npm finds no matching version, tell me the Node.js release is pending.
-2. Configure only the client I’m using.
-   - For Codex, including Codex in ChatGPT Desktop, run `hinge-mcp setup codex`.
-   - For Claude Code, run `hinge-mcp setup claude-code`.
-   - For Claude Desktop, run `hinge-mcp setup claude-desktop`.
-   - For another local MCP client, run `hinge-mcp setup --print`, then add the printed command and arguments using that client’s documented MCP setup.
-3. Verify that the hinge-mcp entry launches Node.js. If it already points to Bun, update only that entry using `hinge-mcp setup --print` with its existing Hinge options. Tell me if the client needs a restart or if setup needs my help.
+- For Claude Desktop on macOS, point me to https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb. I’ll open it with Claude Desktop and select Install.
+- For terminal setup on macOS or Linux, use Node.js 22.13 or later and npm. Run `npm install -g 'hinge-mcp@>1.1.0'` and then the setup command for my client. If npm finds no matching version, tell me the Node.js release is pending.
+  - For Codex, including Codex in the ChatGPT desktop app, run `hinge-mcp setup codex`.
+  - For Claude Code, run `hinge-mcp setup claude-code`.
+  - For other local clients, run `hinge-mcp setup --print` and use the printed command and arguments.
 
-Stop before Hinge sign-in. I’ll sign in myself after setup.</textarea>
+For terminal setup, verify that the Hinge entry launches Node.js. If it uses Bun, update only the Hinge entry using `hinge-mcp setup --print` with its existing Hinge options. Tell me how to reload my client and let me sign in myself.</textarea>
         </details>
         <p class="setup-copy-status" role="status"></p>
       </div>
@@ -152,26 +150,24 @@ Stop before Hinge sign-in. I’ll sign in myself after setup.</textarea>
           <p class="setup-platform">macOS</p>
           <ol>
             <li><a href="https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb">Download the Hinge extension</a>.</li>
-            <li>In <strong>Settings → Desktop app</strong>, select <strong>Manage</strong> next to Extensions.</li>
-            <li>Choose <strong>Advanced settings → Install Extension</strong> and select the file you downloaded.</li>
+            <li>Open it with Claude Desktop and select <strong>Install</strong>.</li>
           </ol>
         </article>
         <article class="setup-option">
-          <h3>ChatGPT Desktop and Codex</h3>
+          <h3>Codex and ChatGPT Desktop</h3>
           <p class="setup-platform">macOS or Linux · Hinge MCP newer than v1.1.0</p>
           <ol>
             <li><a href="https://nodejs.org/en/download">Install Node.js 22.13 or later</a>.</li>
-            <li>Run these commands in your terminal.
-              <pre><code>npm install -g 'hinge-mcp@&gt;1.1.0'
-hinge-mcp setup codex</code></pre>
+            <li>Run this in your terminal.
+              <pre><code>npm install -g 'hinge-mcp@&gt;1.1.0' &amp;&amp; hinge-mcp setup codex</code></pre>
             </li>
-            <li>Restart your app. In ChatGPT Desktop, open <strong>Codex</strong>.</li>
+            <li>Restart your client. In ChatGPT Desktop, open <strong>Codex</strong>.</li>
           </ol>
         </article>
       </div>
       <div class="setup-next">
         <h3>Sign in to Hinge</h3>
-        <p>Type <q>Sign in to Hinge</q> in your AI app, then follow the prompts to verify your phone number.</p>
+        <p>Start a new chat, type <q>Sign in to Hinge</q>, and follow the prompts.</p>
       </div>
       <a class="setup-help" href="https://github.com/f0rr0/hinge-mcp#npm-install-on-macos-or-linux">See setup for Claude Code and other clients <span aria-hidden="true">↗</span></a>
     </section>

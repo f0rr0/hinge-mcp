@@ -17,37 +17,30 @@ integration.
 
 ### Claude Desktop on macOS
 
-Download [hinge-mcp.mcpb](https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb).
-In Claude Desktop, go to **Settings → Desktop app → Extensions → Manage → Advanced settings**
-and choose **Install Extension**. Select the downloaded file, then ask Claude
-“Sign in to Hinge.” The extension includes the server for Apple Silicon and Intel
-Macs. [Claude Desktop extension guide](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
+[Download the Claude Desktop extension](https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb), open it with Claude Desktop, and select **Install**. The bundle works on Apple Silicon and Intel Macs. [Install from Claude Desktop settings](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
 
 ### npm install on macOS or Linux
 
-Use Node.js 22.13 or later. [Install Node.js](https://nodejs.org/en/download)
+Use Node.js 22.13 or later and a Hinge MCP release newer than v1.1.0. [Install Node.js](https://nodejs.org/en/download)
 
-The Node.js installer is available in releases after 1.1.0.
+**Codex**, including the ChatGPT desktop app and IDE extension
 
 ```sh
-npm install -g 'hinge-mcp@>1.1.0'
-hinge-mcp setup
+npm install -g 'hinge-mcp@>1.1.0' && hinge-mcp setup codex
 ```
 
-`setup` registers Hinge with the local clients it detects. Restart your client
-after setup. For a single client, run one of these commands.
+**Claude Code**
 
-| Client | Command |
-| --- | --- |
-| ChatGPT Desktop, Codex CLI, or Codex IDE extension | `hinge-mcp setup codex` |
-| Claude Desktop | `hinge-mcp setup claude-desktop` |
-| Claude Code | `hinge-mcp setup claude-code` |
+```sh
+npm install -g 'hinge-mcp@>1.1.0' && hinge-mcp setup claude-code
+```
 
-`setup` also installs the Hinge skill for Codex and Claude Code. In Claude
-Desktop, add the ZIP that setup prints under **Plugins → Add → Upload plugin**.
+Restart your client after setup. The command registers the server and installs the Hinge skill.
 
-For another local MCP client, run `hinge-mcp setup --print` and use its command
-and arguments. Use the desktop app to connect locally in ChatGPT. [ChatGPT MCP setup](https://learn.chatgpt.com/docs/extend/mcp?surface=app)
+For other local MCP clients, install the npm package and run
+`hinge-mcp setup --print` to get the command and arguments.
+To configure Claude Desktop from the npm package, run `hinge-mcp setup claude-desktop`
+after installation and upload the skill ZIP it prints under **Plugins → Add → Upload plugin**.
 
 If an existing Hinge MCP entry launches Bun, update that entry with the
 configuration from `hinge-mcp setup --print`. Pass any custom Hinge options
