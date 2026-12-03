@@ -118,13 +118,17 @@ test("a hidden match can be read by profile ID before and after its chat exists"
       conversation_id: null,
     });
     f.environment.hasConversation = true;
-    const current = await f.account.context(selection, undefined, signal);
+    const [current, older] = await Promise.all([
+      f.account.context(selection, undefined, signal),
+      f.account.context(selection, { timestamp: "4", message_id: "head" }, signal),
+    ]);
     expect(current).toMatchObject({
       status: "active",
       hidden: true,
       conversation_id: key.conversation_id,
     });
     expect(current.context_id).toBeString();
+    expect(older).toMatchObject({ context_id: null, messages: [{ id: "earlier" }] });
     expect(f.environment.submissions).toHaveLength(0);
   } finally {
     f.close();

@@ -18,6 +18,6 @@ fi
 
 chmod 644 "$asset"
 mv -- "$asset" "$output/scalar.js"
-cp "$root/docs/"{index.html,api.html,site.css,tokens.css,sitemap.xml,reference.js,reference-redirect.js,scalar.LICENSE.txt} "$output/"
+cp "$root/docs/"{index.html,api.html,site.css,tokens.css,sitemap.xml,reference.js,reference-redirect.js,hero-motion.js,setup-prompt.js,scalar.LICENSE.txt} "$output/"
 cp -R "$root/docs/watch" "$root/docs/media" "$output/"
 cp "$root/packages/hinge-sdk/openapi/hinge.openapi.json" "$output/openapi.json"

@@ -125,8 +125,10 @@ printf '%s\\n' "$@" > "$HINGE_SETUP_CLAUDE_ARGS"
       const skillPath = join(skillRoot, "skills", "hinge-mcp", "SKILL.md");
       expect(readFileSync(skillPath, "utf8")).toBe(skill);
       writeFileSync(skillPath, "Existing skill");
-      const second = await run(name);
-      expect(second).toContain("Already configured");
+      const second = await run(name === "codex" ? "chatgpt" : name);
+      expect(second).toContain(
+        `Already configured in ${name === "codex" ? "ChatGPT Desktop" : "Claude Code"}.`,
+      );
       expect(second).toContain("Hinge skill already present");
       expect(readFileSync(skillPath, "utf8")).toBe("Existing skill");
       expect(readFileSync(file, "utf8")).toBe(registered);

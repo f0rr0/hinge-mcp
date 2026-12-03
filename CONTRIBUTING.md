@@ -1,6 +1,6 @@
 # Contributing
 
-Use Bun 1.4.4+ and Node.js 22+.
+Use Bun 1.4.4+ for development and Node.js 22.13+ to verify the npm package.
 
 ```sh
 bun install --frozen-lockfile

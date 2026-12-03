@@ -1,4 +1,4 @@
-#!/usr/bin/env -S bun --no-env-file
+#!/usr/bin/env node
 import { randomBytes } from "node:crypto";
 import { homedir } from "node:os";
 import { isAbsolute, join } from "node:path";
@@ -16,7 +16,7 @@ import { HingeMcpError, id, report, type Send, SendStore, sendId } from "./store
 const usage = `Usage:
   hinge-mcp
   hinge-mcp login
-  hinge-mcp setup [codex|claude-code|claude-desktop] [--print]
+  hinge-mcp setup [chatgpt|codex|claude-code|claude-desktop] [--print]
   hinge-mcp reconcile SEND_ID
 
 Options:

@@ -1,6 +1,6 @@
-import { Database } from "bun:sqlite";
 import { randomUUID } from "node:crypto";
 import { closeSync, lstatSync, mkdirSync, openSync } from "node:fs";
+import { createRequire } from "node:module";
 import { isAbsolute, join } from "node:path";
 import * as z from "zod";
 
@@ -86,8 +86,30 @@ function isRunning(pid: number) {
   }
 }
 
+type SqlParameter = string | number;
+type JournalDatabase = {
+  close(): void;
+  exec(sql: string): void;
+  prepare(sql: string): {
+    get(...parameters: SqlParameter[]): unknown;
+    run(...parameters: SqlParameter[]): unknown;
+  };
+};
+
+const require = createRequire(import.meta.url);
+
+function openJournal(path: string): JournalDatabase {
+  if (process.versions.bun) {
+    const { Database } = require("bun:sqlite") as typeof import("bun:sqlite");
+    return new Database(path, { strict: true });
+  }
+  const sqlite = process.getBuiltinModule?.("node:sqlite");
+  if (!sqlite) throw new HingeMcpError("Use Node.js 22.13 or later to open the send journal");
+  return new sqlite.DatabaseSync(path);
+}
+
 export class SendStore {
-  #db: Database;
+  #db: JournalDatabase;
 
   constructor(directory: string, account: string) {
     if (!isAbsolute(directory)) throw new HingeMcpError("Use an absolute state directory");
@@ -112,12 +134,11 @@ export class SendStore {
     ) {
       throw new HingeMcpError("The send journal must be a private regular file");
     }
-    this.#db = new Database(path, { strict: true });
+    this.#db = openJournal(path);
     try {
       this.#db.exec("PRAGMA busy_timeout = 1000; PRAGMA synchronous = FULL;");
-      this.#db
-        .transaction(() => {
-          this.#db.exec(`
+      this.#immediate(() => {
+        this.#db.exec(`
           CREATE TABLE IF NOT EXISTS account (singleton INTEGER PRIMARY KEY CHECK (singleton = 1), id TEXT NOT NULL);
           CREATE TABLE IF NOT EXISTS sends (
             id TEXT PRIMARY KEY NOT NULL,
@@ -132,14 +153,31 @@ export class SendStore {
             reason TEXT
           );
         `);
-          this.#db.run("INSERT OR IGNORE INTO account VALUES (1, ?)", [account]);
-          const bound = this.#db.query<{ id: string }, []>("SELECT id FROM account").get();
-          if (bound?.id !== account)
-            throw new HingeMcpError("This journal belongs to another account");
-        })
-        .immediate();
+        this.#db.prepare("INSERT OR IGNORE INTO account VALUES (1, ?)").run(account);
+        const bound = this.#db.prepare("SELECT id FROM account").get() as
+          | { id: string }
+          | undefined;
+        if (bound?.id !== account)
+          throw new HingeMcpError("This journal belongs to another account");
+      });
     } catch (error) {
       this.close();
+      throw error;
+    }
+  }
+
+  #immediate<T>(action: () => T): T {
+    this.#db.exec("BEGIN IMMEDIATE");
+    try {
+      const value = action();
+      this.#db.exec("COMMIT");
+      return value;
+    } catch (error) {
+      try {
+        this.#db.exec("ROLLBACK");
+      } catch {
+        // SQLite can already have rolled back after an I/O or disk-full error.
+      }
       throw error;
     }
   }
@@ -149,7 +187,7 @@ export class SendStore {
   }
 
   find(id: string): Send | undefined {
-    const row = this.#db.query("SELECT * FROM sends WHERE id = ?").get(id);
+    const row = this.#db.prepare("SELECT * FROM sends WHERE id = ?").get(id);
     return row ? recordSchema.parse(row) : undefined;
   }
 
@@ -161,24 +199,26 @@ export class SendStore {
 
   stage(id: string, intent: Intent, expiresAt: number) {
     const requestIds = intent.bubbles.map(() => randomUUID());
-    this.#db.run(
-      "INSERT INTO sends (id, profile_id, status, expires_at, intent, request_ids) VALUES (?, ?, 'ready', ?, ?, ?) ON CONFLICT(id) DO NOTHING",
-      [
+    this.#db
+      .prepare(
+        "INSERT INTO sends (id, profile_id, status, expires_at, intent, request_ids) VALUES (?, ?, 'ready', ?, ?, ?) ON CONFLICT(id) DO NOTHING",
+      )
+      .run(
         id,
         intent.profile_id,
         expiresAt,
         JSON.stringify(intentSchema.parse(intent)),
         JSON.stringify(requestIds),
-      ],
-    );
+      );
     return this.get(id);
   }
 
   stale(approval: string) {
-    this.#db.run(
-      "UPDATE sends SET status = 'stale', reason = 'The conversation changed. Review a new draft.' WHERE id = ? AND status = 'ready'",
-      [approval],
-    );
+    this.#db
+      .prepare(
+        "UPDATE sends SET status = 'stale', reason = 'The conversation changed. Review a new draft.' WHERE id = ? AND status = 'ready'",
+      )
+      .run(approval);
     return this.get(approval);
   }
 
@@ -188,36 +228,33 @@ export class SendStore {
       throw new HingeMcpError("The send request is no longer current");
     }
     const blocked = this.#db
-      .query("SELECT 1 FROM sends WHERE status IN ('sending', 'attention')")
+      .prepare("SELECT 1 FROM sends WHERE status IN ('sending', 'attention')")
       .get();
     if (blocked) throw new HingeMcpError("An earlier send needs local reconciliation");
     const latest = this.#db
-      .query<{ profile_id: string; attempted_at: number }, []>(
+      .prepare(
         "SELECT profile_id, attempted_at FROM sends WHERE attempted_at IS NOT NULL ORDER BY attempted_at DESC LIMIT 1",
       )
-      .get();
+      .get() as { profile_id: string; attempted_at: number } | undefined;
     if (latest && latest.profile_id !== row.profile_id && now - latest.attempted_at < 60_000) {
       throw new HingeMcpError("Wait 60 seconds between sends to different recipients");
     }
     const replay = this.#db
-      .query("SELECT 1 FROM sends WHERE intent = ? AND attempted_at IS NOT NULL")
+      .prepare("SELECT 1 FROM sends WHERE intent = ? AND attempted_at IS NOT NULL")
       .get(JSON.stringify(row.intent));
     if (replay) throw new HingeMcpError("This exact turn already has a recorded attempt");
     return row;
   }
 
   claim(approval: string, now: number) {
-    return this.#db
-      .transaction(() => {
-        this.checkReady(approval, now);
-        // Commit the attempt and its stable native IDs before any send RPC.
-        this.#db.run(
-          "UPDATE sends SET status = 'sending', attempted_at = ?, pid = ? WHERE id = ?",
-          [now, process.pid, approval],
-        );
-        return this.get(approval);
-      })
-      .immediate();
+    return this.#immediate(() => {
+      this.checkReady(approval, now);
+      // Commit the attempt and its stable native IDs before any send RPC.
+      this.#db
+        .prepare("UPDATE sends SET status = 'sending', attempted_at = ?, pid = ? WHERE id = ?")
+        .run(now, process.pid, approval);
+      return this.get(approval);
+    });
   }
 
   acknowledge(approval: string, index: number, ack: Ack, now: number) {
@@ -232,36 +269,35 @@ export class SendStore {
     }
     const acknowledgments = [...row.acknowledgments, ackSchema.parse(ack)];
     const status = acknowledgments.length === row.intent.bubbles.length ? "sent" : "sending";
-    this.#db.run(
-      "UPDATE sends SET status = ?, acknowledgments = ?, attempted_at = ? WHERE id = ?",
-      [status, JSON.stringify(acknowledgments), now, approval],
-    );
+    this.#db
+      .prepare("UPDATE sends SET status = ?, acknowledgments = ?, attempted_at = ? WHERE id = ?")
+      .run(status, JSON.stringify(acknowledgments), now, approval);
   }
 
   attention(approval: string, reason: string, now: number) {
-    this.#db.run(
-      "UPDATE sends SET status = 'attention', reason = ?, attempted_at = ? WHERE id = ? AND status = 'sending'",
-      [reason, now, approval],
-    );
+    this.#db
+      .prepare(
+        "UPDATE sends SET status = 'attention', reason = ?, attempted_at = ? WHERE id = ? AND status = 'sending'",
+      )
+      .run(reason, now, approval);
     return this.get(approval);
   }
 
   reconcile(approval: string) {
-    return this.#db
-      .transaction(() => {
-        const row = this.get(approval);
-        if (
-          row.status !== "attention" &&
-          !(row.status === "sending" && row.pid && !isRunning(row.pid))
-        ) {
-          throw new HingeMcpError("Only an interrupted or uncertain attempt can be reconciled");
-        }
-        this.#db.run(
+    return this.#immediate(() => {
+      const row = this.get(approval);
+      if (
+        row.status !== "attention" &&
+        !(row.status === "sending" && row.pid && !isRunning(row.pid))
+      ) {
+        throw new HingeMcpError("Only an interrupted or uncertain attempt can be reconciled");
+      }
+      this.#db
+        .prepare(
           "UPDATE sends SET status = 'reviewed', reason = COALESCE(reason, 'Interrupted attempt reviewed locally') WHERE id = ?",
-          [approval],
-        );
-        return this.get(approval);
-      })
-      .immediate();
+        )
+        .run(approval);
+      return this.get(approval);
+    });
   }
 }

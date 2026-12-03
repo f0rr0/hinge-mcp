@@ -1,8 +1,9 @@
+import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { constants, existsSync } from "node:fs";
+import { accessSync, constants, existsSync, statSync } from "node:fs";
 import { access, link, lstat, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
-import { dirname, isAbsolute, join } from "node:path";
+import { delimiter, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { strToU8, zipSync } from "fflate";
 import skill from "../skills/hinge-mcp/SKILL.md" with { type: "text" };
@@ -94,10 +95,9 @@ export async function registerClaudeDesktop(path: string, server: Server): Promi
 }
 
 function run(executable: string, args: string[]) {
-  return Bun.spawnSync([executable, ...args], {
-    stdin: "ignore",
-    stdout: "pipe",
-    stderr: "pipe",
+  return spawnSync(executable, args, {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
     timeout: 15_000,
   });
 }
@@ -105,9 +105,9 @@ function run(executable: string, args: string[]) {
 function registerCodex(executable: string, command: string[]): Result {
   const listed = run(executable, ["mcp", "list", "--json"]);
   let entries: unknown;
-  if (listed.success) {
+  if (listed.status === 0) {
     try {
-      entries = JSON.parse(listed.stdout.toString());
+      entries = JSON.parse(listed.stdout);
     } catch {
       // A failed listing cannot establish that the name is available.
     }
@@ -118,7 +118,7 @@ function registerCodex(executable: string, command: string[]): Result {
   )
     throw new HingeMcpError("Run codex mcp list --json to check your Codex settings");
   if (entries.some((entry) => entry.name === name)) return "existing";
-  if (!run(executable, ["mcp", "add", name, "--", ...command]).success)
+  if (run(executable, ["mcp", "add", name, "--", ...command]).status !== 0)
     throw new HingeMcpError("Codex could not add the server. Check your Codex MCP settings");
   return "added";
 }
@@ -135,10 +135,10 @@ function registerClaudeCode(executable: string, command: string[]): Result {
     "--",
     ...command,
   ]);
-  if (result.success) return "added";
+  if (result.status === 0) return "added";
   if (
     [result.stdout, result.stderr].some((output) =>
-      output.toString().includes(`MCP server ${name} already exists`),
+      output?.includes(`MCP server ${name} already exists`),
     )
   )
     return "existing";
@@ -147,8 +147,20 @@ function registerClaudeCode(executable: string, command: string[]): Result {
   );
 }
 
+function findExecutable(name: string) {
+  for (const dir of process.env.PATH?.split(delimiter) ?? []) {
+    const path = resolve(dir, name);
+    try {
+      accessSync(path, constants.X_OK);
+      if (statSync(path).isFile()) return path;
+    } catch {
+      // Continue through PATH if this entry is missing or cannot be executed.
+    }
+  }
+}
+
 async function findCodex(appDirs: string[]) {
-  const cli = Bun.which("codex");
+  const cli = findExecutable("codex");
   if (cli) return cli;
   for (const dir of appDirs) {
     for (const relative of [
@@ -168,11 +180,17 @@ async function findCodex(appDirs: string[]) {
 }
 
 export async function setup(args: string[], target?: string, print?: boolean, home = homedir()) {
+  const bun = Boolean(process.versions.bun);
+  const entry = import.meta.url.endsWith(".ts")
+    ? new URL("./cli.ts", import.meta.url)
+    : import.meta.url;
+  const runtimeArgs =
+    bun && Bun.main.startsWith("/$bunfs/")
+      ? []
+      : [...(bun ? ["--no-env-file"] : []), fileURLToPath(entry)];
   const server = {
     command: process.execPath,
-    args: Bun.main.startsWith("/$bunfs/")
-      ? args
-      : ["--no-env-file", fileURLToPath(new URL("./cli.ts", import.meta.url)), ...args],
+    args: [...runtimeArgs, ...args],
   };
   const printConfig = () =>
     console.log(JSON.stringify({ mcpServers: { [name]: server } }, null, 2));
@@ -191,16 +209,16 @@ export async function setup(args: string[], target?: string, print?: boolean, ho
     "claude_desktop_config.json",
   );
   const codex = await findCodex(appDirs);
-  const claude = Bun.which("claude");
+  const claude = findExecutable("claude");
   const hasDesktop =
     existsSync(desktop) ||
     appDirs.some((dir) => existsSync(join(dir, "Claude.app"))) ||
-    Boolean(Bun.which("claude-desktop"));
+    Boolean(findExecutable("claude-desktop"));
   const command = [server.command, ...server.args];
   const clients = [
     {
       key: "codex",
-      label: "Codex and ChatGPT Desktop",
+      label: target === "chatgpt" ? "ChatGPT Desktop" : "Codex and ChatGPT Desktop",
       add: codex ? () => registerCodex(codex, command) : undefined,
       skillPath: join(home, ".agents", "skills", name, "SKILL.md"),
     },
@@ -221,11 +239,12 @@ export async function setup(args: string[], target?: string, print?: boolean, ho
       add: hasDesktop ? () => registerClaudeDesktop(desktop, server) : undefined,
     },
   ];
+  const key = target === "chatgpt" ? "codex" : target;
   const selected = clients.filter((client) =>
-    target === undefined ? client.add : client.key === target,
+    key === undefined ? client.add : client.key === key,
   );
-  if (!selected.length && target !== undefined)
-    throw new HingeMcpError("Choose codex, claude-code, or claude-desktop");
+  if (!selected.length && key !== undefined)
+    throw new HingeMcpError("Choose chatgpt, codex, claude-code, or claude-desktop");
   if (!selected.length) {
     console.log("No supported client detected. Copy this configuration to your local MCP client.");
     return printConfig();
