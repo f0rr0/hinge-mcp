@@ -132,6 +132,7 @@ nav a:hover { text-decoration: underline; }
   padding: var(--space-xs) var(--space-md);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
+  font-family: inherit;
   font-size: .9375rem;
   font-weight: 700;
   text-decoration: none;
@@ -142,7 +143,6 @@ nav a:hover { text-decoration: underline; }
 .button-primary:hover { color: var(--color-surface); background: var(--color-accent-press); }
 .button-secondary { color: var(--color-ink); border-color: var(--color-line); background: var(--color-surface); }
 .button-secondary:hover { background: var(--color-soft); }
-.button-secondary span { font-size: .68em; }
 
 .hero .button-primary { background: var(--hero-cream); color: var(--color-dark); }
 .hero .button-primary:hover { background: var(--hero-gold); }
@@ -160,8 +160,8 @@ nav a:hover { text-decoration: underline; }
 .section-inner { padding-block: var(--space-3xl); }
 .features, .site-footer { background: var(--color-surface); border-block-start: 1px solid var(--color-line); }
 .features { border-block-end: 1px solid var(--color-line); }
-.feature-list, .setup-options { display: grid; gap: var(--space-md); margin-block-start: var(--space-xl); }
-.feature-list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.feature-list, .setup-options { display: grid; gap: var(--space-md); }
+.feature-list { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-block-start: var(--space-xl); }
 .feature-card, .setup-option {
   padding: clamp(1.125rem, 3vw, var(--space-xl));
   border: 1px solid var(--color-line);

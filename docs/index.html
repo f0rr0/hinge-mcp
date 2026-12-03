@@ -54,7 +54,7 @@
     <section class="hero" aria-labelledby="intro">
       <div class="hero-media" aria-hidden="true">
         <!-- Havvanur Akın, Pexels License: https://www.pexels.com/video/golden-wheat-fields-under-bright-blue-sky-40363888/ -->
-        <video autoplay muted playsinline loop preload="none" poster="./media/wheat-hero.jpg"
+        <video muted playsinline loop preload="none" poster="./media/wheat-hero.jpg"
           data-src="./media/wheat-hero.mp4" data-src-mobile="./media/wheat-hero-mobile.mp4"></video>
       </div>
       <div class="shell">
@@ -132,7 +132,7 @@
           <summary>View setup prompt</summary>
           <textarea aria-label="Agent setup prompt" rows="12" readonly spellcheck="false">Install Hinge MCP from https://github.com/f0rr0/hinge-mcp and connect it to my local MCP client. Work on my computer if you have local terminal access. If you only have a remote terminal or no terminal, give me the commands to run locally. Ask which MCP client to configure if it is unclear.
 
-1. On macOS or Linux, check for Node.js 22.13 or later and npm. Use https://nodejs.org/en/download if needed. Check `npm view hinge-mcp engines`. If the latest release still lists Bun, tell me the Node.js release is pending. Otherwise, run `npm install -g hinge-mcp`.
+1. On macOS or Linux, use Node.js 22.13 or later and npm. Use https://nodejs.org/en/download if needed. Run `npm install -g 'hinge-mcp@>1.1.0'`. If npm finds no matching version, tell me the Node.js release is pending.
 2. Configure only the client I’m using.
    - For Codex, including Codex in ChatGPT Desktop, run `hinge-mcp setup codex`.
    - For Claude Code, run `hinge-mcp setup claude-code`.
@@ -160,7 +160,7 @@ Stop before Hinge sign-in. I’ll sign in myself after setup.</textarea>
           <ol>
             <li><a href="https://nodejs.org/en/download">Install Node.js 22.13 or later</a>.</li>
             <li>Run these commands in your terminal.
-              <pre><code>npm install -g hinge-mcp
+              <pre><code>npm install -g 'hinge-mcp@&gt;1.1.0'
 hinge-mcp setup codex</code></pre>
             </li>
             <li>Restart your app. In ChatGPT Desktop, open <strong>Codex</strong>.</li>

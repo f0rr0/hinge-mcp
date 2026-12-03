@@ -30,7 +30,7 @@ Use Node.js 22.13 or later. [Install Node.js](https://nodejs.org/en/download)
 The Node.js installer is available in releases after 1.1.0.
 
 ```sh
-npm install -g hinge-mcp
+npm install -g 'hinge-mcp@>1.1.0'
 hinge-mcp setup
 ```
 

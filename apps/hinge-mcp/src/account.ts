@@ -13,6 +13,7 @@ import { HingeMcpError, type Intent, type Send, type SendStore } from "./store";
 
 const headLifetime = 5 * 60_000;
 const maxPendingReads = 8;
+const connectionHalted = "This client stopped after a Hinge error";
 const sendFailure =
   "The send or its outcome could not be confirmed. Check Hinge before reconciling.";
 
@@ -65,8 +66,7 @@ function headEvidence(messages: Message[], hidden: boolean) {
 export class Account {
   #client: NativeClient | undefined;
   #busy = false;
-  #halted = false;
-  #closed = false;
+  #closedReason: string | undefined;
   #pendingReads = 0;
   #readTail = Promise.resolve();
   #contexts = new Map<string, { key: Key; evidence: Evidence; checked: number }>();
@@ -79,7 +79,12 @@ export class Account {
   ) {}
 
   close() {
-    this.#closed = true;
+    this.#close("This Hinge connection is closed");
+  }
+
+  #close(reason: string) {
+    if (this.#closedReason) return;
+    this.#closedReason = reason;
     this.#client?.close();
   }
 
@@ -91,22 +96,20 @@ export class Account {
 
   async #run<T>(signal: AbortSignal, operation: (client: NativeClient) => Promise<T>) {
     if (this.#busy) throw new HingeMcpError("Another account operation is still running");
-    if (this.#halted) throw new HingeMcpError("This client stopped after a Hinge error");
-    if (this.#closed) throw new HingeMcpError("This Hinge connection is closed");
+    if (this.#closedReason) throw new HingeMcpError(this.#closedReason);
     signal.throwIfAborted();
     this.#busy = true;
     try {
       const client = this.#client ?? (await this.connect(signal));
-      if (this.#closed) {
+      if (this.#closedReason) {
         client.close();
-        throw new HingeMcpError("This Hinge connection is closed");
+        throw new HingeMcpError(this.#closedReason);
       }
       this.#client = client;
       return await operation(client);
     } catch (error) {
       if (error instanceof HingeMcpError) throw error;
-      this.#halted = true;
-      this.close();
+      this.#close(connectionHalted);
       throw new HingeMcpError(
         error instanceof HingeHttpError
           ? error.message
@@ -118,6 +121,7 @@ export class Account {
   }
 
   async #read<T>(signal: AbortSignal, operation: (client: NativeClient) => Promise<T>) {
+    signal.throwIfAborted();
     if (this.#pendingReads >= maxPendingReads)
       throw new HingeMcpError(
         "Too many Hinge reads are waiting. Wait for them to finish and try again.",
@@ -375,8 +379,7 @@ export class Account {
           expectedHeadId = response.messageId;
         }
       } catch {
-        this.#halted = true;
-        this.close();
+        this.#close(connectionHalted);
         return store.attention(approvalId, sendFailure, this.now());
       }
       return store.get(approvalId);
