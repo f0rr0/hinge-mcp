@@ -73,7 +73,7 @@ nav a:hover { text-decoration: underline; }
 .hero {
   --hero-cream: oklch(98% .016 85);
   --hero-gold: oklch(94% .062 85);
-  --hero-fade: clamp(2rem, 7svh, 4rem);
+  --hero-fade: clamp(2rem, 8svh, 4.5rem);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -91,7 +91,18 @@ nav a:hover { text-decoration: underline; }
   overflow: hidden;
   pointer-events: none;
   background: var(--color-dark);
-  mask-image: linear-gradient(black calc(100% - var(--hero-fade)), transparent);
+  /* Ease the opacity at both ends of the fade. */
+  mask-image: linear-gradient(
+    black calc(100% - var(--hero-fade)),
+    rgb(0 0 0 / .984) calc(100% - .875 * var(--hero-fade)),
+    rgb(0 0 0 / .896) calc(100% - .75 * var(--hero-fade)),
+    rgb(0 0 0 / .725) calc(100% - .625 * var(--hero-fade)),
+    rgb(0 0 0 / .5) calc(100% - .5 * var(--hero-fade)),
+    rgb(0 0 0 / .275) calc(100% - .375 * var(--hero-fade)),
+    rgb(0 0 0 / .104) calc(100% - .25 * var(--hero-fade)),
+    rgb(0 0 0 / .016) calc(100% - .125 * var(--hero-fade)),
+    transparent
+  );
 }
 .hero-media video {
   inline-size: 100%;
