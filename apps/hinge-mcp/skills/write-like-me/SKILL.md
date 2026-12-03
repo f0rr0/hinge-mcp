@@ -19,4 +19,6 @@ Keep the intent, facts, and degree of warmth the user wants. Use voice to improv
 
 For a rewrite, make the smallest edit that accomplishes the request. For a draft from scratch, make a complete turn grounded in the conversation. Read it aloud for naturalness. Check that it introduces no invented fact, commitment, or level of familiarity, and remove phrases the user would readily replace.
 
+Use [Natural Writing](../natural-writing/SKILL.md) when a draft still feels generic, stiff, or overpolished, or when the user asks for it to sound less like AI. Keep the user's voice as the standard for every edit.
+
 Use the user's corrections as direct evidence. Compare the edit to the original to learn what changed. Carry concrete preferences through the current conversation. Save a reusable voice note only if the user asks, and keep it separate from personal facts and private messages.

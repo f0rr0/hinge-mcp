@@ -34,7 +34,7 @@ Install Node.js 22.13 or later, then install Hinge MCP. [Download Node.js](https
 npm install -g hinge-mcp
 ```
 
-Run the setup command for your client to register Hinge MCP and install Write Like Me, Hinge Safe Use, Hinge Reply, and Hinge Profile Coach.
+Run the setup command for your client to register Hinge MCP and install Write Like Me, Natural Writing, Hinge Safe Use, Hinge Reply, and Hinge Profile Coach.
 
 | Client | Setup command |
 | --- | --- |

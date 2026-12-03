@@ -12,6 +12,7 @@ const skillNames = [
   "hinge-mcp",
   "hinge-safe-use",
   "write-like-me",
+  "natural-writing",
   "hinge-reply",
   "hinge-profile-coach",
 ];

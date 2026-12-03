@@ -15,6 +15,7 @@ import hingeMcp from "../skills/hinge-mcp/SKILL.md" with { type: "text" };
 import profileCoach from "../skills/hinge-profile-coach/SKILL.md" with { type: "text" };
 import reply from "../skills/hinge-reply/SKILL.md" with { type: "text" };
 import safeUse from "../skills/hinge-safe-use/SKILL.md" with { type: "text" };
+import naturalWriting from "../skills/natural-writing/SKILL.md" with { type: "text" };
 import writeLikeMe from "../skills/write-like-me/SKILL.md" with { type: "text" };
 import { HingeMcpError } from "./store";
 
@@ -23,6 +24,7 @@ const skills = {
   [name]: hingeMcp,
   "hinge-safe-use": safeUse,
   "write-like-me": writeLikeMe,
+  "natural-writing": naturalWriting,
   "hinge-reply": reply,
   "hinge-profile-coach": profileCoach,
 };
