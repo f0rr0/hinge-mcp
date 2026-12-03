@@ -179,20 +179,16 @@ nav a:hover { text-decoration: underline; }
 .feature-card--inbox { background: var(--color-soft); }
 .feature-icon {
   display: block;
-  box-sizing: content-box;
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
-  padding: var(--space-sm);
+  inline-size: 2rem;
+  block-size: 2rem;
   color: var(--color-accent);
-  background: var(--color-surface);
-  border-radius: var(--radius-sm);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.feature-card--reply .feature-icon { color: var(--color-on-dark); background: var(--color-accent); }
+.feature-card--reply .feature-icon { color: var(--color-on-dark); }
 .feature-card--review .feature-icon { color: oklch(43% .086 73); }
 .feature-card h3 {
   margin-block-start: var(--space-lg);
@@ -272,15 +268,14 @@ nav a:hover { text-decoration: underline; }
 }
 .setup-next p { margin-block-start: .25rem; }
 .setup-help {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  column-gap: var(--space-xl);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-block-size: 2.75rem;
   margin-block-start: var(--space-xs);
   font-size: var(--text-label);
+  font-weight: 700;
 }
-.text-link { display: inline-flex; align-items: center; gap: var(--space-xs); min-block-size: 2.75rem; font-size: var(--text-label); font-weight: 700; }
 code { font-size: .92em; }
 .faq {
   display: grid;
