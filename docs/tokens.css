@@ -1,0 +1,25 @@
+:root {
+  --color-paper: oklch(96% 0.013 82);
+  --color-white: oklch(99% 0.008 82);
+  --color-ink: oklch(21% 0.032 341);
+  --color-muted: oklch(39% 0.033 341);
+  --color-berry: oklch(34% 0.122 344);
+  --color-berry-hover: oklch(27% 0.102 344);
+  --color-lilac: oklch(91% 0.043 321);
+  --color-rose: oklch(85% 0.074 345);
+  --color-line: oklch(81% 0.025 343);
+  --color-focus: oklch(38% 0.177 321);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --space-xs: .5rem;
+  --space-sm: .75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --text-display: clamp(2.85rem, 5.1vw, 4.05rem);
+  --text-heading: clamp(2.15rem, 3.8vw, 3.25rem);
+  --radius-card: .75rem;
+  --radius-button: .4rem;
+}

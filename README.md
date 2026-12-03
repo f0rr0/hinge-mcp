@@ -1,11 +1,14 @@
 # Hinge MCP
 
-Read your Hinge profile, likes, matches, and chats from a local AI client.
-Draft replies and send them on request. This is an unofficial integration.
+An open-source AI dating assistant for Hinge. See your likes and matches in
+Claude or ChatGPT, draft openers from profiles and replies from chats, and
+choose what to send. Hinge MCP is an unofficial integration.
+
+[Watch the demo](https://f0rr0.github.io/hinge-mcp/watch/) · [Set it up](#install-and-connect)
 
 [![Hinge MCP on Glama](https://glama.ai/mcp/servers/f0rr0/hinge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/f0rr0/hinge-mcp)
 
-![Hinge MCP demo in Claude Desktop at 1.5× speed. Sign in, view likes and matches, and send an opener.](docs/claude-demo.gif)
+[![A sample Hinge profile prompt and an unsent opener drafted from it](docs/media/share.jpg)](https://f0rr0.github.io/hinge-mcp/watch/)
 
 ## Install and connect
 
@@ -85,6 +88,6 @@ try {
 
 Use `hinge.chat` for chat operations. SDK writes require `confirm: true`.
 The OpenAPI contract is also available as `hinge-sdk/openapi.json`.
-[SDK API reference](https://f0rr0.github.io/hinge-mcp/)
+[SDK API reference](https://f0rr0.github.io/hinge-mcp/api.html)
 
 [Contributing](https://github.com/f0rr0/hinge-mcp/blob/main/CONTRIBUTING.md) · [MIT](https://github.com/f0rr0/hinge-mcp/blob/main/LICENSE-MIT) or [Apache-2.0](https://github.com/f0rr0/hinge-mcp/blob/main/LICENSE-APACHE)
