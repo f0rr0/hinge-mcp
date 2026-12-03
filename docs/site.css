@@ -201,9 +201,52 @@ nav a:hover { text-decoration: underline; }
 }
 .feature-card p { max-inline-size: 43ch; margin-block-start: var(--space-xs); }
 
-.setup-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.setup-agent {
+  margin-block-start: var(--space-xl);
+  padding: clamp(1.125rem, 3vw, var(--space-xl));
+  border-radius: var(--radius-lg);
+  scroll-margin-block-start: var(--space-md);
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+}
+.setup-agent-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-xl);
+}
+.setup-agent p { color: var(--color-dark-muted); }
+.setup-agent-intro p { margin-block-start: .25rem; }
+.setup-copy { background: var(--color-on-dark); color: var(--color-dark); }
+.setup-copy:hover { background: var(--color-soft); color: var(--color-dark); }
+.setup-copy[hidden] { display: none; }
+.setup-agent :focus-visible { outline: 3px solid var(--color-on-dark); outline-offset: 4px; }
+.setup-prompt { margin-block-start: var(--space-xs); }
+.setup-prompt summary {
+  inline-size: fit-content;
+  padding-block: var(--space-xs);
+  color: var(--color-dark-muted);
+  cursor: pointer;
+  font-size: var(--text-label);
+  font-weight: 650;
+}
+.setup-prompt textarea {
+  display: block;
+  inline-size: 100%;
+  margin-block-start: var(--space-xs);
+  padding: var(--space-md);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: .875rem / 1.6 ui-monospace, monospace;
+  resize: vertical;
+}
+.setup-copy-status:not(:empty) { margin-block-start: var(--space-xs); font-size: var(--text-label); }
+.setup-options { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block-start: var(--space-md); }
 .setup-option { background: var(--color-surface); }
-.setup-option h3, .setup-next h3 { font-size: 1.25rem; letter-spacing: -.02em; }
+.setup-agent h3, .setup-option h3, .setup-next h3 { font-size: 1.25rem; letter-spacing: -.02em; }
 .setup-platform { margin-block-start: .25rem; font-size: var(--text-label); }
 .setup-option ol { margin: var(--space-lg) 0 0; padding-inline-start: var(--space-lg); color: var(--color-muted); }
 .setup-option li + li { margin-block-start: var(--space-sm); }

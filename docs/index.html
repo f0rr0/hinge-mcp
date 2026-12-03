@@ -37,6 +37,7 @@
   </script>
   <script defer src="./reference-redirect.js"></script>
   <script defer src="./hero-motion.js"></script>
+  <script defer src="./setup-prompt.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -119,6 +120,30 @@
 
     <section class="shell section-inner setup" id="setup" aria-labelledby="setup-title">
       <h2 id="setup-title">Set up Hinge MCP</h2>
+      <div class="setup-agent" id="agent-setup">
+        <div class="setup-agent-intro">
+          <div>
+            <h3>Install with your agent</h3>
+            <p>Paste the setup prompt into an agent with access to your local terminal.</p>
+          </div>
+          <button class="button button-primary setup-copy" type="button" hidden>Copy setup prompt</button>
+        </div>
+        <details class="setup-prompt">
+          <summary>View setup prompt</summary>
+          <textarea aria-label="Agent setup prompt" rows="12" readonly spellcheck="false">Install Hinge MCP from https://github.com/f0rr0/hinge-mcp and connect it to my local MCP client. Work on my computer if you have local terminal access. If you only have a remote terminal or no terminal, give me the commands to run locally. Ask which MCP client to configure if it is unclear.
+
+1. On macOS or Linux, check that Bun is version 1.4.4 or later. If needed, use the official installation instructions at https://bun.com/docs/installation. Then run `bun add -g hinge-mcp`.
+2. Configure only the client I’m using.
+   - For Codex, including Codex in ChatGPT Desktop, run `hinge-mcp setup codex`.
+   - For Claude Code, run `hinge-mcp setup claude-code`.
+   - For Claude Desktop, run `hinge-mcp setup claude-desktop`.
+   - For another local MCP client, run `hinge-mcp setup --print`, then add the printed command and arguments using that client’s documented MCP setup.
+3. Preserve my existing MCP entries. Verify that hinge-mcp was added and tell me if the client needs a restart. If setup fails, tell me the error and what I need to do.
+
+Stop before Hinge sign-in. I’ll sign in myself after setup.</textarea>
+        </details>
+        <p class="setup-copy-status" role="status"></p>
+      </div>
       <div class="setup-options">
         <article class="setup-option">
           <h3>Claude Desktop</h3>

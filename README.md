@@ -13,6 +13,8 @@ integration.
 
 ## Install and connect
 
+[Copy the setup prompt](https://f0rr0.github.io/hinge-mcp/#agent-setup) to let a coding agent with local terminal access install and configure Hinge MCP.
+
 ### Claude Desktop on macOS
 
 Download [hinge-mcp.mcpb](https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb).
