@@ -102,6 +102,4 @@ Hinge MCP is an independent, unofficial integration.
 
 Hinge MCP and the SDK are source-available under [PolyForm Shield 1.0.0](https://github.com/f0rr0/hinge-mcp/blob/main/LICENSE). You can use and modify the software for noncompeting purposes. The license restricts using it to provide a competing product, including a free one.
 
-[Version 1.2.0](https://github.com/f0rr0/hinge-mcp/releases/tag/npm-v1.2.0) and earlier releases retain their original licenses. See the [license notice](https://github.com/f0rr0/hinge-mcp/blob/main/NOTICE) for details.
-
 [Contributing](https://github.com/f0rr0/hinge-mcp/blob/main/CONTRIBUTING.md)
