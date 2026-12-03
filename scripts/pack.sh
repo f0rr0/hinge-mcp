@@ -27,6 +27,7 @@ bun --no-env-file - <<'CHECK_VERSIONS'
 CHECK_VERSIONS
 
 bun run --filter hinge-sdk build
+bun run --filter hinge-mcp build:npm
 
 stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
@@ -38,6 +39,10 @@ for package in packages/hinge-sdk apps/hinge-mcp; do
   cp "$package/package.json" README.md LICENSE-MIT LICENSE-APACHE "$stage/$package/"
 done
 cp -R packages/hinge-sdk/dist "$stage/packages/hinge-sdk/"
-cp -R apps/hinge-mcp/src apps/hinge-mcp/skills "$stage/apps/hinge-mcp/"
+mkdir -p "$stage/apps/hinge-mcp/dist" "$stage/apps/hinge-mcp/src"
+cp apps/hinge-mcp/dist/cli.js "$stage/apps/hinge-mcp/dist/"
+cp -R apps/hinge-mcp/skills "$stage/apps/hinge-mcp/"
+# Existing npm-based client registrations can still point to this path.
+printf 'import "../dist/cli.js";\n' > "$stage/apps/hinge-mcp/src/cli.ts"
 (cd "$stage/packages/hinge-sdk" && bun pm pack --ignore-scripts --filename "$output/hinge-sdk.tgz")
 (cd "$stage/apps/hinge-mcp" && bun pm pack --ignore-scripts --filename "$output/hinge-mcp.tgz")

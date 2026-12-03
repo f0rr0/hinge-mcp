@@ -25,7 +25,9 @@ Macs. [Claude Desktop extension guide](https://support.claude.com/en/articles/10
 
 ### npm install on macOS or Linux
 
-Use Bun 1.4.4 or later. [Install Bun](https://bun.com/docs/installation)
+Use Node.js 22.13 or later. [Install Node.js](https://nodejs.org/en/download)
+
+The Node.js installer is available in releases after 1.1.0.
 
 ```sh
 npm install -g hinge-mcp
@@ -46,6 +48,10 @@ Desktop, add the ZIP that setup prints under **Plugins → Add → Upload plugin
 
 For another local MCP client, run `hinge-mcp setup --print` and use its command
 and arguments. Use the desktop app to connect locally in ChatGPT. [ChatGPT MCP setup](https://learn.chatgpt.com/docs/extend/mcp?surface=app)
+
+If an existing Hinge MCP entry launches Bun, update that entry with the
+configuration from `hinge-mcp setup --print`. Pass any custom Hinge options
+from the old entry to that command.
 
 ## Use Hinge in your client
 

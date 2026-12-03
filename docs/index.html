@@ -29,7 +29,7 @@
     "description": "An open-source AI dating assistant for Hinge. Get help with replies, review chats, and plan dates in a compatible local AI client.",
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": "macOS, Linux",
-    "softwareRequirements": "Compatible local MCP client. npm installation requires Bun.",
+    "softwareRequirements": "Compatible local MCP client. npm installation requires Node.js 22.13 or later.",
     "isAccessibleForFree": true,
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     "sameAs": ["https://github.com/f0rr0/hinge-mcp", "https://www.npmjs.com/package/hinge-mcp"]
@@ -132,13 +132,13 @@
           <summary>View setup prompt</summary>
           <textarea aria-label="Agent setup prompt" rows="12" readonly spellcheck="false">Install Hinge MCP from https://github.com/f0rr0/hinge-mcp and connect it to my local MCP client. Work on my computer if you have local terminal access. If you only have a remote terminal or no terminal, give me the commands to run locally. Ask which MCP client to configure if it is unclear.
 
-1. On macOS or Linux, check that Bun is version 1.4.4 or later. If needed, use the official installation instructions at https://bun.com/docs/installation. Then run `bun add -g hinge-mcp`.
+1. On macOS or Linux, check for Node.js 22.13 or later and npm. Use https://nodejs.org/en/download if needed. Check `npm view hinge-mcp engines`. If the latest release still lists Bun, tell me the Node.js release is pending. Otherwise, run `npm install -g hinge-mcp`.
 2. Configure only the client I’m using.
    - For Codex, including Codex in ChatGPT Desktop, run `hinge-mcp setup codex`.
    - For Claude Code, run `hinge-mcp setup claude-code`.
    - For Claude Desktop, run `hinge-mcp setup claude-desktop`.
    - For another local MCP client, run `hinge-mcp setup --print`, then add the printed command and arguments using that client’s documented MCP setup.
-3. Preserve my existing MCP entries. Verify that hinge-mcp was added and tell me if the client needs a restart. If setup fails, tell me the error and what I need to do.
+3. Verify that the hinge-mcp entry launches Node.js. If it already points to Bun, update only that entry using `hinge-mcp setup --print` with its existing Hinge options. Tell me if the client needs a restart or if setup needs my help.
 
 Stop before Hinge sign-in. I’ll sign in myself after setup.</textarea>
         </details>
@@ -156,11 +156,11 @@ Stop before Hinge sign-in. I’ll sign in myself after setup.</textarea>
         </article>
         <article class="setup-option">
           <h3>ChatGPT Desktop and Codex</h3>
-          <p class="setup-platform">macOS or Linux</p>
+          <p class="setup-platform">macOS or Linux · Hinge MCP newer than v1.1.0</p>
           <ol>
-            <li><a href="https://bun.com/docs/installation">Install Bun 1.4.4 or later</a>.</li>
+            <li><a href="https://nodejs.org/en/download">Install Node.js 22.13 or later</a>.</li>
             <li>Run these commands in your terminal.
-              <pre><code>bun add -g hinge-mcp
+              <pre><code>npm install -g hinge-mcp
 hinge-mcp setup codex</code></pre>
             </li>
             <li>Restart your app. In ChatGPT Desktop, open <strong>Codex</strong>.</li>

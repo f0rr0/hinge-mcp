@@ -15,23 +15,24 @@
     "url": "https://github.com/f0rr0/hinge-mcp/issues"
   },
   "keywords": [
-    "bun",
     "hinge",
     "mcp",
+    "node",
     "typescript"
   ],
   "engines": {
-    "bun": ">=1.4.4"
+    "node": ">=22.13.0"
   },
   "os": [
     "darwin",
     "linux"
   ],
   "bin": {
-    "hinge-mcp": "./src/cli.ts"
+    "hinge-mcp": "./dist/cli.js"
   },
   "files": [
-    "src",
+    "dist/cli.js",
+    "src/cli.ts",
     "skills",
     "README.md",
     "LICENSE-MIT",
@@ -44,6 +45,7 @@
   "scripts": {
     "start": "bun src/cli.ts",
     "build": "bun build --compile --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/hinge-mcp src/cli.ts",
+    "build:npm": "bun build --target=node --packages=external --outfile dist/cli.js src/cli.ts",
     "check": "tsc --noEmit && biome check && bun test",
     "format": "biome check --write"
   },
