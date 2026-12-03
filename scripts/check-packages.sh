@@ -88,9 +88,9 @@ try {
 CHECK_PACKAGES
 
 for package in hinge-sdk hinge-mcp; do
-  cmp "$root/README.md" "node_modules/$package/README.md"
-  cmp "$root/LICENSE-MIT" "node_modules/$package/LICENSE-MIT"
-  cmp "$root/LICENSE-APACHE" "node_modules/$package/LICENSE-APACHE"
+  for file in README.md LICENSE NOTICE licenses/LICENSE-MIT licenses/LICENSE-APACHE; do
+    cmp "$root/$file" "node_modules/$package/$file"
+  done
 done
 cmp "$root/packages/hinge-sdk/openapi/hinge.openapi.json" \
   "node_modules/hinge-sdk/dist/openapi/hinge.openapi.json"

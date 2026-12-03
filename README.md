@@ -1,6 +1,6 @@
 # Hinge MCP
 
-An open-source AI dating assistant that connects to your Hinge inbox.
+An AI dating assistant that connects to your Hinge inbox.
 Draft replies in your own voice, learn from chats that went quiet, and figure out how to ask someone out.
 
 [Website](https://f0rr0.github.io/hinge-mcp/) · [Watch the demo](https://f0rr0.github.io/hinge-mcp/#demo) · [Set up Hinge MCP](#install-and-connect)
@@ -98,4 +98,8 @@ The OpenAPI contract is also available as `hinge-sdk/openapi.json`.
 
 Hinge MCP is an independent, unofficial integration.
 
-[Contributing](https://github.com/f0rr0/hinge-mcp/blob/main/CONTRIBUTING.md) · [MIT](https://github.com/f0rr0/hinge-mcp/blob/main/LICENSE-MIT) or [Apache-2.0](https://github.com/f0rr0/hinge-mcp/blob/main/LICENSE-APACHE)
+## License
+
+Hinge MCP and the SDK are source-available under [PolyForm Shield 1.0.0](https://github.com/f0rr0/hinge-mcp/blob/main/LICENSE). You can use and modify the software for noncompeting purposes. The license restricts using it to provide a competing product, including a free one.
+
+[Contributing](https://github.com/f0rr0/hinge-mcp/blob/main/CONTRIBUTING.md)
