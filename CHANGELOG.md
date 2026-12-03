@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v1.1.0...npm-v1.2.0) (2026-12-03)
+
+
+### Features
+
+* refresh the homepage and support Node.js installs ([#47](https://github.com/f0rr0/hinge-mcp/issues/47)) ([c15a4ce](https://github.com/f0rr0/hinge-mcp/commit/c15a4ce4e46d128c4a0d52b10cc364085d1ffb44))
+* **site:** launch Hinge MCP homepage and demo ([#45](https://github.com/f0rr0/hinge-mcp/issues/45)) ([a3d9025](https://github.com/f0rr0/hinge-mcp/commit/a3d9025bb111a0325720bd3ce20b55ef1ca0f30e))
+
 ## [1.1.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v1.0.0...npm-v1.1.0) (2026-12-01)
 
 
