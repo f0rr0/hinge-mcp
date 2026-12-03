@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v2.0.0...npm-v2.1.0) (2026-12-03)
+
+
+### Features
+
+* **skills:** add voice, safe use, reply, and profile coaching ([#51](https://github.com/f0rr0/hinge-mcp/issues/51)) ([4d1515a](https://github.com/f0rr0/hinge-mcp/commit/4d1515a90e7802bd79feb8b6c9acb5388afae77b))
+
 ## [2.0.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v1.2.0...npm-v2.0.0) (2026-12-03)
 
 
