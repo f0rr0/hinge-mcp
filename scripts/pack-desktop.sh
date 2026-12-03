@@ -20,7 +20,8 @@ cd apps/hinge-mcp
 jq --arg version "$(jq -er .version package.json)" '.version = $version' \
   desktop/manifest.template.json > "$bundle/manifest.json"
 install -m 755 desktop/launch.sh "$bundle/server/hinge-mcp"
-cp LICENSE-MIT LICENSE-APACHE "$bundle/"
+cp "$root/LICENSE" "$root/NOTICE" "$bundle/"
+cp -R "$root/licenses" "$bundle/"
 for architecture in arm64 x64; do
   bun build --compile --target="bun-darwin-$architecture" \
     --no-compile-autoload-dotenv --no-compile-autoload-bunfig \

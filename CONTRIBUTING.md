@@ -20,6 +20,11 @@ Run `bun run docs:build` from the repository root, then serve `.local/docs/` ove
 HTTP to preview the reference. GitHub Actions deploys it from `main` to GitHub
 Pages.
 
+## License
+
+New contributions are licensed under [PolyForm Shield 1.0.0](LICENSE).
+Identify any third-party material and its license in your pull request.
+
 ## Commits and releases
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) for pull request

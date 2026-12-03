@@ -673,7 +673,10 @@ const schema = {
     version,
     description:
       "Unofficial Hinge API reference. Use x-hinge-sdk to check how an operation is exposed. Operations marked documented are for reference only. SDK writes require confirmation.",
-    license: { name: "MIT OR Apache-2.0", identifier: "MIT OR Apache-2.0" },
+    license: {
+      name: "PolyForm Shield 1.0.0",
+      url: "https://polyformproject.org/licenses/shield/1.0.0",
+    },
   },
   servers: [{ url: `https://${api}` }],
   components: {

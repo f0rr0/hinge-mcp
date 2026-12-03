@@ -33,10 +33,9 @@ stage="$(mktemp -d)"
 trap 'rm -rf -- "$stage"' EXIT
 cp package.json "$stage/"
 for package in packages/hinge-sdk apps/hinge-mcp; do
-  cmp LICENSE-MIT "$package/LICENSE-MIT"
-  cmp LICENSE-APACHE "$package/LICENSE-APACHE"
   mkdir -p "$stage/$package"
-  cp "$package/package.json" README.md LICENSE-MIT LICENSE-APACHE "$stage/$package/"
+  cp "$package/package.json" README.md LICENSE NOTICE "$stage/$package/"
+  cp -R licenses "$stage/$package/"
 done
 cp -R packages/hinge-sdk/dist "$stage/packages/hinge-sdk/"
 mkdir -p "$stage/apps/hinge-mcp/dist" "$stage/apps/hinge-mcp/src"

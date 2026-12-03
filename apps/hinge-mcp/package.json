@@ -4,7 +4,7 @@
   "version": "1.2.0",
   "description": "Unofficial local Hinge MCP server with SMS sign-in, matches, and messaging",
   "type": "module",
-  "license": "MIT OR Apache-2.0",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/f0rr0/hinge-mcp.git",
@@ -35,8 +35,9 @@
     "src/cli.ts",
     "skills",
     "README.md",
-    "LICENSE-MIT",
-    "LICENSE-APACHE"
+    "LICENSE",
+    "NOTICE",
+    "licenses"
   ],
   "publishConfig": {
     "access": "public",
