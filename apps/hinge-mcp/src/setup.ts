@@ -6,17 +6,35 @@ import { homedir } from "node:os";
 import { delimiter, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { strToU8, zipSync } from "fflate";
-import skill from "../skills/hinge-mcp/SKILL.md" with { type: "text" };
+import license from "../../../LICENSE" with { type: "text" };
+import apache from "../../../licenses/LICENSE-APACHE" with { type: "text" };
+import mit from "../../../licenses/LICENSE-MIT" with { type: "text" };
+import notice from "../../../NOTICE" with { type: "text" };
+import { version } from "../package.json";
+import hingeMcp from "../skills/hinge-mcp/SKILL.md" with { type: "text" };
+import profileCoach from "../skills/hinge-profile-coach/SKILL.md" with { type: "text" };
+import reply from "../skills/hinge-reply/SKILL.md" with { type: "text" };
+import safeUse from "../skills/hinge-safe-use/SKILL.md" with { type: "text" };
+import naturalWriting from "../skills/natural-writing/SKILL.md" with { type: "text" };
+import writeLikeMe from "../skills/write-like-me/SKILL.md" with { type: "text" };
 import { HingeMcpError } from "./store";
 
 const name = "hinge-mcp";
+const skills = {
+  [name]: hingeMcp,
+  "hinge-safe-use": safeUse,
+  "write-like-me": writeLikeMe,
+  "natural-writing": naturalWriting,
+  "hinge-reply": reply,
+  "hinge-profile-coach": profileCoach,
+};
 type Server = { command: string; args: string[] };
 type Result = "added" | "existing";
 
-async function installSkill(path: string): Promise<Result> {
+async function installSkill(path: string, content: string): Promise<Result> {
   await mkdir(dirname(path), { recursive: true, mode: 0o700 });
   const temporary = `${path}.${randomUUID()}.tmp`;
-  await writeFile(temporary, skill, { flag: "wx", mode: 0o600 });
+  await writeFile(temporary, content, { flag: "wx", mode: 0o600 });
   try {
     await link(temporary, path);
     return "added";
@@ -28,10 +46,26 @@ async function installSkill(path: string): Promise<Result> {
   }
 }
 
-export async function exportSkill(path: string): Promise<void> {
+export async function exportSkills(path: string): Promise<void> {
+  const files: Record<string, Uint8Array> = {
+    LICENSE: strToU8(license),
+    NOTICE: strToU8(notice),
+    "licenses/LICENSE-APACHE": strToU8(apache),
+    "licenses/LICENSE-MIT": strToU8(mit),
+    ".claude-plugin/plugin.json": strToU8(
+      JSON.stringify({
+        name: "hinge-mcp-skills",
+        version,
+        description: "Hinge safe use, voice, reply, and profile coaching skills",
+      }),
+    ),
+  };
+  for (const [skill, content] of Object.entries(skills)) {
+    files[`skills/${skill}/SKILL.md`] = strToU8(content);
+  }
   await mkdir(dirname(path), { recursive: true, mode: 0o700 });
   const temporary = `${path}.${randomUUID()}.tmp`;
-  await writeFile(temporary, zipSync({ [name]: { "SKILL.md": strToU8(skill) } }), {
+  await writeFile(temporary, zipSync(files), {
     flag: "wx",
     mode: 0o600,
   });
@@ -220,18 +254,13 @@ export async function setup(args: string[], target?: string, print?: boolean, ho
       key: "codex",
       label: target === "chatgpt" ? "ChatGPT Desktop" : "Codex and ChatGPT Desktop",
       add: codex ? () => registerCodex(codex, command) : undefined,
-      skillPath: join(home, ".agents", "skills", name, "SKILL.md"),
+      skillDirectory: join(home, ".agents", "skills"),
     },
     {
       key: "claude-code",
       label: "Claude Code",
       add: claude ? () => registerClaudeCode(claude, command) : undefined,
-      skillPath: join(
-        process.env.CLAUDE_CONFIG_DIR || join(home, ".claude"),
-        "skills",
-        name,
-        "SKILL.md",
-      ),
+      skillDirectory: join(process.env.CLAUDE_CONFIG_DIR || join(home, ".claude"), "skills"),
     },
     {
       key: "claude-desktop",
@@ -260,16 +289,18 @@ export async function setup(args: string[], target?: string, print?: boolean, ho
           ? `Added to ${client.label}. Restart the client to load it.`
           : `Already configured in ${client.label}.`,
       );
-      if (client.skillPath) {
-        const skillStatus = await installSkill(client.skillPath);
-        console.log(
-          skillStatus === "added" ? "Installed the Hinge skill." : "Hinge skill already present.",
-        );
+      if (client.skillDirectory) {
+        let added = 0;
+        for (const [skill, content] of Object.entries(skills)) {
+          const path = join(client.skillDirectory, skill, "SKILL.md");
+          if ((await installSkill(path, content)) === "added") added++;
+        }
+        console.log(added ? "Installed Hinge skills." : "Hinge skills already present.");
       } else {
-        const archive = join(home, ".config", name, "hinge-mcp-skill.zip");
-        await exportSkill(archive);
+        const archive = join(home, ".config", name, "hinge-mcp-skills.zip");
+        await exportSkills(archive);
         console.log(
-          `Import the Hinge skill in Claude Desktop under Plugins → Add → Upload plugin: ${archive}`,
+          `Upload the Hinge skills in Claude Desktop under Customize → Plugins: ${archive}`,
         );
       }
     } catch (error) {

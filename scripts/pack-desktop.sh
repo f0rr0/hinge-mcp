@@ -35,11 +35,12 @@ unpacked="$stage/Installed extension"
 unzip -q "$stage/hinge-mcp.mcpb" -d "$unpacked"
 file -b "$unpacked/server/hinge-mcp-arm64" | grep -q 'Mach-O 64-bit executable arm64'
 file -b "$unpacked/server/hinge-mcp-x64" | grep -q 'Mach-O 64-bit executable x86_64'
-HINGE_DESKTOP_UNPACKED="$unpacked" bun --no-env-file - <<'CHECK_DESKTOP'
+HINGE_DESKTOP_UNPACKED="$unpacked" HINGE_DESKTOP_SKILLS="$stage/hinge-mcp-skills.zip" bun --no-env-file - <<'CHECK_DESKTOP'
   import assert from "node:assert/strict";
   import { join } from "node:path";
   import { Client } from "@modelcontextprotocol/sdk/client/index.js";
   import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+  import { exportSkills } from "./src/setup.ts";
 
   const directory = process.env.HINGE_DESKTOP_UNPACKED;
   const manifest = await Bun.file(join(directory, "manifest.json")).json();
@@ -65,7 +66,9 @@ HINGE_DESKTOP_UNPACKED="$unpacked" bun --no-env-file - <<'CHECK_DESKTOP'
     }
   }
   console.log(`Verified ${launchers.length} bundled MCP launcher(s).`);
+  await exportSkills(process.env.HINGE_DESKTOP_SKILLS!);
 CHECK_DESKTOP
 
+mv -- "$stage/hinge-mcp-skills.zip" "$output/"
 mv -- "$stage/hinge-mcp.mcpb" "$output/hinge-mcp.mcpb"
 printf '%s\n' "$output/hinge-mcp.mcpb"

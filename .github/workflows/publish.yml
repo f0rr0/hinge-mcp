@@ -121,7 +121,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: desktop-extension
-          path: ${{ runner.temp }}/desktop/hinge-mcp.mcpb
+          path: |
+            ${{ runner.temp }}/desktop/hinge-mcp.mcpb
+            ${{ runner.temp }}/desktop/hinge-mcp-skills.zip
           if-no-files-found: error
 
   release-assets:
@@ -136,24 +138,33 @@ jobs:
         with:
           name: desktop-extension
           path: desktop
-      - name: Attach the Claude Desktop extension
+      - name: Attach the Claude Desktop extension and skills
         id: upload
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           asset_digest() {
-            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" \
-              --jq '.assets[] | select(.name == "hinge-mcp.mcpb" and .state == "uploaded") | .digest // empty'
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" |
+              jq -r --arg name "$1" '.assets[] | select(.name == $name and .state == "uploaded") | .digest // empty'
           }
-          digest=$(asset_digest)
-          if [[ -z "$digest" ]]; then
-            gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" desktop/hinge-mcp.mcpb
-            digest=$(asset_digest)
-            expected=$(sha256sum desktop/hinge-mcp.mcpb | cut -d ' ' -f 1)
-            test "$digest" = "sha256:$expected"
+          attach() {
+            local asset="$1" digest expected
+            digest=$(asset_digest "$asset")
+            if [[ -z "$digest" ]]; then
+              gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" "desktop/$asset"
+              digest=$(asset_digest "$asset")
+              expected=$(sha256sum "desktop/$asset" | cut -d ' ' -f 1)
+              test "$digest" = "sha256:$expected"
+            fi
+            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          }
+          attach hinge-mcp.mcpb
+          if [[ -f desktop/hinge-mcp-skills.zip ]]; then
+            attach hinge-mcp-skills.zip
           fi
-          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          digest=$(asset_digest hinge-mcp.mcpb)
           echo "bundle_sha256=${digest#sha256:}" >> "$GITHUB_OUTPUT"
 
   registry:
