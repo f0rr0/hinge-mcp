@@ -7,7 +7,7 @@ Draft replies in your own voice, learn from chats that went quiet, and figure ou
 
 [![Hinge MCP on Glama](https://glama.ai/mcp/servers/f0rr0/hinge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/f0rr0/hinge-mcp)
 
-[![Claude opens the three most recent Hinge chats](docs/media/poster.jpg)](https://f0rr0.github.io/hinge-mcp/#demo)
+[![Preview Hinge MCP opening your inbox and drafting a reply in Claude](docs/claude-demo.gif)](https://f0rr0.github.io/hinge-mcp/#demo)
 
 ## What you can do
 
