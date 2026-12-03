@@ -73,22 +73,25 @@ nav a:hover { text-decoration: underline; }
 .hero {
   --hero-cream: oklch(98% .016 85);
   --hero-gold: oklch(94% .062 85);
+  --hero-fade: clamp(4.5rem, 16svh, 10rem);
   position: relative;
   isolation: isolate;
   display: grid;
   align-items: center;
   min-block-size: 100svh;
   padding-block: clamp(6.25rem, 13svh, 9rem) clamp(5rem, 23svh, 15rem);
+  margin-block-end: var(--hero-fade);
   color: var(--hero-cream);
 }
 .hero-media {
   position: absolute;
   z-index: -1;
   inset: 0;
+  inset-block-end: calc(-1 * var(--hero-fade));
   overflow: hidden;
   pointer-events: none;
   background: var(--color-dark);
-  mask-image: linear-gradient(black 74%, transparent);
+  mask-image: linear-gradient(black calc(100% - var(--hero-fade)), transparent);
 }
 .hero-media video {
   inline-size: 100%;
