@@ -12,6 +12,7 @@ import {
 import { HingeMcpError, type Intent, type Send, type SendStore } from "./store";
 
 const headLifetime = 5 * 60_000;
+const maxPendingReads = 8;
 const sendFailure =
   "The send or its outcome could not be confirmed. Check Hinge before reconciling.";
 
@@ -65,6 +66,9 @@ export class Account {
   #client: NativeClient | undefined;
   #busy = false;
   #halted = false;
+  #closed = false;
+  #pendingReads = 0;
+  #readTail = Promise.resolve();
   #contexts = new Map<string, { key: Key; evidence: Evidence; checked: number }>();
 
   constructor(
@@ -75,22 +79,30 @@ export class Account {
   ) {}
 
   close() {
+    this.#closed = true;
     this.#client?.close();
   }
 
   reset() {
-    if (this.#busy) throw new HingeMcpError("Another account operation is still running");
+    if (this.#busy || this.#pendingReads)
+      throw new HingeMcpError("Another account operation is still running");
     this.close();
   }
 
   async #run<T>(signal: AbortSignal, operation: (client: NativeClient) => Promise<T>) {
     if (this.#busy) throw new HingeMcpError("Another account operation is still running");
     if (this.#halted) throw new HingeMcpError("This client stopped after a Hinge error");
+    if (this.#closed) throw new HingeMcpError("This Hinge connection is closed");
+    signal.throwIfAborted();
     this.#busy = true;
     try {
-      signal.throwIfAborted();
-      this.#client ??= await this.connect(signal);
-      return await operation(this.#client);
+      const client = this.#client ?? (await this.connect(signal));
+      if (this.#closed) {
+        client.close();
+        throw new HingeMcpError("This Hinge connection is closed");
+      }
+      this.#client = client;
+      return await operation(client);
     } catch (error) {
       if (error instanceof HingeMcpError) throw error;
       this.#halted = true;
@@ -105,8 +117,22 @@ export class Account {
     }
   }
 
+  async #read<T>(signal: AbortSignal, operation: (client: NativeClient) => Promise<T>) {
+    if (this.#pendingReads >= maxPendingReads)
+      throw new HingeMcpError(
+        "Too many Hinge reads are waiting. Wait for them to finish and try again.",
+      );
+    this.#pendingReads += 1;
+    const read = this.#readTail.then(() => this.#run(signal, operation));
+    const finish = () => {
+      this.#pendingReads -= 1;
+    };
+    this.#readTail = read.then(finish, finish);
+    return read;
+  }
+
   self(signal: AbortSignal) {
-    return this.#run(signal, async (client) => {
+    return this.#read(signal, async (client) => {
       const { data } = await client.read("getSelfProfile", { signal });
       if (data.userId !== this.id) throw new Error("Hinge returned a different account");
       const profile = data.profile;
@@ -121,14 +147,14 @@ export class Account {
   }
 
   filters(signal: AbortSignal) {
-    return this.#run(signal, async (client) => {
+    return this.#read(signal, async (client) => {
       const { data } = await client.read("getSelfPreferences", { signal });
       return { account_id: this.id, preferences: presentPreferences(data) };
     });
   }
 
   matches(signal: AbortSignal) {
-    return this.#run(signal, async (client) => {
+    return this.#read(signal, async (client) => {
       const { data } = await client.read("listConnections", { signal });
       return {
         account_id: this.id,
@@ -143,7 +169,7 @@ export class Account {
   }
 
   likes(signal: AbortSignal) {
-    return this.#run(signal, async (client) => {
+    return this.#read(signal, async (client) => {
       const { data } = await client.read("listLikes", { signal });
       return {
         account_id: this.id,
@@ -158,7 +184,7 @@ export class Account {
   }
 
   profile(profileId: string, signal: AbortSignal) {
-    return this.#run(signal, async (client) => {
+    return this.#read(signal, async (client) => {
       this.#distinctPeer(profileId);
       const match = await this.#match(client, profileId, signal);
       const body = { ids: [profileId], viewToken: match.viewToken };
@@ -175,7 +201,7 @@ export class Account {
   }
 
   conversations(cursor: string | undefined, signal: AbortSignal) {
-    return this.#run(signal, async (client) => {
+    return this.#read(signal, async (client) => {
       const page = await client.chat.listConversations({ cursor }, signal);
       const conversations = page.conversations.flatMap((item) => {
         const [a, b] = item.memberIds;
@@ -195,7 +221,7 @@ export class Account {
   }
 
   async context(selection: Selection, before: Cursor | undefined, signal: AbortSignal) {
-    return this.#run(signal, async (client) => {
+    return this.#read(signal, async (client) => {
       const page = await this.#page(client, selection, before, signal);
       const checked = page.checkedAt;
       const evidence = headEvidence(page.messages, page.hidden);
@@ -294,6 +320,8 @@ export class Account {
     const approvalId = previous.id;
     if (previous.attempted_at !== null || previous.status === "stale") return previous;
     const ready = store.checkReady(approvalId, this.now());
+    if (this.#pendingReads)
+      throw new HingeMcpError("Wait for the pending Hinge reads before sending");
     return this.#run(signal, async (client) => {
       signal.throwIfAborted();
       let page: { messages: Message[]; hidden: boolean; checkedAt: number };
