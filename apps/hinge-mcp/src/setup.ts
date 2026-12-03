@@ -218,7 +218,7 @@ export async function setup(args: string[], target?: string, print?: boolean, ho
   const clients = [
     {
       key: "codex",
-      label: "Codex and ChatGPT Desktop",
+      label: target === "chatgpt" ? "ChatGPT Desktop" : "Codex and ChatGPT Desktop",
       add: codex ? () => registerCodex(codex, command) : undefined,
       skillPath: join(home, ".agents", "skills", name, "SKILL.md"),
     },
@@ -239,11 +239,12 @@ export async function setup(args: string[], target?: string, print?: boolean, ho
       add: hasDesktop ? () => registerClaudeDesktop(desktop, server) : undefined,
     },
   ];
+  const key = target === "chatgpt" ? "codex" : target;
   const selected = clients.filter((client) =>
-    target === undefined ? client.add : client.key === target,
+    key === undefined ? client.add : client.key === key,
   );
-  if (!selected.length && target !== undefined)
-    throw new HingeMcpError("Choose codex, claude-code, or claude-desktop");
+  if (!selected.length && key !== undefined)
+    throw new HingeMcpError("Choose chatgpt, codex, claude-code, or claude-desktop");
   if (!selected.length) {
     console.log("No supported client detected. Copy this configuration to your local MCP client.");
     return printConfig();

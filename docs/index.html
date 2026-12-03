@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#f6f2e9">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hinge MCP | An AI dating assistant for Hinge">
-  <meta property="og:description" content="Get a second opinion on a Hinge chat. See what you could change and get help writing a reply.">
+  <meta property="og:description" content="Write replies that sound like you, learn from chats that went quiet, and turn a good conversation into plans to meet.">
   <meta property="og:url" content="https://f0rr0.github.io/hinge-mcp/">
   <meta property="og:image" content="https://f0rr0.github.io/hinge-mcp/media/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -60,7 +60,7 @@
       <div class="shell">
         <div class="hero-copy">
           <h1 id="intro">Your AI dating assistant <em>for Hinge.</em></h1>
-          <p class="lede">Get a second opinion on a Hinge chat. See what you could change or get help writing a reply.</p>
+          <p class="lede">Write replies that sound like you, learn from chats that went quiet, and turn a good conversation into plans to meet.</p>
           <div class="actions">
             <a class="button button-primary" href="#demo">Watch the demo <span aria-hidden="true">↓</span></a>
             <a class="button button-secondary" href="#setup">Set up Hinge MCP</a>
@@ -83,21 +83,21 @@
       <div class="shell section-inner">
         <h2 id="capabilities">What do you need help with?</h2>
         <div class="feature-list">
+          <article class="feature-card feature-card--review">
+            <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 7.5V12l3 2" />
+            </svg>
+            <h3>Learn from a quiet chat</h3>
+            <p>Compare a few Hinge chats to see where the conversation slowed. Get one specific suggestion to try next time.</p>
+          </article>
           <article class="feature-card feature-card--reply">
             <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M7 4h10a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-5l-5 4v-4a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" />
               <path d="M8 9h8m-8 4h5" />
             </svg>
-            <h3>Find the right words</h3>
-            <p>Write an opener based on their profile, get help with a reply, or polish a draft so it sounds like you.</p>
-          </article>
-          <article class="feature-card feature-card--review">
-            <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M5.6 16.8A8 8 0 1 0 6.4 6.3" />
-              <path d="M6.4 2.5v3.8h3.8M12 8v4l3 2" />
-            </svg>
-            <h3>Learn from a chat that went quiet</h3>
-            <p>Look back at one chat or compare a few. Get one concrete suggestion for next time.</p>
+            <h3>Draft a reply</h3>
+            <p>Write an opener based on their profile or draft a reply in your own voice.</p>
           </article>
           <article class="feature-card">
             <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -106,7 +106,7 @@
               <circle cx="12" cy="15.5" r="1.5" fill="currentColor" stroke="none" />
             </svg>
             <h3>Ask someone out</h3>
-            <p>Turn a shared interest into a date idea and draft the invite in your own words.</p>
+            <p>Pick a date idea based on a shared interest and draft the invite.</p>
           </article>
           <article class="feature-card feature-card--inbox">
             <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -114,7 +114,7 @@
               <path d="M3.5 13.5h5.75l1.25 2h3l1.25-2h5.75" />
             </svg>
             <h3>Review your Hinge inbox</h3>
-            <p>See your likes and matches, then draft replies for the chats you choose.</p>
+            <p>See your likes and matches in one place. Choose a few conversations to catch up on and draft replies in one pass.</p>
           </article>
         </div>
       </div>
@@ -141,9 +141,9 @@
           <summary>View setup prompt</summary>
           <textarea id="setup-prompt" aria-label="Agent setup prompt" rows="12" readonly spellcheck="false">Set up Hinge MCP for my app using https://github.com/f0rr0/hinge-mcp#install-and-connect. Ask which app I use if it is unclear. Use my local terminal if available, or give me the steps to run on my computer.
 
-- For Claude Desktop on macOS, point me to https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb. I’ll open it with Claude Desktop and select Install.
-- For terminal setup on macOS or Linux, use Node.js 22.13 or later and npm. Run `npm install -g 'hinge-mcp@>1.1.0'` and then the setup command for my client. If npm finds no matching version, tell me the Node.js release is pending.
-  - For Codex, including Codex in the ChatGPT desktop app, run `hinge-mcp setup codex`.
+- For Claude Desktop, check that the extension supports my system, then point me to https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb. I’ll open it with Claude Desktop and select Install.
+- For terminal setup, check platform support in the README and use Node.js 22.13 or later. Run `npm install -g 'hinge-mcp@>1.1.0'` and then the setup command for my client. If npm finds no matching version, tell me the Node.js release is pending.
+  - For ChatGPT Desktop, run `hinge-mcp setup chatgpt` and have me start a local chat after restarting the app.
   - For Claude Code, run `hinge-mcp setup claude-code`.
   - For other local clients, run `hinge-mcp setup --print` and use the printed command and arguments.
 
@@ -152,33 +152,34 @@ For terminal setup, verify that the Hinge entry launches Node.js. If it uses Bun
       </div>
       <div class="setup-options">
         <article class="setup-option">
-          <h3>Claude Desktop</h3>
-          <p class="setup-platform">macOS</p>
+          <h3><img src="./media/claude.png" alt="" width="30" height="30">Claude Desktop</h3>
           <ol>
             <li><a href="https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb">Download the Hinge extension</a>.</li>
             <li>Open it with Claude Desktop and select <strong>Install</strong>.</li>
           </ol>
         </article>
         <article class="setup-option">
-          <h3>Codex and ChatGPT Desktop</h3>
-          <p class="setup-platform">macOS or Linux · Hinge MCP newer than v1.1.0</p>
+          <h3><img src="./media/chatgpt.png" alt="" width="30" height="30">ChatGPT Desktop</h3>
           <ol>
             <li><a href="https://nodejs.org/en/download">Install Node.js 22.13 or later</a>.</li>
-            <li>
-              <div class="setup-command-heading">
-                <span>Run this in your terminal.</span>
-                <button class="button button-secondary copy-button command-copy" type="button" data-copy-target="setup-command" aria-label="Copy terminal command" hidden>
-                  <span class="copy-label" aria-hidden="true">Copy</span>
+            <li>Run this in your terminal.
+              <div class="setup-command">
+                <pre id="setup-command" tabindex="-1"><code>npm install -g 'hinge-mcp@&gt;1.1.0' &amp;&amp; hinge-mcp setup chatgpt</code></pre>
+                <button class="copy-button command-copy" type="button" data-copy-target="setup-command" aria-label="Copy terminal command" title="Copy command" hidden>
+                  <span class="copy-label" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <rect x="5.25" y="5.25" width="8.25" height="8.25" rx="1.5" />
+                      <path d="M10.75 5.25V4A1.5 1.5 0 0 0 9.25 2.5H4A1.5 1.5 0 0 0 2.5 4v5.25a1.5 1.5 0 0 0 1.5 1.5h1.25" />
+                    </svg>
+                  </span>
                   <span class="copy-feedback" aria-hidden="true">
                     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8 3 3 7-7" pathLength="1" /></svg>
-                    Copied
                   </span>
                 </button>
                 <span class="copy-status" role="status"></span>
               </div>
-              <pre id="setup-command" tabindex="-1"><code>npm install -g 'hinge-mcp@&gt;1.1.0' &amp;&amp; hinge-mcp setup codex</code></pre>
             </li>
-            <li>Restart your client. In ChatGPT Desktop, open <strong>Codex</strong>.</li>
+            <li>Restart ChatGPT Desktop and start a local chat.</li>
           </ol>
         </article>
       </div>
@@ -186,7 +187,6 @@ For terminal setup, verify that the Hinge entry launches Node.js. If it uses Bun
         <h3>Sign in to Hinge</h3>
         <p>Start a new chat, type <q>Sign in to Hinge</q>, and follow the prompts.</p>
       </div>
-      <a class="setup-help" href="https://github.com/f0rr0/hinge-mcp#npm-install-on-macos-or-linux">See setup for Claude Code and other clients <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="shell section-inner faq" aria-labelledby="faq-title">
