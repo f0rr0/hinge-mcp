@@ -73,7 +73,7 @@ nav a:hover { text-decoration: underline; }
 .hero {
   --hero-cream: oklch(98% .016 85);
   --hero-gold: oklch(94% .062 85);
-  --hero-fade: clamp(4.5rem, 16svh, 10rem);
+  --hero-fade: clamp(2rem, 7svh, 4rem);
   position: relative;
   isolation: isolate;
   display: grid;
