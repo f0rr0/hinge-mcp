@@ -3,16 +3,17 @@
 An AI dating assistant that connects to your Hinge inbox.
 Draft replies in your own voice, learn from chats that went quiet, and figure out how to ask someone out.
 
-[Website](https://f0rr0.github.io/hinge-mcp/) · [Watch the demo](https://f0rr0.github.io/hinge-mcp/#demo) · [Set up Hinge MCP](#install-and-connect)
+[Website](https://f0rr0.github.io/hinge-mcp/) · [Watch the Claude demo](https://f0rr0.github.io/hinge-mcp/#demo) · [Set up Hinge MCP](#install-and-connect)
 
 [![Hinge MCP on Glama](https://glama.ai/mcp/servers/f0rr0/hinge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/f0rr0/hinge-mcp)
 
-[![The Hinge MCP homepage with a wheat-field background](.github/hinge-mcp-homepage.jpg)](https://f0rr0.github.io/hinge-mcp/)
+[![Claude opens the three most recent Hinge chats](docs/media/poster.jpg)](https://f0rr0.github.io/hinge-mcp/#demo)
 
 ## What you can do
 
 - **Learn from a quiet chat.** “Compare these three Hinge chats. Where did the conversation slow down, and what can I try next time?”
 - **Draft a reply.** “Write an opener based on their profile that sounds like me.”
+- **Improve your profile.** “What’s one edit that would make this prompt easier to reply to?”
 - **Ask someone out.** “Suggest a first date based on something we both brought up, then draft the invite.”
 - **Review your Hinge inbox.** “Show my incoming likes and matches. Pull up the chats I pick and draft replies for me to review.”
 

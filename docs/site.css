@@ -344,7 +344,7 @@ code { font-size: .92em; }
 .watch h1 { max-inline-size: 18ch; font-size: var(--text-heading); }
 .watch .lede { max-inline-size: 62ch; margin-block: var(--space-md) var(--space-lg); }
 :is(.watch,.demo) video { inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; background: var(--color-dark); border-radius: var(--radius-sm); }
-.watch figcaption { margin-block-start: var(--space-xs); color: var(--color-muted); font-size: var(--text-label); }
+:is(.watch,.demo) figcaption { margin-block-start: var(--space-xs); color: var(--color-muted); font-size: var(--text-label); }
 .transcript { max-inline-size: 65ch; margin-block-start: var(--space-2xl); }
 .transcript p { margin-block-start: var(--space-sm); }
 
