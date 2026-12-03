@@ -1,26 +1,41 @@
 import { expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { isAbsolute, join } from "node:path";
+import { dirname, isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { strFromU8, unzipSync } from "fflate";
-import skill from "../skills/hinge-mcp/SKILL.md" with { type: "text" };
-import { exportSkill, registerClaudeDesktop } from "../src/setup";
+import { exportSkills, registerClaudeDesktop } from "../src/setup";
 
 const entry = fileURLToPath(new URL("../src/cli.ts", import.meta.url));
 const setupModule = new URL("../src/setup.ts", import.meta.url).href;
+const skillNames = [
+  "hinge-mcp",
+  "hinge-safe-use",
+  "write-like-me",
+  "hinge-reply",
+  "hinge-profile-coach",
+];
+const sourceSkill = (name: string) =>
+  readFileSync(new URL(`../skills/${name}/SKILL.md`, import.meta.url), "utf8");
 
-test("Claude Desktop skill export contains the packaged skill and nothing else", async () => {
+test("Claude Desktop plugin exports all Hinge skills alongside the license", async () => {
   const directory = mkdtempSync(join(tmpdir(), "hinge-setup-skill-"));
-  const archive = join(directory, "hinge-mcp-skill.zip");
+  const archive = join(directory, "hinge-mcp-skills.zip");
   try {
-    await exportSkill(archive);
+    await exportSkills(archive);
     const files = unzipSync(readFileSync(archive));
-    expect(Object.keys(files).filter((path) => !path.endsWith("/"))).toEqual([
-      "hinge-mcp/SKILL.md",
-    ]);
-    const contents = files["hinge-mcp/SKILL.md"];
-    expect(contents && strFromU8(contents)).toBe(skill);
+    const manifest = files[".claude-plugin/plugin.json"];
+    expect(manifest && JSON.parse(strFromU8(manifest)).name).toBe("hinge-mcp-skills");
+    for (const name of skillNames) {
+      const file = files[`skills/${name}/SKILL.md`];
+      expect(file && strFromU8(file)).toBe(sourceSkill(name));
+    }
+    for (const path of ["LICENSE", "NOTICE", "licenses/LICENSE-APACHE", "licenses/LICENSE-MIT"]) {
+      const file = files[path];
+      expect(file && strFromU8(file)).toBe(
+        readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8"),
+      );
+    }
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
@@ -52,7 +67,7 @@ test("Claude Desktop setup merges settings and preserves existing and invalid fi
   }
 });
 
-test("setup registers local CLIs and installs their skill without replacing existing files", async () => {
+test("setup adds missing skills to local CLIs and preserves customized skills", async () => {
   const directory = mkdtempSync(join(tmpdir(), "hinge-setup-cli-"));
   const codexArgs = join(directory, "codex-args");
   const claudeArgs = join(directory, "claude-args");
@@ -115,6 +130,9 @@ printf '%s\\n' "$@" > "$HINGE_SETUP_CLAUDE_ARGS"
         claudeConfig,
       ],
     ] as const) {
+      const skillPath = join(skillRoot, "skills", "hinge-mcp", "SKILL.md");
+      mkdirSync(dirname(skillPath), { recursive: true });
+      writeFileSync(skillPath, "Existing skill");
       expect(await run(name)).toContain("Added to");
       const registered = readFileSync(file, "utf8");
       const args = registered.trimEnd().split("\n");
@@ -122,14 +140,16 @@ printf '%s\\n' "$@" > "$HINGE_SETUP_CLAUDE_ARGS"
       expect(isAbsolute(args[expected.length] ?? "")).toBe(true);
       expect(args).toContain(entry);
       expect(args.slice(-2)).toEqual(["--session", session]);
-      const skillPath = join(skillRoot, "skills", "hinge-mcp", "SKILL.md");
-      expect(readFileSync(skillPath, "utf8")).toBe(skill);
-      writeFileSync(skillPath, "Existing skill");
+      for (const skill of skillNames.slice(1)) {
+        expect(readFileSync(join(skillRoot, "skills", skill, "SKILL.md"), "utf8")).toBe(
+          sourceSkill(skill),
+        );
+      }
       const second = await run(name === "codex" ? "chatgpt" : name);
       expect(second).toContain(
         `Already configured in ${name === "codex" ? "ChatGPT Desktop" : "Claude Code"}.`,
       );
-      expect(second).toContain("Hinge skill already present");
+      expect(second).toContain("Hinge skills already present");
       expect(readFileSync(skillPath, "utf8")).toBe("Existing skill");
       expect(readFileSync(file, "utf8")).toBe(registered);
     }

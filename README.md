@@ -24,6 +24,8 @@ Paste the setup prompt into an agent with access to your local terminal to insta
 
 Open the extension with Claude Desktop and select **Install**. It works on Apple Silicon and Intel Macs. [Download the Claude Desktop extension](https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb)
 
+To add the skills, upload `hinge-mcp-skills.zip` in **Customize → Plugins**. [Get the skills from the release](https://github.com/f0rr0/hinge-mcp/releases/latest)
+
 ### npm install on macOS or Linux
 
 Install Node.js 22.13 or later, then install Hinge MCP. [Download Node.js](https://nodejs.org/en/download)
@@ -32,7 +34,7 @@ Install Node.js 22.13 or later, then install Hinge MCP. [Download Node.js](https
 npm install -g hinge-mcp
 ```
 
-Run the setup command for your client to register the server and install the Hinge skill.
+Run the setup command for your client to register Hinge MCP and install Write Like Me, Hinge Safe Use, Hinge Reply, and Hinge Profile Coach.
 
 | Client | Setup command |
 | --- | --- |
@@ -46,7 +48,7 @@ Restart your client after setup. In ChatGPT Desktop, start a local chat.
 <summary>Other clients and upgrades</summary>
 
 - For other local MCP clients, run `hinge-mcp setup --print` to get the command and arguments.
-- For Claude Desktop via npm, run `hinge-mcp setup claude-desktop` and upload the skill ZIP it prints under **Plugins → Add → Upload plugin**.
+- For Claude Desktop via npm, run `hinge-mcp setup claude-desktop` and upload the ZIP it prints in **Customize → Plugins**.
 - If your existing Hinge MCP entry launches Bun, replace it with the configuration from `hinge-mcp setup --print`. Pass any custom Hinge options from the old entry to that command.
 
 </details>

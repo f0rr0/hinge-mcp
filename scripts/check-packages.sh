@@ -94,5 +94,4 @@ for package in hinge-sdk hinge-mcp; do
 done
 cmp "$root/packages/hinge-sdk/openapi/hinge.openapi.json" \
   "node_modules/hinge-sdk/dist/openapi/hinge.openapi.json"
-cmp "$root/apps/hinge-mcp/skills/hinge-mcp/SKILL.md" \
-  "node_modules/hinge-mcp/skills/hinge-mcp/SKILL.md"
+diff -r "$root/apps/hinge-mcp/skills" "node_modules/hinge-mcp/skills"

@@ -13,6 +13,10 @@ repeat the number or codes. `hinge-mcp login` is available for terminal sign-in.
 
 ## Read and reply
 
+- Use [Hinge safe use](../hinge-safe-use/SKILL.md) for the native eligibility
+  and approval checks. Use [Hinge reply](../hinge-reply/SKILL.md) for
+  messages and [Hinge profile coach](../hinge-profile-coach/SKILL.md) for
+  profile review. Both use [Write Like Me](../write-like-me/SKILL.md) for wording.
 - For an opener, use `list_matches` and `get_profile` for the selected match.
   Check the chat with `get_conversation_context` by profile ID. A hidden
   match can still be active. If there is no chat, draft from the profile.
