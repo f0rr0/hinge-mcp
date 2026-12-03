@@ -1,18 +1,34 @@
-const setupCopy = document.querySelector(".setup-copy");
-const setupDetails = document.querySelector(".setup-prompt");
-const setupPrompt = setupDetails.querySelector("textarea");
-const setupStatus = document.querySelector(".setup-copy-status");
+for (const button of document.querySelectorAll("[data-copy-target]")) {
+  const target = document.getElementById(button.dataset.copyTarget);
+  const status = button.nextElementSibling;
+  let reset;
 
-setupCopy.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(setupPrompt.value);
-    setupStatus.textContent = "Copied. Paste it into your agent.";
-  } catch {
-    setupDetails.open = true;
-    setupPrompt.focus();
-    setupPrompt.select();
-    setupStatus.textContent = "Copy the selected text and paste it into your agent.";
-  }
-});
+  button.addEventListener("click", async () => {
+    const isPrompt = target instanceof HTMLTextAreaElement;
+    const text = isPrompt ? target.value : target.textContent;
 
-setupCopy.hidden = false;
+    try {
+      await navigator.clipboard.writeText(text.trim());
+    } catch {
+      clearTimeout(reset);
+      button.removeAttribute("data-copied");
+      const disclosure = target.closest("details");
+      if (disclosure) disclosure.open = true;
+      target.focus();
+      if (isPrompt) target.select();
+      else document.getSelection()?.selectAllChildren(target);
+      status.textContent = "Text selected. Use your copy shortcut.";
+      return;
+    }
+
+    clearTimeout(reset);
+    button.setAttribute("data-copied", "");
+    status.textContent = "Copied to clipboard.";
+    reset = setTimeout(() => {
+      button.removeAttribute("data-copied");
+      status.textContent = "";
+    }, 2000);
+  });
+
+  button.hidden = false;
+}

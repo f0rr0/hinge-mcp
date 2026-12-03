@@ -128,11 +128,18 @@
             <h3>Install with your agent</h3>
             <p>Paste the setup prompt into an agent with access to your local terminal.</p>
           </div>
-          <button class="button button-primary setup-copy" type="button" hidden>Copy setup prompt</button>
+          <button class="button button-primary copy-button setup-copy" type="button" data-copy-target="setup-prompt" aria-label="Copy setup prompt" hidden>
+            <span class="copy-label" aria-hidden="true">Copy setup prompt</span>
+            <span class="copy-feedback" aria-hidden="true">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8 3 3 7-7" pathLength="1" /></svg>
+              Copied
+            </span>
+          </button>
+          <span class="copy-status" role="status"></span>
         </div>
         <details class="setup-prompt">
           <summary>View setup prompt</summary>
-          <textarea aria-label="Agent setup prompt" rows="12" readonly spellcheck="false">Set up Hinge MCP for my app using https://github.com/f0rr0/hinge-mcp#install-and-connect. Ask which app I use if it is unclear. Use my local terminal if available, or give me the steps to run on my computer.
+          <textarea id="setup-prompt" aria-label="Agent setup prompt" rows="12" readonly spellcheck="false">Set up Hinge MCP for my app using https://github.com/f0rr0/hinge-mcp#install-and-connect. Ask which app I use if it is unclear. Use my local terminal if available, or give me the steps to run on my computer.
 
 - For Claude Desktop on macOS, point me to https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb. I’ll open it with Claude Desktop and select Install.
 - For terminal setup on macOS or Linux, use Node.js 22.13 or later and npm. Run `npm install -g 'hinge-mcp@>1.1.0'` and then the setup command for my client. If npm finds no matching version, tell me the Node.js release is pending.
@@ -142,7 +149,6 @@
 
 For terminal setup, verify that the Hinge entry launches Node.js. If it uses Bun, update only the Hinge entry using `hinge-mcp setup --print` with its existing Hinge options. Tell me how to reload my client and let me sign in myself.</textarea>
         </details>
-        <p class="setup-copy-status" role="status"></p>
       </div>
       <div class="setup-options">
         <article class="setup-option">
@@ -158,8 +164,19 @@ For terminal setup, verify that the Hinge entry launches Node.js. If it uses Bun
           <p class="setup-platform">macOS or Linux · Hinge MCP newer than v1.1.0</p>
           <ol>
             <li><a href="https://nodejs.org/en/download">Install Node.js 22.13 or later</a>.</li>
-            <li>Run this in your terminal.
-              <pre><code>npm install -g 'hinge-mcp@&gt;1.1.0' &amp;&amp; hinge-mcp setup codex</code></pre>
+            <li>
+              <div class="setup-command-heading">
+                <span>Run this in your terminal.</span>
+                <button class="button button-secondary copy-button command-copy" type="button" data-copy-target="setup-command" aria-label="Copy terminal command" hidden>
+                  <span class="copy-label" aria-hidden="true">Copy</span>
+                  <span class="copy-feedback" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8 3 3 7-7" pathLength="1" /></svg>
+                    Copied
+                  </span>
+                </button>
+                <span class="copy-status" role="status"></span>
+              </div>
+              <pre id="setup-command" tabindex="-1"><code>npm install -g 'hinge-mcp@&gt;1.1.0' &amp;&amp; hinge-mcp setup codex</code></pre>
             </li>
             <li>Restart your client. In ChatGPT Desktop, open <strong>Codex</strong>.</li>
           </ol>
