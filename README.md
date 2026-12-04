@@ -7,15 +7,16 @@ Draft replies in your own voice, learn from chats that went quiet, and figure ou
 
 [![Hinge MCP on Glama](https://glama.ai/mcp/servers/f0rr0/hinge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/f0rr0/hinge-mcp)
 
-[![Preview Hinge MCP opening your inbox and drafting a reply in Claude](docs/claude-demo.gif)](https://f0rr0.github.io/hinge-mcp/#demo)
+[![Watch Hinge MCP open your Hinge inbox and use Discover in Claude](https://raw.githubusercontent.com/f0rr0/hinge-mcp/main/docs/claude-demo.gif)](https://f0rr0.github.io/hinge-mcp/#demo)
 
 ## What you can do
 
 - **Learn from a quiet chat.** “Compare these three Hinge chats. Where did the conversation slow down, and what can I try next time?”
 - **Draft a reply.** “Write an opener based on their profile that sounds like me.”
-- **Improve your profile.** “What’s one edit that would make this prompt easier to reply to?”
+- **Improve your profile.** “Help me rewrite this text prompt, then save the version I pick.”
 - **Ask someone out.** “Suggest a first date based on something we both brought up, then draft the invite.”
 - **Review your Hinge inbox.** “Show my incoming likes and matches. Pull up the chats I pick and draft replies for me to review.”
+- **Like a photo in Discover.** “Show me the current Discover profile and its first photo.”
 
 ## Install and connect
 

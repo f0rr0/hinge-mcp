@@ -1,43 +1,41 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:01.650
-This is Hinge MCP.
+00:00:00.100 --> 00:00:02.320
+I sign in to Hinge right in Claude.
 
-00:00:02.110 --> 00:00:03.920
-It brings your Hinge inbox into Claude.
+00:00:02.640 --> 00:00:05.800
+Then I ask,
+“Show me my active Hinge chats.”
 
-00:00:04.420 --> 00:00:05.440
-I ask, what’s new?
+00:00:06.240 --> 00:00:08.510
+I pick one and drop in
+a WhatsApp export
 
-00:00:05.670 --> 00:00:07.810
-Then pick the match who said, “Well helloo.”
+00:00:08.510 --> 00:00:10.880
+to get a reply that sounds like me.
 
-00:00:08.320 --> 00:00:10.990
-Claude reads the chat and uses a detail from their profile
+00:00:11.280 --> 00:00:13.010
+If a chat’s gone quiet,
 
-00:00:10.990 --> 00:00:12.180
-to draft a reply.
+00:00:13.010 --> 00:00:15.660
+I ask where it stalled
+and what I could say next.
 
-00:00:12.560 --> 00:00:13.920
-To make it sound more like me,
+00:00:16.140 --> 00:00:18.800
+When I like the draft,
+I tell Claude to send it.
 
-00:00:13.920 --> 00:00:15.770
-I add a WhatsApp chat export.
+00:00:19.100 --> 00:00:21.880
+I can tweak a prompt on my profile
+and save it.
 
-00:00:16.200 --> 00:00:17.650
-Write Like Me looks at the texts I wrote
+00:00:21.880 --> 00:00:24.920
+For a new match, I ask how
+to break the ice.
 
-00:00:17.650 --> 00:00:19.180
-and takes another pass.
+00:00:25.380 --> 00:00:28.160
+And in Discover, I can
+Like a photo right there.
 
-00:00:21.050 --> 00:00:24.240
-I can edit the reply, then tell Claude exactly what to send.
-
-00:00:25.330 --> 00:00:28.890
-For my own profile, I ask Profile Coach to tighten one answer.
-
-00:00:28.890 --> 00:00:32.380
-It keeps the joke and gives someone an easy way to start a conversation.
-
-00:00:32.780 --> 00:00:34.480
+00:00:28.160 --> 00:00:30.340
 Hinge MCP is on GitHub.
