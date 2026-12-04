@@ -818,7 +818,10 @@ export interface paths {
             readonly cookie?: never;
         };
         readonly get?: never;
-        /** Save the native profile answer list */
+        /**
+         * Save the native profile answer list
+         * @description Submit the complete answer list. Keep every unchanged answer and its original position.
+         */
         readonly put: operations["updateAnswers"];
         readonly post?: never;
         readonly delete?: never;
@@ -5172,12 +5175,14 @@ export interface operations {
             };
         };
         readonly responses: {
-            /** @description Success. No response schema is defined. */
+            /** @description Read the current profile after saving to verify the change. */
             readonly "2XX": {
                 headers: {
                     readonly [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    readonly "application/json": unknown;
+                };
             };
         };
     };
@@ -8085,7 +8090,7 @@ export interface operations {
                             readonly id: number;
                             readonly origin: string;
                             readonly permission: string;
-                            readonly preview: null;
+                            readonly preview: Record<string, never> | null;
                             readonly subjects: readonly ({
                                 readonly enhancements: null;
                                 readonly pairing: null | ({

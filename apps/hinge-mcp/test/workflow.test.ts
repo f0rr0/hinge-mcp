@@ -47,6 +47,8 @@ function fixture() {
     });
     return {
       read: native.read.bind(native),
+      write: native.write.bind(native),
+      snapshot: native.snapshot.bind(native),
       close: () => native.close(),
       chat: {
         listConversations: native.chat.listConversations.bind(native.chat),

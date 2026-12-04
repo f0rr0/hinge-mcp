@@ -95,7 +95,8 @@ export const contentRoutes = {
     }),
   },
   "/content/v1/answers": {
-    put: nativeOperation("updateAnswers", "Save the native profile answer list", "documented", {
+    put: nativeOperation("updateAnswers", "Save the native profile answer list", "write", {
+      response: jsonSuccess({}, "Read the current profile after saving to verify the change."),
       body: list(
         input(
           {
@@ -112,7 +113,7 @@ export const contentRoutes = {
         ),
       ),
       description:
-        "Android builds this list from the complete selected local answer state. The effect of omitting existing answers is unresolved.",
+        "Submit the complete answer list. Keep every unchanged answer and its original position.",
     }),
   },
   "/content/v1/date_idea": {

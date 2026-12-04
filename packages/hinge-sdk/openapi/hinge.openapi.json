@@ -5422,6 +5422,7 @@
         ],
         "operationId": "updateAnswers",
         "summary": "Save the native profile answer list",
+        "description": "Submit the complete answer list. Keep every unchanged answer and its original position.",
         "security": [
           {
             "bearerAuth": []
@@ -5487,10 +5488,15 @@
         },
         "responses": {
           "2XX": {
-            "description": "Success. No response schema is defined."
+            "description": "Read the current profile after saving to verify the change.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
           }
         },
-        "x-hinge-sdk": "documented"
+        "x-hinge-sdk": "write"
       }
     },
     "/content/v1/date_idea": {
@@ -11944,7 +11950,10 @@
                             "type": "string"
                           },
                           "preview": {
-                            "type": "null"
+                            "type": [
+                              "object",
+                              "null"
+                            ]
                           },
                           "subjects": {
                             "type": "array",
