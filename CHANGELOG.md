@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v2.1.0...npm-v2.2.0) (2026-12-04)
+
+
+### Features
+
+* edit profile prompts and like Discover photos ([f0ad6b4](https://github.com/f0rr0/hinge-mcp/commit/f0ad6b412f567b51d28ef395db19966ec3fcea51))
+
 ## [2.1.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v2.0.0...npm-v2.1.0) (2026-12-03)
 
 
