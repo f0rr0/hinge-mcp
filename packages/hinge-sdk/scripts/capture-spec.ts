@@ -211,6 +211,9 @@ function requestShape(path: string, method: string, samples: unknown[]): Schema 
 
 function responseShape(path: string, method: string, samples: unknown[]): Schema {
   const schema = shape(samples);
+  if (path === "/rec/v2" && schema.properties?.feeds?.items?.properties?.preview) {
+    schema.properties.feeds.items.properties.preview = { type: ["object", "null"] };
+  }
   if (path === "/connection/v2" || path === "/connection/subject/{subjectId}") {
     const connection = path === "/connection/v2" ? schema.properties?.connections?.items : schema;
     const video = connection?.properties?.sentContent?.items?.properties?.video;

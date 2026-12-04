@@ -39,8 +39,8 @@ export function feed(subjectId: string, ratingToken = "ticket") {
       {
         id: 1,
         origin: "compatibles",
-        permission: "enabled",
-        preview: null,
+        permission: "feeds_standard",
+        preview: { subjects: [], permission: "feeds_standard" },
         viewToken: "view",
         subjects: [{ subjectId, ratingToken, recId: "rec", pairing: null, enhancements: null }],
       },

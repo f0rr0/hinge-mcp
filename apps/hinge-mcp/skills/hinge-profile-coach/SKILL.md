@@ -8,7 +8,7 @@ description: Review the user's own Hinge profile, improve prompt answers in thei
 
 ## Work from what a match can see
 
-Use the exact prompt questions and answers, screenshots of the profile as displayed, or the numbered photos the user shares. `get_self_profile` can help check basic details and whether the account is paused. Prompt text and visual judgments need the user's shared material. If only part of the profile is available, give a useful review of that part and ask for the missing view only when it would change the recommendation.
+Use `list_profile_prompts` for the current answers. Use profile screenshots for the exact prompt questions and the numbered photos the user shares for visual feedback. `get_self_profile` can help check basic details and whether the account is paused. If only part of the profile is available, give a useful review of that part and ask for the missing view only when it would change the recommendation.
 
 Use [Hinge safe use](../hinge-safe-use/SKILL.md) for account reads and [Write Like Me](../write-like-me/SKILL.md) before suggesting wording. Keep the user's stated dating goals, preferences, and privacy choices intact.
 
@@ -31,7 +31,7 @@ Start with the lead photo and the first prompt someone can see. Say what those c
 
 ## Give an edit the user can make
 
-Start with the main thing to keep and the highest-impact change. For a whole-profile review, include the suggested lead and order if enough photos were shared, and quote only the prompt answers worth rewriting. When the user asks about few matches, distinguish the profile's visible presentation from reach or account activity. Treat the recommendation as an editorial judgment, with match outcomes dependent on more than the materials reviewed. The user applies profile changes in Hinge.
+Start with the main thing to keep and the highest-impact change. For a whole-profile review, include the suggested lead and order if enough photos were shared, and quote only the prompt answers worth rewriting. When the user asks about few matches, distinguish the profile's visible presentation from reach or account activity. Treat the recommendation as an editorial judgment, with match outcomes dependent on more than the materials reviewed. If the user asks to apply the exact rewrite, use `update_profile_prompt` with the current prompt ID and answer.
 
 For example, if a user shares two hiking photos, one with a clear solo crop and one with the user small in a group, use the solo photo first if it is the clearest lead. Keep the group photo later only if it adds something beyond the hike. If the answer “I’m into cooking” can use the user's own detail about making lemon pasta on Sundays, “lemon pasta on Sundays” gives a match a recognizable thing to ask about.
 

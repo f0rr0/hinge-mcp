@@ -21,6 +21,7 @@ export const routes = {
   postConsentUserGet: {"path":"/consent/user/get","method":"POST","access":"read"},
   getConsentUserMessage: {"path":"/consent/user/message","method":"GET","access":"read"},
   evaluateAnswer: {"path":"/content/v1/answer/evaluate","method":"POST","access":"read"},
+  updateAnswers: {"path":"/content/v1/answers","method":"PUT","access":"write"},
   saveDateIdeas: {"path":"/content/v1/date_idea","method":"POST","access":"write"},
   putContentV1Photos: {"path":"/content/v1/photos","method":"PUT","access":"write"},
   createPromptPoll: {"path":"/content/v1/prompt_poll","method":"POST","access":"write"},

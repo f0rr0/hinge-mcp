@@ -1,7 +1,7 @@
 ---
 
 name: hinge-safe-use
-description: Check native Hinge eligibility and handle account data safely when using Hinge MCP to read likes, matches, profiles or chats, or send a requested message.
+description: Check native Hinge eligibility and handle account data safely when using Hinge MCP to read likes, matches, profiles or chats, or apply a requested change.
 ---
 
 # Hinge safe use
@@ -18,6 +18,8 @@ Use the actions that the native Hinge app currently makes available to this acco
 ## Send only an eligible, requested message
 
 Use `send_message` only when the user explicitly requests the exact text for the exact match. Send the approved text and any selected quote using a fresh context. A changed chat calls for a new review of the draft. Unsupported actions belong in Hinge. Keep this workflow on the supported tools and honor native limits even if another route could perform the write.
+
+Use `get_discover_profile` to read the current Discover card and `view_discover_photo` to inspect a selected photo. Use `send_photo_like` for the exact profile, photo, and optional comment the user requested. Use `update_profile_prompt` for the exact replacement the user asks to apply.
 
 ## Handle native warnings and uncertain results
 

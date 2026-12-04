@@ -8,6 +8,8 @@ import {
   presentMessage,
   presentPreferences,
   presentProfile,
+  type ResponseData,
+  readMedia,
 } from "hinge-sdk";
 import { HingeMcpError, type Intent, type Send, type SendStore } from "./store";
 
@@ -23,7 +25,7 @@ class UnavailableConversation extends HingeMcpError {
   }
 }
 
-type NativeClient = Pick<HingeClient, "read" | "close"> & {
+type NativeClient = Pick<HingeClient, "read" | "write" | "snapshot" | "close"> & {
   chat: Pick<
     HingeClient["chat"],
     "findConversation" | "listConversations" | "listMessages" | "sendText"
@@ -36,6 +38,15 @@ type Selection = {
 };
 type Cursor = { timestamp: string; message_id: string };
 type Evidence = ReturnType<typeof headEvidence>;
+type DiscoverPhoto = ResponseData<"getPublicProfileContent">[number]["content"]["photos"][number];
+type DiscoverCard = {
+  profileId: string;
+  origin: ResponseData<"getRecommendations">["feeds"][number]["origin"];
+  ratingToken: string;
+  hasPairing: boolean;
+  photos: readonly DiscoverPhoto[];
+  checked: number;
+};
 
 function headEvidence(messages: Message[], hidden: boolean) {
   const head = conversationHead(messages);
@@ -70,6 +81,7 @@ export class Account {
   #pendingReads = 0;
   #readTail = Promise.resolve();
   #contexts = new Map<string, { key: Key; evidence: Evidence; checked: number }>();
+  #discover: DiscoverCard | undefined;
 
   constructor(
     readonly id: string,
@@ -147,6 +159,191 @@ export class Account {
         height_cm: profile.height,
         paused: data.paused,
       };
+    });
+  }
+
+  prompts(signal: AbortSignal) {
+    return this.#read(signal, async (client) => {
+      const { data } = await client.read("getSelfContent", { signal });
+      return {
+        account_id: this.id,
+        prompts: data.content.answers.map((answer) => ({
+          prompt_id: answer.contentId,
+          question_id: answer.questionId,
+          position: answer.position,
+          answer: answer.response,
+          type: answer.type,
+        })),
+      };
+    });
+  }
+
+  updatePrompt(promptId: string, current: string, replacement: string, signal: AbortSignal) {
+    return this.#run(signal, async (client) => {
+      const { data } = await client.read("getSelfContent", { signal });
+      const { answers } = data.content;
+      const selected = answers.filter((answer) => answer.contentId === promptId);
+      const [prompt] = selected;
+      if (selected.length !== 1 || prompt?.response !== current)
+        throw new HingeMcpError("This prompt changed. Read the current answers before editing.");
+      if (
+        answers.some(
+          ({ position, questionId, type }) =>
+            !Number.isSafeInteger(position) ||
+            position < 0 ||
+            !questionId.trim() ||
+            type !== "text",
+        ) ||
+        new Set(answers.map(({ position }) => position)).size !== answers.length
+      ) {
+        throw new HingeMcpError("Edit this profile in Hinge to preserve all its existing answers.");
+      }
+      if (current === replacement)
+        return { status: "already_current", prompt_id: promptId, answer: replacement };
+      const body = answers.map(({ contentId, position, questionId, response }) => ({
+        position,
+        questionId,
+        textAnswer: { response: contentId === promptId ? replacement : response },
+      }));
+      try {
+        await client.write("updateAnswers", { confirm: true, body, signal });
+        const { data: saved } = await client.read("getSelfContent", { signal });
+        const updated = saved.content.answers;
+        const savedPrompt = updated.find((answer) => answer.position === prompt.position);
+        if (
+          !savedPrompt ||
+          updated.length !== body.length ||
+          body.some(
+            ({ position, questionId, textAnswer }) =>
+              !updated.some(
+                (answer) =>
+                  answer.position === position &&
+                  answer.questionId === questionId &&
+                  answer.type === "text" &&
+                  answer.response === textAnswer.response,
+              ),
+          )
+        )
+          throw new Error("Hinge returned a different profile answer list");
+        return { status: "updated", prompt_id: savedPrompt.contentId, answer: replacement };
+      } catch (error) {
+        if (error instanceof HingeHttpError && error.response.status < 500) throw error;
+        this.#close(connectionHalted);
+        throw new HingeMcpError(
+          "The profile edit could not be confirmed. Check your profile in Hinge before trying again.",
+        );
+      }
+    });
+  }
+
+  discover(signal: AbortSignal) {
+    return this.#read(signal, async (client) => {
+      this.#discover = undefined;
+      const { data } = await client.read("getRecommendations", {
+        body: { playerId: this.id, filterCircleMembers: false, activeToday: false, newHere: false },
+        signal,
+      });
+      const feed = data.feeds.find(
+        (item) => item.origin === "compatibles" && item.permission === "feeds_standard",
+      );
+      const subject = feed?.subjects[0];
+      if (!feed || !subject) return { account_id: this.id, profile: null, photos: [] };
+      this.#distinctPeer(subject.subjectId);
+      const body = { ids: [subject.subjectId], viewToken: feed.viewToken };
+      const { data: contents } = await client.read("getPublicProfileContent", { body, signal });
+      const [profileContent] = contents;
+      if (contents.length !== 1 || profileContent?.userId !== subject.subjectId)
+        throw new Error("Hinge returned different Discover profile content");
+      const photos = profileContent.content.photos.filter((photo) => !photo.videoUrl);
+      const { data: profiles } = await client.read("getPublicProfiles", { body, signal });
+      const [profile] = profiles;
+      if (profiles.length !== 1 || profile?.userId !== subject.subjectId)
+        throw new Error("Hinge returned a different Discover profile");
+      this.#discover = {
+        profileId: profile.userId,
+        origin: feed.origin,
+        ratingToken: subject.ratingToken,
+        hasPairing: Boolean(subject.pairing),
+        photos,
+        checked: this.now(),
+      };
+      return {
+        account_id: this.id,
+        profile: presentProfile(profile, profileContent),
+        photos: photos.map(({ contentId, caption }) => ({ photo_id: contentId, caption })),
+      };
+    });
+  }
+
+  #discoverPhoto(profileId: string, photoId: string) {
+    const card = this.#discover;
+    const photo = card?.photos.find((item) => item.contentId === photoId);
+    if (card?.profileId !== profileId || this.now() - card.checked > headLifetime || !photo)
+      throw new HingeMcpError("Read the current Discover profile and choose one of its photos.");
+    return { card, photo };
+  }
+
+  viewPhoto(profileId: string, photoId: string, signal: AbortSignal) {
+    const { photo } = this.#discoverPhoto(profileId, photoId);
+    return readMedia(photo.url, { signal });
+  }
+
+  likePhoto(profileId: string, photoId: string, comment: string | undefined, signal: AbortSignal) {
+    return this.#run(signal, async (client) => {
+      const { card, photo } = this.#discoverPhoto(profileId, photoId);
+      this.#discover = undefined;
+      const { data: limit } = await client.read("getLikeLimit", { signal });
+      if (limit.likesLeft !== -1 && (!Number.isSafeInteger(limit.likesLeft) || limit.likesLeft < 1))
+        throw new HingeMcpError("Hinge reports no standard Likes available.");
+      const { boundingBox, cdnId, contentId, selfieVerified, url, caption, promptId } = photo;
+      const review =
+        comment === undefined
+          ? undefined
+          : (
+              await client.read("reviewMessageText", {
+                body: { receiverId: profileId, text: comment },
+                signal,
+              })
+            ).data;
+      if (review && (review.isHarmful !== false || !review.hcmRunId))
+        throw new HingeMcpError("Hinge did not clear the selected comment.");
+      try {
+        await client.write("rateOrSkipUser", {
+          confirm: true,
+          signal,
+          body: {
+            subjectId: profileId,
+            origin: card.origin,
+            rating: comment === undefined ? "like" : "note",
+            initiatedWith: "standard",
+            ratingId: randomUUID().toUpperCase(),
+            ratingToken: card.ratingToken,
+            sessionId: client.snapshot().device.sessionId,
+            hasPairing: card.hasPairing,
+            created: new Date(this.now()).toISOString(),
+            ...(review && { hcmRunId: review.hcmRunId }),
+            content: {
+              photo: {
+                boundingBox,
+                cdnId,
+                contentId,
+                selfieVerified,
+                url,
+                caption,
+                ...(promptId !== undefined && { promptId }),
+              },
+              ...(comment !== undefined && { comment }),
+            },
+          },
+        });
+        return { status: "accepted", profile_id: profileId, photo_id: photoId };
+      } catch (error) {
+        if (error instanceof HingeHttpError && error.response.status < 500) throw error;
+        this.#close(connectionHalted);
+        throw new HingeMcpError(
+          "Hinge did not confirm the Like. Check the app before trying again.",
+        );
+      }
     });
   }
 
