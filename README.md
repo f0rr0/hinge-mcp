@@ -7,7 +7,7 @@ Draft replies in your own voice, learn from chats that went quiet, and figure ou
 
 [![Hinge MCP on Glama](https://glama.ai/mcp/servers/f0rr0/hinge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/f0rr0/hinge-mcp)
 
-[![Watch Hinge MCP open your Hinge inbox and use Discover in Claude](docs/claude-demo.gif)](https://f0rr0.github.io/hinge-mcp/#demo)
+[![Watch Hinge MCP open your Hinge inbox and use Discover in Claude](https://raw.githubusercontent.com/f0rr0/hinge-mcp/main/docs/claude-demo.gif)](https://f0rr0.github.io/hinge-mcp/#demo)
 
 ## What you can do
 
