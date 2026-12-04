@@ -25,7 +25,7 @@ jobs:
         with:
           persist-credentials: false
       - run: bash scripts/build-docs.sh "${{ runner.temp }}/site"
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/site
 
