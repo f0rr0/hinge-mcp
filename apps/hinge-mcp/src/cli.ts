@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { randomBytes } from "node:crypto";
 import { homedir } from "node:os";
 import { isAbsolute, join } from "node:path";
@@ -7,8 +7,9 @@ import { Writable } from "node:stream";
 import { parseArgs } from "node:util";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { type GrpcPort, HingeClient } from "hinge-sdk";
+import { engines } from "../package.json";
 import { Account } from "./account";
-import { createLogin, readLocalSession, signIn } from "./login";
+import { createLogin, phoneNumberHelp, readLocalSession, signIn, smsCodeHelp } from "./login";
 import { createServer } from "./server";
 import { setup } from "./setup";
 import { HingeMcpError, id, report, type Send, SendStore, sendId } from "./store";
@@ -55,12 +56,17 @@ async function login(path: string, expectedAccount: string | undefined) {
     }
   };
   try {
-    const phone = (await terminal.question("Hinge phone number with country code: ")).trim();
+    const phone = (await terminal.question(`${phoneNumberHelp}\nHinge phone number: `)).trim();
     await signIn(
       path,
       expectedAccount,
       phone,
-      () => readVerificationCode("Hinge SMS code: "),
+      async () => {
+        console.log(`${smsCodeHelp} Press Enter without a code to cancel.`);
+        const code = await readVerificationCode("Hinge SMS code: ");
+        if (!code.trim()) throw new HingeMcpError("No SMS code entered.");
+        return code;
+      },
       (email) => readVerificationCode(`Hinge email code for ${email}: `),
     );
     console.log("Signed in to Hinge. You can now start hinge-mcp.");
@@ -103,6 +109,11 @@ async function confirmReconciliation(account: string, row: Send) {
 }
 
 async function main() {
+  if (!process.versions.bun || !Bun.semver.satisfies(Bun.version, engines.bun)) {
+    throw new HingeMcpError(
+      "Hinge MCP requires Bun 1.4.4 or later. Run hinge-mcp setup again if your client uses Node.js.",
+    );
+  }
   const { values, positionals } = parseArgs({
     args: process.argv.slice(2),
     allowPositionals: true,

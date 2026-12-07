@@ -179,7 +179,7 @@ export class HingeClient {
     return validateSession({ ...this.#session, cookies });
   }
 
-  /** Request one SMS and, if requested by Hinge, prompt for device email verification. */
+  /** Request one SMS and handle any device email challenge. SMS delivery status is unknown. */
   async signInWithSms(
     phoneNumber: string,
     readCode: () => Promise<string>,
@@ -188,7 +188,7 @@ export class HingeClient {
     if (this.#signingIn) throw new Error("SMS sign-in is already in progress");
     if (this.#session.auth) throw new Error("Start SMS sign-in with a signed-out session");
     if (!/^\+[1-9]\d{1,14}$/.test(phoneNumber))
-      throw new Error("Enter the phone number with its country code, such as +15555550123");
+      throw new Error("Use + and the country code followed by digits only, such as +12025550123");
 
     const { deviceId, installId } = this.#session.device;
     this.#signingIn = true;

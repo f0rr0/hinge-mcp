@@ -1,3 +1,4 @@
+import type { Database } from "bun:sqlite";
 import { randomUUID } from "node:crypto";
 import { closeSync, lstatSync, mkdirSync, openSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -86,30 +87,10 @@ function isRunning(pid: number) {
   }
 }
 
-type SqlParameter = string | number;
-type JournalDatabase = {
-  close(): void;
-  exec(sql: string): void;
-  prepare(sql: string): {
-    get(...parameters: SqlParameter[]): unknown;
-    run(...parameters: SqlParameter[]): unknown;
-  };
-};
-
 const require = createRequire(import.meta.url);
 
-function openJournal(path: string): JournalDatabase {
-  if (process.versions.bun) {
-    const { Database } = require("bun:sqlite") as typeof import("bun:sqlite");
-    return new Database(path, { strict: true });
-  }
-  const sqlite = process.getBuiltinModule?.("node:sqlite");
-  if (!sqlite) throw new HingeMcpError("Use Node.js 22.13 or later to open the send journal");
-  return new sqlite.DatabaseSync(path);
-}
-
 export class SendStore {
-  #db: JournalDatabase;
+  #db: Database;
 
   constructor(directory: string, account: string) {
     if (!isAbsolute(directory)) throw new HingeMcpError("Use an absolute state directory");
@@ -134,7 +115,8 @@ export class SendStore {
     ) {
       throw new HingeMcpError("The send journal must be a private regular file");
     }
-    this.#db = openJournal(path);
+    const { Database } = require("bun:sqlite") as typeof import("bun:sqlite");
+    this.#db = new Database(path, { strict: true });
     try {
       this.#db.exec("PRAGMA busy_timeout = 1000; PRAGMA synchronous = FULL;");
       this.#immediate(() => {

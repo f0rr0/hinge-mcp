@@ -214,14 +214,12 @@ async function findCodex(appDirs: string[]) {
 }
 
 export async function setup(args: string[], target?: string, print?: boolean, home = homedir()) {
-  const bun = Boolean(process.versions.bun);
   const entry = import.meta.url.endsWith(".ts")
     ? new URL("./cli.ts", import.meta.url)
     : import.meta.url;
-  const runtimeArgs =
-    bun && Bun.main.startsWith("/$bunfs/")
-      ? []
-      : [...(bun ? ["--no-env-file"] : []), fileURLToPath(entry)];
+  const runtimeArgs = Bun.main.startsWith("/$bunfs/")
+    ? []
+    : ["--no-env-file", fileURLToPath(entry)];
   const server = {
     command: process.execPath,
     args: [...runtimeArgs, ...args],

@@ -30,7 +30,7 @@
     "license": "https://github.com/f0rr0/hinge-mcp/blob/main/LICENSE",
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": "macOS, Linux",
-    "softwareRequirements": "Compatible local MCP client. npm installation requires Node.js 22.13 or later.",
+    "softwareRequirements": "Compatible local MCP client. Terminal setup requires Bun 1.4.4 or later.",
     "isAccessibleForFree": true,
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     "sameAs": ["https://github.com/f0rr0/hinge-mcp", "https://www.npmjs.com/package/hinge-mcp"]
@@ -150,12 +150,12 @@
           <textarea id="setup-prompt" aria-label="Agent setup prompt" rows="12" readonly spellcheck="false">Set up Hinge MCP for my app using https://github.com/f0rr0/hinge-mcp#install-and-connect. Ask which app I use if it is unclear. Use my local terminal if available, or give me the steps to run on my computer.
 
 - For Claude Desktop, check that the extension supports my system, then point me to https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb. I’ll open it with Claude Desktop and select Install.
-- For terminal setup, check platform support in the README and use Node.js 22.13 or later. Run `npm install -g 'hinge-mcp@>1.1.0'` and then the setup command for my client. If npm finds no matching version, tell me the Node.js release is pending.
+- For terminal setup, check platform support in the README and install Bun 1.4.4 or later. Run `bun add -g hinge-mcp` and then the setup command for my client. If Hinge MCP is already installed globally with npm, upgrade that installation with `npm install -g hinge-mcp`.
   - For ChatGPT Desktop, run `hinge-mcp setup chatgpt` and have me start a local chat after restarting the app.
   - For Claude Code, run `hinge-mcp setup claude-code`.
   - For other local clients, run `hinge-mcp setup --print` and use the printed command and arguments.
 
-For terminal setup, verify that the Hinge entry launches Node.js. If it uses Bun, update only the Hinge entry using `hinge-mcp setup --print` with its existing Hinge options. Tell me how to reload my client and let me sign in myself.</textarea>
+For terminal setup, verify that the Hinge entry launches Bun. If it uses Node.js, rerun setup for my client with the existing Hinge options. Tell me how to reload my client and let me sign in myself.</textarea>
         </details>
       </div>
       <div class="setup-options">
@@ -169,10 +169,10 @@ For terminal setup, verify that the Hinge entry launches Node.js. If it uses Bun
         <article class="setup-option">
           <h3><img src="./media/chatgpt.png" alt="" width="30" height="30">ChatGPT Desktop</h3>
           <ol>
-            <li><a href="https://nodejs.org/en/download">Install Node.js 22.13 or later</a>.</li>
+            <li><a href="https://bun.com/docs/installation">Install Bun 1.4.4 or later</a>.</li>
             <li>Run this in your terminal.
               <div class="setup-command">
-                <pre id="setup-command" tabindex="-1"><code>npm install -g 'hinge-mcp@&gt;1.1.0' &amp;&amp; hinge-mcp setup chatgpt</code></pre>
+                <pre id="setup-command" tabindex="-1"><code>bun add -g hinge-mcp &amp;&amp; hinge-mcp setup chatgpt</code></pre>
                 <button class="copy-button command-copy" type="button" data-copy-target="setup-command" aria-label="Copy terminal command" title="Copy command" hidden>
                   <span class="copy-label" aria-hidden="true">
                     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
