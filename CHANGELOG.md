@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.0.1](https://github.com/f0rr0/hinge-mcp/compare/npm-v3.0.0...npm-v3.0.1) (2026-12-07)
+
+### Documentation
+
+* Use Bun throughout the installation instructions.
+
 ## [3.0.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v2.2.0...npm-v3.0.0) (2026-12-07)
 
 
