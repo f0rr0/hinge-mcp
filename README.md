@@ -71,7 +71,7 @@ terminal commands.
 
 ## TypeScript SDK
 
-`hinge-sdk` is the TypeScript client. Use Bun for SMS sign-in. Authenticated SDK calls also run on Node.js 22+.
+Install the TypeScript SDK with Bun.
 
 ```sh
 bun add hinge-sdk
