@@ -28,7 +28,9 @@ Open the extension with Claude Desktop and select **Install**. It bundles Bun fo
 
 To add the skills, upload `hinge-mcp-skills.zip` in **Customize → Plugins**. [Get the skills from the release](https://github.com/f0rr0/hinge-mcp/releases/latest)
 
-### npm install on macOS or Linux
+<a id="npm-install-on-macos-or-linux"></a>
+
+### Terminal setup
 
 Install Bun 1.4.4 or later, then install Hinge MCP. [Install Bun](https://bun.com/docs/installation)
 
@@ -50,8 +52,8 @@ Restart your client after setup. In ChatGPT Desktop, start a local chat.
 <summary>Other clients and upgrades</summary>
 
 - For other local MCP clients, run `hinge-mcp setup --print` to get the command and arguments.
-- For Claude Desktop via npm, run `hinge-mcp setup claude-desktop` and upload the ZIP it prints in **Customize → Plugins**.
-- If you installed Hinge MCP globally with npm, upgrade that installation with `npm install -g hinge-mcp`. Rerun setup for your client with the same custom Hinge options to switch its launcher to Bun.
+- For manual Claude Desktop setup, run `hinge-mcp setup claude-desktop` and upload the ZIP it prints in **Customize → Plugins**.
+- After upgrading with Bun, rerun setup for your client with the same custom Hinge options.
 
 </details>
 

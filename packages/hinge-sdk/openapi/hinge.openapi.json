@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Hinge SDK API reference",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "description": "Native routes and schemas for the unofficial TypeScript package hinge-sdk. The x-hinge-sdk field identifies callable SDK reads and writes. Operations marked documented are for reference. SDK writes require confirmation.\n\n[Install and use hinge-sdk](https://github.com/f0rr0/hinge-mcp#typescript-sdk)",
     "license": {
       "name": "PolyForm Shield 1.0.0",

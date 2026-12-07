@@ -150,12 +150,12 @@
           <textarea id="setup-prompt" aria-label="Agent setup prompt" rows="12" readonly spellcheck="false">Set up Hinge MCP for my app using https://github.com/f0rr0/hinge-mcp#install-and-connect. Ask which app I use if it is unclear. Use my local terminal if available, or give me the steps to run on my computer.
 
 - For Claude Desktop, check that the extension supports my system, then point me to https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb. I’ll open it with Claude Desktop and select Install.
-- For terminal setup, check platform support in the README and install Bun 1.4.4 or later. Run `bun add -g hinge-mcp` and then the setup command for my client. If Hinge MCP is already installed globally with npm, upgrade that installation with `npm install -g hinge-mcp`.
+- For terminal setup, check platform support in the README and install Bun 1.4.4 or later. Run `bun add -g hinge-mcp` and then the setup command for my client.
   - For ChatGPT Desktop, run `hinge-mcp setup chatgpt` and have me start a local chat after restarting the app.
   - For Claude Code, run `hinge-mcp setup claude-code`.
   - For other local clients, run `hinge-mcp setup --print` and use the printed command and arguments.
 
-For terminal setup, verify that the Hinge entry launches Bun. If it uses Node.js, rerun setup for my client with the existing Hinge options. Tell me how to reload my client and let me sign in myself.</textarea>
+For terminal setup, verify that the Hinge entry launches Bun. Preserve my existing Hinge options when updating the entry. Tell me how to reload my client and let me sign in myself.</textarea>
         </details>
       </div>
       <div class="setup-options">
