@@ -7,9 +7,18 @@ consumer="$(mktemp -d)"
 trap 'rm -rf -- "$consumer"' EXIT
 
 cd -- "$consumer"
-printf '{"private":true,"type":"module"}\n' > package.json
-bun add --ignore-scripts \
-  --registry=https://registry.npmjs.org -- "$artifacts/hinge-sdk.tgz" "$artifacts/hinge-mcp.tgz"
+# Resolve the MCP's SDK dependency from the same unpublished release.
+HINGE_PACKAGE_ARTIFACTS="$artifacts" bun --no-env-file - <<'PREPARE_CONSUMER'
+const sdk = `file:${process.env.HINGE_PACKAGE_ARTIFACTS}/hinge-sdk.tgz`;
+const mcp = `file:${process.env.HINGE_PACKAGE_ARTIFACTS}/hinge-mcp.tgz`;
+await Bun.write("package.json", JSON.stringify({
+  private: true,
+  type: "module",
+  dependencies: { "hinge-sdk": sdk, "hinge-mcp": mcp },
+  overrides: { "hinge-sdk": sdk },
+}));
+PREPARE_CONSUMER
+bun install --ignore-scripts --registry=https://registry.npmjs.org
 
 # Upgrading the package must keep earlier Bun-based registrations runnable.
 bun --no-env-file ./node_modules/hinge-mcp/src/cli.ts --help >/dev/null
