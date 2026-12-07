@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v2.2.0...npm-v3.0.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* **mcp:** Terminal installs of Hinge MCP require Bun 1.4.4 or later. After upgrading, rerun setup for your client. The Claude Desktop extension includes Bun.
+
+### Bug Fixes
+
+* **mcp:** require Bun at runtime ([12f16a5](https://github.com/f0rr0/hinge-mcp/commit/12f16a59ae480d3cf2f5635385f576a5daa88f14)), closes [#59](https://github.com/f0rr0/hinge-mcp/issues/59)
+
 ## [2.2.0](https://github.com/f0rr0/hinge-mcp/compare/npm-v2.1.0...npm-v2.2.0) (2026-12-04)
 
 
