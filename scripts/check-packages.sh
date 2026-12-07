@@ -8,18 +8,18 @@ trap 'rm -rf -- "$consumer"' EXIT
 
 cd -- "$consumer"
 printf '{"private":true,"type":"module"}\n' > package.json
-npm install --ignore-scripts --no-audit --no-fund --no-package-lock \
+bun add --ignore-scripts \
   --registry=https://registry.npmjs.org -- "$artifacts/hinge-sdk.tgz" "$artifacts/hinge-mcp.tgz"
 
 # Upgrading the package must keep earlier Bun-based registrations runnable.
 bun --no-env-file ./node_modules/hinge-mcp/src/cli.ts --help >/dev/null
 
-node --input-type=module - <<'CHECK_PACKAGES'
+bun --no-env-file - <<'CHECK_PACKAGES'
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, realpathSync, symlinkSync } from "node:fs";
 import { resolve } from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import { Database } from "bun:sqlite";
 import { HingeClient, newSession } from "hinge-sdk";
 import contract from "hinge-sdk/openapi.json" with { type: "json" };
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -27,9 +27,9 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 
 assert.equal(contract.openapi, "3.1.0");
 
-mkdirSync("node-only");
-symlinkSync(process.execPath, "node-only/node");
-const env = { ...process.env, PATH: resolve("node-only") };
+mkdirSync("bun-only");
+symlinkSync(process.execPath, "bun-only/bun");
+const env = { ...process.env, PATH: resolve("bun-only") };
 const cli = resolve("node_modules/.bin/hinge-mcp");
 assert.match(execFileSync(cli, ["--help"], { env, encoding: "utf8" }), /Usage:/);
 
@@ -54,7 +54,8 @@ const { mcpServers } = JSON.parse(execFileSync(cli, [
   "setup", "--print", "--account", "fixture", "--session", resolve("missing-session.json"),
 ], { env, encoding: "utf8" }));
 assert.equal(realpathSync(mcpServers["hinge-mcp"].command), realpathSync(process.execPath));
-assert.equal(realpathSync(mcpServers["hinge-mcp"].args[0]), realpathSync(cli));
+assert.equal(mcpServers["hinge-mcp"].args[0], "--no-env-file");
+assert.equal(realpathSync(mcpServers["hinge-mcp"].args[1]), realpathSync(cli));
 const transport = new StdioClientTransport({
   ...mcpServers["hinge-mcp"],
   env,
@@ -79,7 +80,7 @@ const reconcile = spawnSync(cli, [
 ], { env, encoding: "utf8" });
 assert.equal(reconcile.status, 1);
 assert.match(reconcile.stderr, /Unknown send ID/);
-const journal = new DatabaseSync(resolve("journal/hinge-ts-mcp.sqlite"), { readOnly: true });
+const journal = new Database(resolve("journal/hinge-ts-mcp.sqlite"), { readonly: true });
 try {
   assert.equal(journal.prepare("SELECT id FROM account").get().id, "fixture");
 } finally {

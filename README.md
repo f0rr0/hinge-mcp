@@ -24,16 +24,16 @@ Paste the setup prompt into an agent with access to your local terminal to insta
 
 ### Claude Desktop on macOS
 
-Open the extension with Claude Desktop and select **Install**. It works on Apple Silicon and Intel Macs. [Download the Claude Desktop extension](https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb)
+Open the extension with Claude Desktop and select **Install**. It bundles Bun for Apple Silicon and Intel Macs. [Download the Claude Desktop extension](https://github.com/f0rr0/hinge-mcp/releases/latest/download/hinge-mcp.mcpb)
 
 To add the skills, upload `hinge-mcp-skills.zip` in **Customize → Plugins**. [Get the skills from the release](https://github.com/f0rr0/hinge-mcp/releases/latest)
 
 ### npm install on macOS or Linux
 
-Install Node.js 22.13 or later, then install Hinge MCP. [Download Node.js](https://nodejs.org/en/download)
+Install Bun 1.4.4 or later, then install Hinge MCP. [Install Bun](https://bun.com/docs/installation)
 
 ```sh
-npm install -g hinge-mcp
+bun add -g hinge-mcp
 ```
 
 Run the setup command for your client to register Hinge MCP and install Write Like Me, Natural Writing, Hinge Safe Use, Hinge Reply, and Hinge Profile Coach.
@@ -51,7 +51,7 @@ Restart your client after setup. In ChatGPT Desktop, start a local chat.
 
 - For other local MCP clients, run `hinge-mcp setup --print` to get the command and arguments.
 - For Claude Desktop via npm, run `hinge-mcp setup claude-desktop` and upload the ZIP it prints in **Customize → Plugins**.
-- If your existing Hinge MCP entry launches Bun, replace it with the configuration from `hinge-mcp setup --print`. Pass any custom Hinge options from the old entry to that command.
+- If you installed Hinge MCP globally with npm, upgrade that installation with `npm install -g hinge-mcp`. Rerun setup for your client with the same custom Hinge options to switch its launcher to Bun.
 
 </details>
 
@@ -71,10 +71,10 @@ terminal commands.
 
 ## TypeScript SDK
 
-`hinge-sdk` is the supported TypeScript client and runs on Node.js 22+ and Bun.
+`hinge-sdk` is the TypeScript client. Use Bun for SMS sign-in. Authenticated SDK calls also run on Node.js 22+.
 
 ```sh
-npm install hinge-sdk
+bun add hinge-sdk
 ```
 
 Use the private session saved by Hinge MCP sign-in, or call `signInWithSms`

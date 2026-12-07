@@ -4,6 +4,12 @@ import { dirname } from "node:path";
 import { HingeClient, HingeHttpError, loadSession, newSession, saveSession } from "hinge-sdk";
 import { HingeMcpError, id } from "./store";
 
+export const phoneNumberHelp =
+  "Enter the number linked to your Hinge account. Start with + and its country code, then the rest of the number without spaces or punctuation, like +12025550123 or +447700900123.";
+
+export const smsCodeHelp =
+  "Hinge accepted the SMS request. Delivery status is unknown. If the code does not arrive, check the phone number and country code, then try signing in from the Hinge app.";
+
 export async function readLocalSession(path: string) {
   try {
     return await loadSession(path);
@@ -85,9 +91,9 @@ export async function signIn(
   }
 }
 
-export type LoginStep = "phone" | "sms_code" | "email_code";
-type CodeStep = Exclude<LoginStep, "phone">;
-type LoginResult = { status: CodeStep | "signed_in" };
+type CodeStep = "sms_code" | "email_code";
+export type LoginStep = "phone" | CodeStep | "cancel";
+type LoginResult = { status: CodeStep | "signed_in" | "cancelled"; message?: string };
 type LoginFlow = {
   controller: AbortController;
   timer: ReturnType<typeof setTimeout>;
@@ -97,14 +103,12 @@ type LoginFlow = {
 
 export function createLogin(path: string, account?: string) {
   let active: LoginFlow | undefined;
-  const close = () => {
+  const close = (message = "Sign-in expired. Start again if you still want to sign in.") => {
     if (!active) return;
     const flow = active;
     active = undefined;
     clearTimeout(flow.timer);
-    flow.controller.abort(
-      new HingeMcpError("Sign-in expired. Start again if you still want to sign in."),
-    );
+    flow.controller.abort(new HingeMcpError(message));
   };
   const readCode = (flow: LoginFlow, step: CodeStep) =>
     new Promise<string>((resolve, reject) => {
@@ -122,16 +126,22 @@ export function createLogin(path: string, account?: string) {
           resolve(value);
         },
       };
-      flow.response.resolve({ status: step });
+      flow.response.resolve(
+        step === "sms_code" ? { status: step, message: smsCodeHelp } : { status: step },
+      );
     });
   return {
-    async submit(step: LoginStep, input: string): Promise<LoginResult> {
+    async submit(step: LoginStep, input = ""): Promise<LoginResult> {
+      if (step === "cancel") {
+        if (!active?.prompt) throw new HingeMcpError("There is no code prompt to cancel.");
+        close("Sign-in cancelled.");
+        return { status: "cancelled" };
+      }
       const value = input.trim();
       if (step === "phone") {
         if (active)
-          throw new HingeMcpError("Sign-in is already in progress. Use the code Hinge sent.");
-        if (!/^\+[1-9]\d{1,14}$/.test(value))
-          throw new HingeMcpError("Use a phone number with its country code.");
+          throw new HingeMcpError("Enter the code for the current sign-in or cancel the attempt.");
+        if (!/^\+[1-9]\d{1,14}$/.test(value)) throw new HingeMcpError(phoneNumberHelp);
         const flow: LoginFlow = {
           controller: new AbortController(),
           timer: setTimeout(close, 10 * 60_000).unref(),

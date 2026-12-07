@@ -3,7 +3,7 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import * as z from "zod";
 import { version } from "../package.json";
 import type { Account } from "./account";
-import type { createLogin } from "./login";
+import { type createLogin, phoneNumberHelp } from "./login";
 import { bubbles, HingeMcpError, id, report, sendId } from "./store";
 
 const passive = {
@@ -125,11 +125,10 @@ export function createServer(
   server.registerTool(
     "sign_in",
     {
-      description:
-        "Sign in to Hinge. Start with the phone number including its country code, then submit the SMS code or email code when requested. Use only values the user provided for Hinge sign-in.",
+      description: `Sign in to Hinge. Give the user this guidance when asking for their number. ${phoneNumberHelp} Ask the user for the country code if it is missing. Then submit each requested code using only values the user provides. While waiting for a code, use cancel without a value to end the attempt.`,
       inputSchema: {
-        step: z.enum(["phone", "sms_code", "email_code"]),
-        value: z.string().max(32),
+        step: z.enum(["phone", "sms_code", "email_code", "cancel"]),
+        value: z.string().max(32).optional(),
       },
       annotations: { ...externalWrite, destructiveHint: false, idempotentHint: false },
     },

@@ -14,7 +14,7 @@
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "hinge-mcp",
       "version": "2.2.0",
-      "runtimeHint": "npx",
+      "runtimeHint": "bunx",
       "transport": {
         "type": "stdio"
       }

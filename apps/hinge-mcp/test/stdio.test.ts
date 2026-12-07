@@ -58,6 +58,7 @@ test("stdio exposes reply tools by default and binds the account before native r
 });
 
 test("a signed-out MCP completes the SMS and email challenges in the same client", async () => {
+  const phone = "+447700900123";
   const directory = mkdtempSync(join(tmpdir(), "hinge-ts-login-"));
   const path = join(directory, "missing-session.json");
   const preload = join(directory, "auth.mjs");
@@ -73,13 +74,15 @@ test("a signed-out MCP completes the SMS and email challenges in the same client
     ["educations", "ethnicities", "relationshipTypeIds", "religions", "sexualOrientations"]
       .map((name) => [name, visible([])]),
   );
-  globalThis.fetch = async (url) => {
+  globalThis.fetch = async (url, init) => {
     switch (new URL(url).pathname) {
       case "/login/config": return Response.json({
         auth: { signIn: { methods: [{ name: "sms", detail: "v2" }] }, signUp: { methods: [] } },
         treatments: [],
       });
-      case "/auth/sms/v2/initiate": return new Response(null, { status: 200 });
+      case "/auth/sms/v2/initiate":
+        if (JSON.parse(init.body).phoneNumber !== "${phone}") throw new Error("Wrong phone number");
+        return new Response(null, { status: 200 });
       case "/identity/install": return Response.json({}, { status: 201 });
       case "/auth/sms/v2": return Response.json({ caseId: "case", email: "test@example.test" }, { status: 412 });
       case "/auth/device/validate": return Response.json(${JSON.stringify(session.auth)});
@@ -92,7 +95,7 @@ test("a signed-out MCP completes the SMS and email challenges in the same client
           height: 170, hometown: visible(""), jobTitle: visible(""), languagesSpoken: null,
           location: { adminArea1Long: "", adminArea1Short: "", adminArea2: "", countryShort: "US",
             latitude: 0, longitude: 0, metroArea: "", metroAreaV2: "", name: "" },
-          marijuana: null, matchNote: "", pets: null, phone: "+15555550123", pronouns: null,
+          marijuana: null, matchNote: "", pets: null, phone: "${phone}", pronouns: null,
           relationshipTypesText: null, selfieVerified: false, works: visible(""), zodiac: null,
         },
       });
@@ -109,15 +112,31 @@ test("a signed-out MCP completes the SMS and email challenges in the same client
         stderr: "pipe",
       }),
     );
-    const login = (step: string, value: string) =>
+    const login = (step: string, value?: string) =>
       client.callTool({ name: "sign_in", arguments: { step, value } });
     const read = await client.callTool({ name: "get_self_profile", arguments: {} });
     expect(read.structuredContent).toEqual({ error: "Use the sign_in tool to sign in to Hinge" });
     expect((await login("email_code", "123456")).isError).toBe(true);
-    expect((await login("phone", "+15555550123")).structuredContent).toEqual({
+    for (const invalid of ["7700900123", "+44 7700 900123"]) {
+      const result = await login("phone", invalid);
+      expect(result.isError).toBe(true);
+      expect(result.structuredContent).toEqual({
+        error: expect.stringContaining("Start with + and its country code"),
+      });
+    }
+    expect(existsSync(path)).toBe(false);
+    expect((await login("phone", phone)).structuredContent).toEqual({
+      status: "sms_code",
+      message: expect.stringContaining("Delivery status is unknown."),
+    });
+    expect((await login("phone", phone)).isError).toBe(true);
+    expect((await login("cancel")).structuredContent).toEqual({ status: "cancelled" });
+    expect((await login("cancel")).isError).toBe(true);
+    expect((await login("sms_code", "123456")).isError).toBe(true);
+    expect((await loadSession(path)).auth).toBeNull();
+    expect((await login("phone", phone)).structuredContent).toMatchObject({
       status: "sms_code",
     });
-    expect((await login("phone", "+15555550123")).isError).toBe(true);
     expect((await login("sms_code", "123456")).structuredContent).toEqual({ status: "email_code" });
     const completed = await login("email_code", "789012");
     expect(completed.structuredContent).toEqual({ status: "signed_in" });
@@ -170,9 +189,9 @@ test("login hides both codes and stops when device email verification is refused
       terminal: {
         data(terminal, chunk) {
           output += decoder.decode(chunk, { stream: true });
-          if (prompt === 0 && output.includes("Hinge phone number with country code:")) {
+          if (prompt === 0 && output.includes("Hinge phone number:")) {
             prompt = 1;
-            terminal.write("+15555550123\r");
+            terminal.write("+12025550123\r");
           }
           if (prompt === 1 && output.includes("Hinge SMS code:")) {
             prompt = 2;
@@ -189,6 +208,8 @@ test("login hides both codes and stops when device email verification is refused
   try {
     expect(await child.exited).toBe(1);
     expect(prompt).toBe(3);
+    expect(output).toContain("Start with + and its country code");
+    expect(output).toContain("Delivery status is unknown.");
     expect(output).toContain("Hinge stopped sign-in (HTTP 412)");
     expect(output).not.toMatch(/764821|449073|dummy\.private|fixture-challenge-id/);
     expect((await loadSession(sessionPath)).auth).toBeNull();
