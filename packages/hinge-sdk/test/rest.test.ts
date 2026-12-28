@@ -221,6 +221,42 @@ test("a cancelled or ineligible write does not dispatch; unknown outcome stops s
   expect(attempts).toBe(1);
 });
 
+test("login accepts sparse methods and auth metadata but still requires explicit SMS v2", async () => {
+  for (const enabled of [false, true]) {
+    const requests: string[] = [];
+    const client = new HingeClient({
+      session: newSession(),
+      fetch: async (url) => {
+        const path = new URL(String(url)).pathname;
+        requests.push(path);
+        if (path === "/login/config")
+          return Response.json({
+            auth: {
+              signIn: {
+                methods: [{ name: "other" }, { name: "sms", detail: enabled ? "v2" : null }],
+              },
+            },
+          });
+        if (path === "/auth/sms/v2/initiate") return new Response(null);
+        if (path === "/identity/install") return Response.json({}, { status: 201 });
+        return Response.json({ ...session.auth, migratedUser: null });
+      },
+    });
+    try {
+      const attempt = client.signInWithSms("+12025550123", async () => "123456");
+      if (enabled) {
+        await attempt;
+        expect(client.snapshot().auth).toEqual(session.auth);
+      } else {
+        await expect(attempt).rejects.toThrow("SMS v2");
+        expect(requests).toEqual(["/login/config"]);
+      }
+    } finally {
+      client.close();
+    }
+  }
+});
+
 test("SMS actions carry only the configured installation context and persist auth with cookies", async () => {
   const signedOut = { ...newSession(), pendingPhoneHash: "a".repeat(64) };
   const { device } = signedOut;

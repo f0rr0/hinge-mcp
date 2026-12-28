@@ -2148,10 +2148,16 @@
                       "type": "string"
                     },
                     "migratedUser": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     },
                     "returningUser": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     },
                     "token": {
                       "type": "string"
@@ -2160,8 +2166,6 @@
                   "required": [
                     "expires",
                     "identityId",
-                    "migratedUser",
-                    "returningUser",
                     "token"
                   ],
                   "additionalProperties": true
@@ -8716,14 +8720,16 @@
                                 "type": "object",
                                 "properties": {
                                   "detail": {
-                                    "type": "string"
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   },
                                   "name": {
                                     "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "detail",
                                   "name"
                                 ],
                                 "additionalProperties": true
@@ -8736,7 +8742,10 @@
                           "additionalProperties": true
                         },
                         "signUp": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "methods": {
                               "type": "array",
@@ -8744,14 +8753,16 @@
                                 "type": "object",
                                 "properties": {
                                   "detail": {
-                                    "type": "string"
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   },
                                   "name": {
                                     "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "detail",
                                   "name"
                                 ],
                                 "additionalProperties": true
@@ -8765,21 +8776,22 @@
                         }
                       },
                       "required": [
-                        "signIn",
-                        "signUp"
+                        "signIn"
                       ],
                       "additionalProperties": true
                     },
                     "treatments": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "string"
                       }
                     }
                   },
                   "required": [
-                    "auth",
-                    "treatments"
+                    "auth"
                   ],
                   "additionalProperties": true
                 }
