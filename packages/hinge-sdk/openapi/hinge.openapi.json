@@ -2148,10 +2148,16 @@
                       "type": "string"
                     },
                     "migratedUser": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     },
                     "returningUser": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     },
                     "token": {
                       "type": "string"
@@ -2160,8 +2166,6 @@
                   "required": [
                     "expires",
                     "identityId",
-                    "migratedUser",
-                    "returningUser",
                     "token"
                   ],
                   "additionalProperties": true
@@ -4348,30 +4352,51 @@
                       "type": "boolean"
                     },
                     "initiatedWith": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "initiatorId": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "isHidden": {
                       "type": "boolean"
                     },
                     "originatedFromPriorityLike": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     },
                     "receivedTime": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "sentContent": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "object",
                         "properties": {
                           "photo": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "boundingBox": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {
                                   "bottomRight": {
                                     "type": "object",
@@ -4406,26 +4431,38 @@
                                 "additionalProperties": true
                               },
                               "cdnId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "contentId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "url": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               }
                             },
-                            "required": [
-                              "boundingBox",
-                              "url"
-                            ],
+                            "required": [],
                             "additionalProperties": true
                           },
                           "video": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "boundingBox": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {
                                   "bottomRight": {
                                     "type": "object",
@@ -4460,28 +4497,37 @@
                                 "additionalProperties": true
                               },
                               "cdnId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "contentId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "promptId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "thumbnail": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "url": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               }
                             },
-                            "required": [
-                              "boundingBox",
-                              "cdnId",
-                              "contentId",
-                              "thumbnail",
-                              "url"
-                            ],
+                            "required": [],
                             "additionalProperties": true
                           }
                         },
@@ -4489,39 +4535,42 @@
                       }
                     },
                     "sentTime": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "showLaneButtons": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     },
                     "showLaneNudge": {
                       "type": "boolean"
                     },
                     "source": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "subjectId": {
                       "type": "string"
                     },
                     "viewToken": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     }
                   },
                   "required": [
                     "chatEnded",
                     "chatEndedByMe",
-                    "initiatedWith",
-                    "initiatorId",
                     "isHidden",
-                    "originatedFromPriorityLike",
-                    "receivedTime",
-                    "sentContent",
-                    "sentTime",
-                    "showLaneButtons",
                     "showLaneNudge",
-                    "source",
-                    "subjectId",
-                    "viewToken"
+                    "subjectId"
                   ],
                   "additionalProperties": true
                 }
@@ -4648,36 +4697,63 @@
                             "type": "boolean"
                           },
                           "initiatedWith": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "initiatorId": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "isHidden": {
                             "type": "boolean"
                           },
                           "lastReplied": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "originatedFromPriorityLike": {
-                            "type": "boolean"
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
                           },
                           "receivedTime": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "sentContent": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "object",
                               "properties": {
                                 "comment": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "photo": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "boundingBox": {
-                                      "type": "object",
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
                                       "properties": {
                                         "bottomRight": {
                                           "type": "object",
@@ -4712,46 +4788,66 @@
                                       "additionalProperties": true
                                     },
                                     "cdnId": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "contentId": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "url": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     }
                                   },
-                                  "required": [
-                                    "boundingBox",
-                                    "url"
-                                  ],
+                                  "required": [],
                                   "additionalProperties": true
                                 },
                                 "prompt": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "answer": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "contentId": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "question": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     }
                                   },
-                                  "required": [
-                                    "answer",
-                                    "contentId",
-                                    "question"
-                                  ],
+                                  "required": [],
                                   "additionalProperties": true
                                 },
                                 "video": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "boundingBox": {
-                                      "type": "object",
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
                                       "properties": {
                                         "bottomRight": {
                                           "type": "object",
@@ -4786,28 +4882,37 @@
                                       "additionalProperties": true
                                     },
                                     "cdnId": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "contentId": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "promptId": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "thumbnail": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "url": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     }
                                   },
-                                  "required": [
-                                    "boundingBox",
-                                    "cdnId",
-                                    "contentId",
-                                    "thumbnail",
-                                    "url"
-                                  ],
+                                  "required": [],
                                   "additionalProperties": true
                                 }
                               },
@@ -4815,16 +4920,25 @@
                             }
                           },
                           "sentTime": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "showLaneButtons": {
-                            "type": "boolean"
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
                           },
                           "showLaneNudge": {
                             "type": "boolean"
                           },
                           "source": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "subjectId": {
                             "type": "string"
@@ -4833,23 +4947,18 @@
                         "required": [
                           "chatEnded",
                           "chatEndedByMe",
-                          "initiatedWith",
-                          "initiatorId",
                           "isHidden",
-                          "originatedFromPriorityLike",
-                          "receivedTime",
-                          "sentContent",
-                          "sentTime",
-                          "showLaneButtons",
                           "showLaneNudge",
-                          "source",
                           "subjectId"
                         ],
                         "additionalProperties": true
                       }
                     },
                     "viewToken": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "yourTurnMatchLimit": {
                       "type": "number"
@@ -4857,7 +4966,6 @@
                   },
                   "required": [
                     "connections",
-                    "viewToken",
                     "yourTurnMatchLimit"
                   ],
                   "additionalProperties": true
@@ -6249,76 +6357,109 @@
                   "type": "object",
                   "properties": {
                     "content": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "answers": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "object",
                             "properties": {
                               "contentId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "feedback": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {
                                   "detail": {
-                                    "type": "string"
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   },
                                   "evaluation": {
-                                    "type": "string"
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   },
                                   "feedbackToken": {
-                                    "type": "string"
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   }
                                 },
-                                "required": [
-                                  "detail",
-                                  "evaluation",
-                                  "feedbackToken"
-                                ],
+                                "required": [],
                                 "additionalProperties": true
                               },
                               "position": {
-                                "type": "number"
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
                               },
                               "questionId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "response": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "transcriptionMetadata": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {},
                                 "additionalProperties": true
                               },
                               "type": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               }
                             },
-                            "required": [
-                              "contentId",
-                              "feedback",
-                              "position",
-                              "questionId",
-                              "response",
-                              "transcriptionMetadata",
-                              "type"
-                            ],
+                            "required": [],
                             "additionalProperties": true
                           }
                         },
                         "endorsements": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "object",
                             "properties": {
                               "cdnId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "cdnUrl": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "contentId": {
                                 "type": "string"
@@ -6327,13 +6468,19 @@
                                 "type": "number"
                               },
                               "createdAt": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "endorserName": {
                                 "type": "string"
                               },
                               "height": {
-                                "type": "number"
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
                               },
                               "promptId": {
                                 "type": "string"
@@ -6342,41 +6489,49 @@
                                 "type": "string"
                               },
                               "status": {
-                                "type": "number"
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
                               },
                               "transcriptionMetadata": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {},
                                 "additionalProperties": true
                               },
                               "width": {
-                                "type": "number"
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
                               }
                             },
                             "required": [
-                              "cdnId",
-                              "cdnUrl",
                               "contentId",
                               "contentType",
-                              "createdAt",
                               "endorserName",
-                              "height",
                               "promptId",
-                              "relationship",
-                              "status",
-                              "transcriptionMetadata",
-                              "width"
+                              "relationship"
                             ],
                             "additionalProperties": true
                           }
                         },
                         "photos": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "object",
                             "properties": {
                               "boundingBox": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {
                                   "bottomRight": {
                                     "type": "object",
@@ -6418,67 +6573,81 @@
                                 "additionalProperties": true
                               },
                               "caption": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "cdnId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "contentId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "height": {
-                                "type": "number"
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
                               },
                               "location": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "pHash": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "selfieVerified": {
-                                "type": "boolean"
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
                               },
                               "source": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "sourceId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "url": {
                                 "type": "string"
                               },
                               "width": {
-                                "type": "number"
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
                               }
                             },
                             "required": [
-                              "boundingBox",
-                              "caption",
-                              "cdnId",
-                              "contentId",
-                              "height",
-                              "location",
-                              "pHash",
-                              "selfieVerified",
-                              "source",
-                              "sourceId",
-                              "url",
-                              "width"
+                              "url"
                             ],
                             "additionalProperties": true
                           }
                         }
                       },
-                      "required": [
-                        "answers",
-                        "photos"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     }
                   },
-                  "required": [
-                    "content"
-                  ],
+                  "required": [],
                   "additionalProperties": true
                 }
               }
@@ -6546,99 +6715,152 @@
                     "type": "object",
                     "properties": {
                       "content": {
-                        "type": "object",
+                        "type": [
+                          "object",
+                          "null"
+                        ],
                         "properties": {
                           "answers": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "object",
                               "properties": {
                                 "cdnId": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "contentId": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "position": {
-                                  "type": "number"
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
                                 },
                                 "questionId": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "response": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "transcription": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "transcriptionMetadata": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "languageCode": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "status": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     }
                                   },
                                   "additionalProperties": true
                                 },
                                 "type": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "url": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "waveform": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 }
                               },
-                              "required": [
-                                "contentId",
-                                "position",
-                                "questionId",
-                                "transcriptionMetadata",
-                                "type"
-                              ],
+                              "required": [],
                               "additionalProperties": true
                             }
                           },
                           "dateIdea": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "contentId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "options": {
-                                "type": "array",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
                                 "items": {
                                   "type": "string"
                                 }
                               },
                               "timeOptions": {
-                                "type": "array",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
                                 "items": {
                                   "type": "string"
                                 }
                               }
                             },
-                            "required": [
-                              "contentId",
-                              "options",
-                              "timeOptions"
-                            ],
+                            "required": [],
                             "additionalProperties": true
                           },
                           "endorsements": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "object",
                               "properties": {
                                 "cdnId": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "cdnUrl": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "contentId": {
                                   "type": "string"
@@ -6650,10 +6872,16 @@
                                   "type": "string"
                                 },
                                 "lengthSeconds": {
-                                  "type": "number"
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
                                 },
                                 "position": {
-                                  "type": "number"
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
                                 },
                                 "promptId": {
                                   "type": "string"
@@ -6662,46 +6890,68 @@
                                   "type": "string"
                                 },
                                 "textContent": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "transcription": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "transcriptionMetadata": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "languageCode": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "status": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     }
                                   },
                                   "additionalProperties": true
                                 },
                                 "waveform": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 }
                               },
                               "required": [
                                 "contentId",
                                 "contentType",
                                 "endorserName",
-                                "position",
                                 "promptId",
-                                "relationship",
-                                "transcriptionMetadata"
+                                "relationship"
                               ],
                               "additionalProperties": true
                             }
                           },
                           "photos": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "object",
                               "properties": {
                                 "boundingBox": {
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "properties": {
                                     "bottomRight": {
                                       "type": "object",
@@ -6743,90 +6993,129 @@
                                   "additionalProperties": true
                                 },
                                 "caption": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "cdnId": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "contentId": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "height": {
-                                  "type": "number"
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
                                 },
                                 "location": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "pHash": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "promptId": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "selfieVerified": {
-                                  "type": "boolean"
+                                  "type": [
+                                    "boolean",
+                                    "null"
+                                  ]
                                 },
                                 "source": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "sourceId": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "url": {
                                   "type": "string"
                                 },
                                 "videoUrl": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "width": {
-                                  "type": "number"
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
                                 }
                               },
                               "required": [
-                                "boundingBox",
-                                "caption",
-                                "cdnId",
-                                "contentId",
-                                "height",
-                                "location",
-                                "pHash",
-                                "selfieVerified",
-                                "source",
-                                "sourceId",
-                                "url",
-                                "width"
+                                "url"
                               ],
                               "additionalProperties": true
                             }
                           },
                           "promptPoll": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "contentId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "options": {
-                                "type": "array",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
                                 "items": {
                                   "type": "string"
                                 }
                               },
                               "questionId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               }
                             },
-                            "required": [
-                              "contentId",
-                              "options",
-                              "questionId"
-                            ],
+                            "required": [],
                             "additionalProperties": true
                           },
                           "videoPrompt": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "boundingBox": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {
                                   "bottomRight": {
                                     "type": "object",
@@ -6868,36 +7157,41 @@
                                 "additionalProperties": true
                               },
                               "cdnId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "contentId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "questionId": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "thumbnailUrl": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "videoUrl": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               }
                             },
-                            "required": [
-                              "boundingBox",
-                              "cdnId",
-                              "contentId",
-                              "questionId",
-                              "thumbnailUrl",
-                              "videoUrl"
-                            ],
+                            "required": [],
                             "additionalProperties": true
                           }
                         },
-                        "required": [
-                          "answers",
-                          "photos"
-                        ],
+                        "required": [],
                         "additionalProperties": true
                       },
                       "userId": {
@@ -6905,7 +7199,6 @@
                       }
                     },
                     "required": [
-                      "content",
                       "userId"
                     ],
                     "additionalProperties": true
@@ -8236,27 +8529,45 @@
                   "type": "object",
                   "properties": {
                     "created": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "initiatedWith": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "playerId": {
                       "type": "string"
                     },
                     "rating": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "content": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "object",
                             "properties": {
                               "photo": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {
                                   "boundingBox": {
-                                    "type": "object",
+                                    "type": [
+                                      "object",
+                                      "null"
+                                    ],
                                     "properties": {
                                       "bottomRight": {
                                         "type": "object",
@@ -8298,54 +8609,55 @@
                                     "additionalProperties": true
                                   },
                                   "cdnId": {
-                                    "type": "string"
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   },
                                   "contentId": {
-                                    "type": "string"
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   },
                                   "url": {
-                                    "type": "string"
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   }
                                 },
-                                "required": [
-                                  "boundingBox",
-                                  "cdnId",
-                                  "contentId",
-                                  "url"
-                                ],
+                                "required": [],
                                 "additionalProperties": true
                               }
                             },
-                            "required": [
-                              "photo"
-                            ],
+                            "required": [],
                             "additionalProperties": true
                           }
                         }
                       },
-                      "required": [
-                        "content"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "source": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "subjectId": {
                       "type": "string"
                     },
                     "viewToken": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     }
                   },
                   "required": [
-                    "created",
-                    "initiatedWith",
                     "playerId",
-                    "rating",
-                    "source",
-                    "subjectId",
-                    "viewToken"
+                    "subjectId"
                   ],
                   "additionalProperties": true
                 }
@@ -8389,30 +8701,51 @@
                         "type": "object",
                         "properties": {
                           "created": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "initiatedWith": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "playerId": {
                             "type": "string"
                           },
                           "rating": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "content": {
-                                "type": "array",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
                                 "items": {
                                   "type": "object",
                                   "properties": {
                                     "comment": {
-                                      "type": "string"
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     },
                                     "photo": {
-                                      "type": "object",
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
                                       "properties": {
                                         "boundingBox": {
-                                          "type": "object",
+                                          "type": [
+                                            "object",
+                                            "null"
+                                          ],
                                           "properties": {
                                             "bottomRight": {
                                               "type": "object",
@@ -8454,41 +8787,53 @@
                                           "additionalProperties": true
                                         },
                                         "cdnId": {
-                                          "type": "string"
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
                                         },
                                         "contentId": {
-                                          "type": "string"
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
                                         },
                                         "url": {
-                                          "type": "string"
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
                                         }
                                       },
-                                      "required": [
-                                        "boundingBox",
-                                        "cdnId",
-                                        "contentId",
-                                        "url"
-                                      ],
+                                      "required": [],
                                       "additionalProperties": true
                                     },
                                     "prompt": {
-                                      "type": "object",
+                                      "type": [
+                                        "object",
+                                        "null"
+                                      ],
                                       "properties": {
                                         "answer": {
-                                          "type": "string"
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
                                         },
                                         "contentId": {
-                                          "type": "string"
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
                                         },
                                         "question": {
-                                          "type": "string"
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
                                         }
                                       },
-                                      "required": [
-                                        "answer",
-                                        "contentId",
-                                        "question"
-                                      ],
+                                      "required": [],
                                       "additionalProperties": true
                                     }
                                   },
@@ -8496,27 +8841,27 @@
                                 }
                               }
                             },
-                            "required": [
-                              "content"
-                            ],
+                            "required": [],
                             "additionalProperties": true
                           },
                           "showMatchNote": {
-                            "type": "boolean"
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
                           },
                           "source": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "subjectId": {
                             "type": "string"
                           }
                         },
                         "required": [
-                          "created",
-                          "initiatedWith",
                           "playerId",
-                          "rating",
-                          "source",
                           "subjectId"
                         ],
                         "additionalProperties": true
@@ -8573,15 +8918,17 @@
                       }
                     },
                     "viewToken": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     }
                   },
                   "required": [
                     "hiddenLikes",
                     "likes",
                     "sortedLikes",
-                    "sorts",
-                    "viewToken"
+                    "sorts"
                   ],
                   "additionalProperties": true
                 }
@@ -8660,7 +9007,10 @@
                   "type": "object",
                   "properties": {
                     "freeSuperlikeExpiration": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "freeSuperlikesLeft": {
                       "type": "number"
@@ -8669,21 +9019,24 @@
                       "type": "number"
                     },
                     "skipUndosLeft": {
-                      "type": "number"
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
                     "snoozesLeft": {
-                      "type": "number"
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
                     "superlikesLeft": {
                       "type": "number"
                     }
                   },
                   "required": [
-                    "freeSuperlikeExpiration",
                     "freeSuperlikesLeft",
                     "likesLeft",
-                    "skipUndosLeft",
-                    "snoozesLeft",
                     "superlikesLeft"
                   ],
                   "additionalProperties": true
@@ -8740,7 +9093,10 @@
                   "type": "object",
                   "properties": {
                     "freeSuperlikeExpiration": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "freeSuperlikesLeft": {
                       "type": "number"
@@ -8749,21 +9105,24 @@
                       "type": "number"
                     },
                     "skipUndosLeft": {
-                      "type": "number"
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
                     "snoozesLeft": {
-                      "type": "number"
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
                     "superlikesLeft": {
                       "type": "number"
                     }
                   },
                   "required": [
-                    "freeSuperlikeExpiration",
                     "freeSuperlikesLeft",
                     "likesLeft",
-                    "skipUndosLeft",
-                    "snoozesLeft",
                     "superlikesLeft"
                   ],
                   "additionalProperties": true
@@ -8806,14 +9165,16 @@
                                 "type": "object",
                                 "properties": {
                                   "detail": {
-                                    "type": "string"
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   },
                                   "name": {
                                     "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "detail",
                                   "name"
                                 ],
                                 "additionalProperties": true
@@ -8826,7 +9187,10 @@
                           "additionalProperties": true
                         },
                         "signUp": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "methods": {
                               "type": "array",
@@ -8834,14 +9198,16 @@
                                 "type": "object",
                                 "properties": {
                                   "detail": {
-                                    "type": "string"
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   },
                                   "name": {
                                     "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "detail",
                                   "name"
                                 ],
                                 "additionalProperties": true
@@ -8855,21 +9221,22 @@
                         }
                       },
                       "required": [
-                        "signIn",
-                        "signUp"
+                        "signIn"
                       ],
                       "additionalProperties": true
                     },
                     "treatments": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "string"
                       }
                     }
                   },
                   "required": [
-                    "auth",
-                    "treatments"
+                    "auth"
                   ],
                   "additionalProperties": true
                 }
@@ -12110,22 +12477,26 @@
                         "type": "object",
                         "properties": {
                           "displayOrder": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "id": {
                             "type": "string"
                           },
                           "permission": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "pillType": {
                             "type": "string"
                           }
                         },
                         "required": [
-                          "displayOrder",
                           "id",
-                          "permission",
                           "pillType"
                         ],
                         "additionalProperties": true
@@ -12152,7 +12523,8 @@
                             "type": [
                               "object",
                               "null"
-                            ]
+                            ],
+                            "additionalProperties": true
                           },
                           "subjects": {
                             "type": "array",
@@ -12160,7 +12532,11 @@
                               "type": "object",
                               "properties": {
                                 "enhancements": {
-                                  "type": "null"
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
+                                  "additionalProperties": true
                                 },
                                 "pairing": {
                                   "anyOf": [
@@ -12171,54 +12547,69 @@
                                       "type": "object",
                                       "properties": {
                                         "sender": {
-                                          "type": "object",
+                                          "type": [
+                                            "object",
+                                            "null"
+                                          ],
                                           "properties": {
                                             "name": {
-                                              "type": "string"
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
                                             },
                                             "unused1": {
-                                              "type": "string"
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
                                             }
                                           },
-                                          "required": [
-                                            "name",
-                                            "unused1"
-                                          ],
+                                          "required": [],
                                           "additionalProperties": true
                                         },
                                         "unused1": {
-                                          "type": "string"
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
                                         },
                                         "unused2": {
-                                          "type": "string"
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
                                         },
                                         "unused3": {
-                                          "type": "object",
+                                          "type": [
+                                            "object",
+                                            "null"
+                                          ],
                                           "properties": {
                                             "unused1": {
-                                              "type": "string"
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
                                             },
                                             "unused2": {
-                                              "type": "string"
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
                                             }
                                           },
-                                          "required": [
-                                            "unused1",
-                                            "unused2"
-                                          ],
+                                          "required": [],
                                           "additionalProperties": true
                                         },
                                         "unused4": {
-                                          "type": "string"
+                                          "type": [
+                                            "string",
+                                            "null"
+                                          ]
                                         }
                                       },
-                                      "required": [
-                                        "sender",
-                                        "unused1",
-                                        "unused2",
-                                        "unused3",
-                                        "unused4"
-                                      ],
+                                      "required": [],
                                       "additionalProperties": true
                                     }
                                   ]
@@ -12227,33 +12618,34 @@
                                   "type": "string"
                                 },
                                 "recId": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
                                 },
                                 "subjectId": {
                                   "type": "string"
                                 }
                               },
                               "required": [
-                                "enhancements",
-                                "pairing",
                                 "ratingToken",
-                                "recId",
                                 "subjectId"
                               ],
                               "additionalProperties": true
                             }
                           },
                           "viewToken": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           }
                         },
                         "required": [
                           "id",
                           "origin",
                           "permission",
-                          "preview",
-                          "subjects",
-                          "viewToken"
+                          "subjects"
                         ],
                         "additionalProperties": true
                       }
@@ -12261,7 +12653,6 @@
                   },
                   "required": [
                     "activePills",
-                    "cacheControl",
                     "feeds"
                   ],
                   "additionalProperties": true
@@ -13125,18 +13516,30 @@
                   "type": "object",
                   "properties": {
                     "expiration": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "standouts": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "object",
                         "properties": {
                           "content": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "photo": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {
                                   "contentId": {
                                     "type": "string"
@@ -13148,7 +13551,10 @@
                                 "additionalProperties": true
                               },
                               "prompt": {
-                                "type": "object",
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
                                 "properties": {
                                   "contentId": {
                                     "type": "string"
@@ -13160,10 +13566,7 @@
                                 "additionalProperties": true
                               }
                             },
-                            "required": [
-                              "photo",
-                              "prompt"
-                            ],
+                            "required": [],
                             "additionalProperties": true
                           },
                           "ratingToken": {
@@ -13174,7 +13577,6 @@
                           }
                         },
                         "required": [
-                          "content",
                           "ratingToken",
                           "subjectId"
                         ],
@@ -13185,14 +13587,14 @@
                       "type": "string"
                     },
                     "viewToken": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     }
                   },
                   "required": [
-                    "expiration",
-                    "standouts",
-                    "status",
-                    "viewToken"
+                    "status"
                   ],
                   "additionalProperties": true
                 }
@@ -15850,139 +16252,242 @@
                         "type": "object",
                         "properties": {
                           "age": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "children": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "circleMember": {
-                            "type": "boolean"
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
                           },
                           "datingIntention": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "datingIntentionText": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "didjustJoin": {
-                            "type": "boolean"
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
                           },
                           "drinking": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "drugs": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "educations": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "string"
                             }
                           },
                           "ethnicities": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "number"
                             }
                           },
                           "ethnicitiesText": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "familyPlans": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "firstName": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "genderIdentityId": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "height": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "hometown": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "jobTitle": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "languagesSpoken": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "number"
                             }
                           },
                           "lastActiveStatusId": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "lastName": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "location": {
-                            "type": "object",
+                            "type": [
+                              "object",
+                              "null"
+                            ],
                             "properties": {
                               "name": {
-                                "type": "string"
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               }
                             },
-                            "required": [
-                              "name"
-                            ],
+                            "required": [],
                             "additionalProperties": true
                           },
                           "marijuana": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "pets": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "number"
                             }
                           },
                           "politics": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "pronouns": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "number"
                             }
                           },
                           "relationshipTypeIds": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "number"
                             }
                           },
                           "relationshipTypesText": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "religions": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "number"
                             }
                           },
                           "screenshotProtected": {
-                            "type": "boolean"
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
                           },
                           "selfieVerified": {
-                            "type": "boolean"
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
                           },
                           "sexualOrientations": {
-                            "type": "array",
+                            "type": [
+                              "array",
+                              "null"
+                            ],
                             "items": {
                               "type": "number"
                             }
                           },
                           "smoking": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "works": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "zodiac": {
-                            "type": "number"
+                            "type": [
+                              "number",
+                              "null"
+                            ]
                           },
                           "educationAttained": {
                             "type": [
@@ -15991,14 +16496,7 @@
                             ]
                           }
                         },
-                        "required": [
-                          "age",
-                          "firstName",
-                          "height",
-                          "lastName",
-                          "location",
-                          "screenshotProtected"
-                        ],
+                        "required": [],
                         "additionalProperties": true
                       },
                       "userId": {

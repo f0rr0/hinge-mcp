@@ -39,7 +39,10 @@ export class HingeHttpError extends Error {
   readonly retryAfter: string | null;
   readonly authState: string | null;
 
-  constructor(operation: Operation, response: RawResponse<unknown>) {
+  constructor(
+    readonly operation: Operation,
+    response: RawResponse<unknown>,
+  ) {
     super(`Hinge ${operation} returned HTTP ${response.status}`);
     this.name = "HingeHttpError";
     this.retryAfter = response.headers.get("retry-after");
@@ -660,7 +663,7 @@ export class HingeClient {
       if (limit?.skipUndos !== undefined) this.#skipUndosLeft = limit.skipUndos;
     }
     if (operation === "getLikeLimit" || operation === "consumeSkipUndo") {
-      this.#skipUndosLeft = (data as ResponseData<"getLikeLimit">).skipUndosLeft;
+      this.#skipUndosLeft = (data as ResponseData<"getLikeLimit">).skipUndosLeft ?? undefined;
     }
     if (operation === "getStoreBoost") {
       const { remaining } = data as ResponseData<"getStoreBoost">;

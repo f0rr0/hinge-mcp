@@ -58,12 +58,12 @@ test("match videos can omit the prompt ID and top-left x coordinate", async () =
         ? Response.json({ connections: [match], viewToken: "fixture", yourTurnMatchLimit: 8 })
         : Response.json(match),
   });
-  expect((await client.read("listConnections")).data.connections[0]?.sentContent[0]?.video).toEqual(
-    video,
-  );
   expect(
-    (await client.read("getConnectionDetail", { path: { subjectId: "peer" } })).data.sentContent[0]
-      ?.video,
+    (await client.read("listConnections")).data.connections[0]?.sentContent?.[0]?.video,
+  ).toEqual(video);
+  expect(
+    (await client.read("getConnectionDetail", { path: { subjectId: "peer" } })).data
+      .sentContent?.[0]?.video,
   ).toEqual(video);
 });
 
@@ -221,8 +221,44 @@ test("a cancelled or ineligible write does not dispatch; unknown outcome stops s
   expect(attempts).toBe(1);
 });
 
+test("login accepts sparse methods and auth metadata but still requires explicit SMS v2", async () => {
+  for (const enabled of [false, true]) {
+    const requests: string[] = [];
+    const client = new HingeClient({
+      session: newSession(),
+      fetch: async (url) => {
+        const path = new URL(String(url)).pathname;
+        requests.push(path);
+        if (path === "/login/config")
+          return Response.json({
+            auth: {
+              signIn: {
+                methods: [{ name: "other" }, { name: "sms", detail: enabled ? "v2" : null }],
+              },
+            },
+          });
+        if (path === "/auth/sms/v2/initiate") return new Response(null);
+        if (path === "/identity/install") return Response.json({}, { status: 201 });
+        return Response.json({ ...session.auth, migratedUser: null });
+      },
+    });
+    try {
+      const attempt = client.signInWithSms("+12025550123", async () => "123456");
+      if (enabled) {
+        await attempt;
+        expect(client.snapshot().auth).toEqual(session.auth);
+      } else {
+        await expect(attempt).rejects.toThrow("SMS v2");
+        expect(requests).toEqual(["/login/config"]);
+      }
+    } finally {
+      client.close();
+    }
+  }
+});
+
 test("SMS actions carry only the configured installation context and persist auth with cookies", async () => {
-  const signedOut = newSession();
+  const signedOut = { ...newSession(), pendingPhoneHash: "a".repeat(64) };
   const { device } = signedOut;
   const sends: Request[] = [];
   const client = new HingeClient({
@@ -289,6 +325,7 @@ test("SMS actions carry only the configured installation context and persist aut
     expect((await stat(path)).mode & 0o777).toBe(0o600);
     const restored = await loadSession(path);
     expect(restored.auth).toEqual(session.auth);
+    expect(restored.pendingPhoneHash).toBeUndefined();
     expect(restored.cookies).toHaveLength(1);
     const link = join(directory, "link.json");
     await symlink(path, link);
@@ -360,6 +397,34 @@ test("device email verification uses only the case and device from the current l
         body: { ...body, caseId: "fixture-case" },
       }),
     ).rejects.toThrow("challenge issued");
+  } finally {
+    client.close();
+  }
+});
+
+test("public profiles can omit screenshotProtected and hide traits without losing validation", async () => {
+  const profile = {
+    firstName: "Alex",
+    lastName: "",
+    age: 30,
+    height: 178,
+    location: { name: "Example" },
+  };
+  const input = { body: { ids: ["peer"], viewToken: "view" } };
+  let fields: Record<string, unknown> = {};
+  const client = new HingeClient({
+    session,
+    fetch: async () => Response.json([{ userId: "peer", profile: { ...profile, ...fields } }]),
+  });
+  try {
+    const read = () => client.read("getPublicProfiles", input);
+    expect((await read()).data[0]?.profile).toEqual(profile);
+    fields = { screenshotProtected: true, educations: null, hometown: null, drinking: null };
+    expect((await read()).data[0]?.profile).toMatchObject(fields);
+    fields = { screenshotProtected: "false" };
+    await expect(read()).rejects.toThrow("/0/profile/screenshotProtected");
+    fields = { educations: [42] };
+    await expect(read()).rejects.toThrow("/0/profile/educations");
   } finally {
     client.close();
   }

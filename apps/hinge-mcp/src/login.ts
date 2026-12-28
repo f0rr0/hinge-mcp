@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdir, open, rm } from "node:fs/promises";
 import { dirname } from "node:path";
 import { HingeClient, HingeHttpError, loadSession, newSession, saveSession } from "hinge-sdk";
@@ -9,6 +9,38 @@ export const phoneNumberHelp =
 
 export const smsCodeHelp =
   "Hinge accepted the SMS request. Delivery status is unknown. If the code does not arrive, check the phone number and country code, then try signing in from the Hinge app.";
+
+function pendingPhoneHash(installId: string, phone: string) {
+  return createHash("sha256").update(installId).update(phone).digest("hex");
+}
+
+function smsRefusal(data: unknown) {
+  // Never echo provider text, identifiers or a six-digit verification code.
+  const body = data && typeof data === "object" ? (data as Record<string, unknown>) : {};
+  const code = body.code;
+  const detail =
+    typeof code === "number" && Number.isInteger(code) && code >= 0 && code < 100_000
+      ? `, error code ${code}`
+      : "";
+  const status = `Hinge rejected SMS verification (HTTP 401${detail}).`;
+  for (const reason of [code, body.reason, body.error, body.message, data]) {
+    if (typeof reason !== "string") continue;
+    switch (reason.toLowerCase().replace(/[_ .-]/g, "")) {
+      case "invalidotp":
+      case "otpinvalid":
+      case "invalidcode":
+        return `${status} Hinge reported an invalid code. Check the latest SMS.`;
+      case "otpexpired":
+      case "expiredotp":
+      case "codeexpired":
+      case "expiredcode":
+        return `${status} The code expired.`;
+      case "toomanyattempts":
+        return `${status} Too many attempts. Wait before trying again.`;
+    }
+  }
+  return `${status} Check the phone number and the latest SMS. If this continues, sign in through the Hinge app.`;
+}
 
 export async function readLocalSession(path: string) {
   try {
@@ -32,12 +64,20 @@ export async function signIn(
   if (expectedAccount && boundAccount !== expectedAccount)
     throw new HingeMcpError("The saved session belongs to a different Hinge account");
   signal?.throwIfAborted();
-  const session = previous ?? newSession();
+  // Older signed-out installations have no number binding and cannot be matched.
+  const session =
+    previous &&
+    (previous.auth ||
+      !previous.installed ||
+      previous.pendingPhoneHash === pendingPhoneHash(previous.device.installId, phone))
+      ? previous
+      : newSession();
   const client = new HingeClient({
     session: {
       ...session,
       device: { ...session.device, sessionId: randomUUID() },
       auth: null,
+      pendingPhoneHash: pendingPhoneHash(session.device.installId, phone),
       cookies: [],
     },
   });
@@ -77,6 +117,13 @@ export async function signIn(
     // The account connection verifies the profile ID before the first tool operation.
     await persist();
   } catch (error) {
+    if (
+      error instanceof HingeHttpError &&
+      error.operation === "submitSmsOtp" &&
+      error.response.status === 401
+    ) {
+      throw new HingeMcpError(smsRefusal(error.response.data));
+    }
     if (error instanceof HingeHttpError && error.response.status === 412) {
       throw new HingeMcpError(
         "Hinge stopped sign-in (HTTP 412). Check the Hinge app for any required verification.",

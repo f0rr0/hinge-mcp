@@ -38,7 +38,8 @@ type Selection = {
 };
 type Cursor = { timestamp: string; message_id: string };
 type Evidence = ReturnType<typeof headEvidence>;
-type DiscoverPhoto = ResponseData<"getPublicProfileContent">[number]["content"]["photos"][number];
+type PublicContent = NonNullable<ResponseData<"getPublicProfileContent">[number]["content"]>;
+type DiscoverPhoto = NonNullable<PublicContent["photos"]>[number];
 type DiscoverCard = {
   profileId: string;
   origin: ResponseData<"getRecommendations">["feeds"][number]["origin"];
@@ -169,7 +170,7 @@ export class Account {
       const { data } = await client.read("getSelfContent", { signal });
       return {
         account_id: this.id,
-        prompts: data.content.answers.map((answer) => ({
+        prompts: (data.content?.answers ?? []).map((answer) => ({
           prompt_id: answer.contentId,
           question_id: answer.questionId,
           position: answer.position,
@@ -183,37 +184,44 @@ export class Account {
   updatePrompt(promptId: string, current: string, replacement: string, signal: AbortSignal) {
     return this.#run(signal, async (client) => {
       const { data } = await client.read("getSelfContent", { signal });
-      const { answers } = data.content;
+      const answers = data.content?.answers ?? [];
       const selected = answers.filter((answer) => answer.contentId === promptId);
       const [prompt] = selected;
       if (selected.length !== 1 || prompt?.response !== current)
         throw new HingeMcpError("This prompt changed. Read the current answers before editing.");
-      if (
-        answers.some(
-          ({ position, questionId, type }) =>
-            !Number.isSafeInteger(position) ||
-            position < 0 ||
-            !questionId.trim() ||
-            type !== "text",
-        ) ||
-        new Set(answers.map(({ position }) => position)).size !== answers.length
-      ) {
+      if (new Set(answers.map(({ position }) => position)).size !== answers.length) {
         throw new HingeMcpError("Edit this profile in Hinge to preserve all its existing answers.");
       }
       if (current === replacement)
         return { status: "already_current", prompt_id: promptId, answer: replacement };
-      const body = answers.map(({ contentId, position, questionId, response }) => ({
-        position,
-        questionId,
-        textAnswer: { response: contentId === promptId ? replacement : response },
-      }));
+      // A sparse or non-text answer can be displayed but cannot be round-tripped in a PUT.
+      const body = answers.map(({ contentId, position, questionId, response, type }) => {
+        if (
+          !contentId?.trim() ||
+          position == null ||
+          !Number.isSafeInteger(position) ||
+          position < 0 ||
+          !questionId?.trim() ||
+          response == null ||
+          type !== "text"
+        ) {
+          throw new HingeMcpError(
+            "Edit this profile in Hinge to preserve all its existing answers.",
+          );
+        }
+        return {
+          position,
+          questionId,
+          textAnswer: { response: contentId === promptId ? replacement : response },
+        };
+      });
       try {
         await client.write("updateAnswers", { confirm: true, body, signal });
         const { data: saved } = await client.read("getSelfContent", { signal });
-        const updated = saved.content.answers;
+        const updated = saved.content?.answers ?? [];
         const savedPrompt = updated.find((answer) => answer.position === prompt.position);
         if (
-          !savedPrompt ||
+          !savedPrompt?.contentId ||
           updated.length !== body.length ||
           body.some(
             ({ position, questionId, textAnswer }) =>
@@ -251,12 +259,15 @@ export class Account {
       const subject = feed?.subjects[0];
       if (!feed || !subject) return { account_id: this.id, profile: null, photos: [] };
       this.#distinctPeer(subject.subjectId);
+      if (!feed.viewToken?.trim()) throw new HingeMcpError("This Discover profile is unavailable.");
       const body = { ids: [subject.subjectId], viewToken: feed.viewToken };
       const { data: contents } = await client.read("getPublicProfileContent", { body, signal });
       const [profileContent] = contents;
       if (contents.length !== 1 || profileContent?.userId !== subject.subjectId)
         throw new Error("Hinge returned different Discover profile content");
-      const photos = profileContent.content.photos.filter((photo) => !photo.videoUrl);
+      const photos = (profileContent.content?.photos ?? []).filter(
+        (photo) => !photo.videoUrl && photo.contentId?.trim(),
+      );
       const { data: profiles } = await client.read("getPublicProfiles", { body, signal });
       const [profile] = profiles;
       if (profiles.length !== 1 || profile?.userId !== subject.subjectId)
@@ -293,11 +304,15 @@ export class Account {
   likePhoto(profileId: string, photoId: string, comment: string | undefined, signal: AbortSignal) {
     return this.#run(signal, async (client) => {
       const { card, photo } = this.#discoverPhoto(profileId, photoId);
+      const { boundingBox, cdnId, contentId, selfieVerified, url, caption, promptId } = photo;
+      if (!boundingBox || !cdnId?.trim() || !contentId || selfieVerified == null)
+        throw new HingeMcpError(
+          "This photo is missing details required for a Like. Check it in Hinge.",
+        );
       this.#discover = undefined;
       const { data: limit } = await client.read("getLikeLimit", { signal });
       if (limit.likesLeft !== -1 && (!Number.isSafeInteger(limit.likesLeft) || limit.likesLeft < 1))
         throw new HingeMcpError("Hinge reports no standard Likes available.");
-      const { boundingBox, cdnId, contentId, selfieVerified, url, caption, promptId } = photo;
       const review =
         comment === undefined
           ? undefined
@@ -331,8 +346,8 @@ export class Account {
                 contentId,
                 selfieVerified,
                 url,
-                caption,
-                ...(promptId !== undefined && { promptId }),
+                ...(caption != null && { caption }),
+                ...(promptId != null && { promptId }),
               },
               ...(comment !== undefined && { comment }),
             },
@@ -390,6 +405,7 @@ export class Account {
     return this.#read(signal, async (client) => {
       this.#distinctPeer(profileId);
       const match = await this.#match(client, profileId, signal);
+      if (!match.viewToken?.trim()) throw new HingeMcpError("This match profile is unavailable.");
       const body = { ids: [profileId], viewToken: match.viewToken };
       const { data: profiles } = await client.read("getPublicProfiles", { body, signal });
       const [profile] = profiles;
