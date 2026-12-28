@@ -92,13 +92,13 @@ function attribute(family: LabelFamily, raw: number | readonly number[] | null |
 export function presentPreferences(preferences: ResponseData<"getSelfPreferences">) {
   const groups = [0, 1, 3] as const;
   return {
-    interestedIn: preferences.genderPreferences.map((id) => label("GenderPreferences", id)),
+    interestedIn: preferences.genderPreferences?.map((id) => label("GenderPreferences", id)),
     datingIntentions: preferences.datingIntentions?.map((id) => label("DatingIntention", id)),
     relationshipTypes: preferences.relationshipTypes?.map((id) => label("RelationshipType", id)),
     ranges: groups.map((id) => ({
       group: label("GenderPreferences", id),
-      age: preferences.genderedAgeRanges[id],
-      heightCm: preferences.genderedHeightRanges[id],
+      age: preferences.genderedAgeRanges?.[id],
+      heightCm: preferences.genderedHeightRanges?.[id],
     })),
     distance: {
       value: preferences.maxDistance,
