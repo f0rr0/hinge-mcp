@@ -14775,7 +14775,10 @@
                           "type": "string"
                         },
                         "children": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -14791,7 +14794,10 @@
                           "additionalProperties": true
                         },
                         "datingIntention": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -14813,7 +14819,10 @@
                           ]
                         },
                         "drinking": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -14854,10 +14863,16 @@
                           ]
                         },
                         "educationAttained": {
-                          "type": "number"
+                          "type": [
+                            "number",
+                            "null"
+                          ]
                         },
                         "educations": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "array",
@@ -14882,7 +14897,10 @@
                           "type": "boolean"
                         },
                         "ethnicities": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "array",
@@ -14907,7 +14925,10 @@
                           ]
                         },
                         "familyPlans": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -14938,7 +14959,10 @@
                           ]
                         },
                         "genderIdentityId": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -14957,7 +14981,10 @@
                           "type": "number"
                         },
                         "hometown": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "string"
@@ -14973,7 +15000,10 @@
                           "additionalProperties": true
                         },
                         "jobTitle": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "string"
@@ -15123,7 +15153,10 @@
                           "type": "string"
                         },
                         "politics": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -15167,7 +15200,10 @@
                           ]
                         },
                         "relationshipTypeIds": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "array",
@@ -15192,7 +15228,10 @@
                           ]
                         },
                         "religions": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "array",
@@ -15214,7 +15253,10 @@
                           "type": "boolean"
                         },
                         "sexualOrientations": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "array",
@@ -15233,7 +15275,10 @@
                           "additionalProperties": true
                         },
                         "smoking": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -15249,7 +15294,10 @@
                           "additionalProperties": true
                         },
                         "works": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "string"

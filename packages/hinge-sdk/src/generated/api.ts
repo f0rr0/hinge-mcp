@@ -9559,76 +9559,76 @@ export interface operations {
                         readonly profile: {
                             readonly age: number;
                             readonly birthday: string;
-                            readonly children: {
+                            readonly children: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly datingIntention: {
+                            }) | null;
+                            readonly datingIntention: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly datingIntentionText: null | string;
-                            readonly drinking: {
+                            readonly drinking: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly drugs: null | ({
                                 readonly value?: number | null;
                                 readonly visible?: boolean | null;
                             } & {
                                 readonly [key: string]: unknown;
                             });
-                            readonly educationAttained: number;
-                            readonly educations: {
+                            readonly educationAttained: number | null;
+                            readonly educations: ({
                                 readonly value: readonly string[];
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly email: string;
                             readonly emailVerified: boolean;
-                            readonly ethnicities: {
+                            readonly ethnicities: ({
                                 readonly value: readonly number[];
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly ethnicitiesText: string | null;
-                            readonly familyPlans: {
+                            readonly familyPlans: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly firstCompletedDate: string;
                             readonly firstName: string;
                             readonly genderId: number;
                             readonly genderIdentity: string | null;
-                            readonly genderIdentityId: {
+                            readonly genderIdentityId: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly height: number;
-                            readonly hometown: {
+                            readonly hometown: ({
                                 readonly value: string;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly jobTitle: {
+                            }) | null;
+                            readonly jobTitle: ({
                                 readonly value: string;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly languagesSpoken: null | ({
                                 readonly value?: readonly number[] | null;
                                 readonly visible?: boolean | null;
@@ -9663,50 +9663,50 @@ export interface operations {
                                 readonly [key: string]: unknown;
                             });
                             readonly phone: string;
-                            readonly politics: {
+                            readonly politics: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly pronouns: null | ({
                                 readonly value?: readonly number[] | null;
                                 readonly visible?: boolean | null;
                             } & {
                                 readonly [key: string]: unknown;
                             });
-                            readonly relationshipTypeIds: {
+                            readonly relationshipTypeIds: ({
                                 readonly value: readonly number[];
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly relationshipTypesText: string | null;
-                            readonly religions: {
+                            readonly religions: ({
                                 readonly value: readonly number[];
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly selfieVerified: boolean;
-                            readonly sexualOrientations: {
+                            readonly sexualOrientations: ({
                                 readonly value: readonly number[];
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly smoking: {
+                            }) | null;
+                            readonly smoking: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly works: {
+                            }) | null;
+                            readonly works: ({
                                 readonly value: string;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly zodiac: null | ({
                                 readonly value?: number | null;
                                 readonly visible?: boolean | null;

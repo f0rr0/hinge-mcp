@@ -271,6 +271,15 @@ function responseShape(path: string, method: string, samples: unknown[]): Schema
     const optionalNumber = ["drugs", "marijuana", "zodiac"];
     const optionalLists = ["languagesSpoken", "pets", "pronouns"];
     if (fields) {
+      // Hidden or unset attributes can be null even when every capture had a value.
+      for (const field of Object.values(fields)) {
+        if (field.type === "object" && field.properties?.visible && field.properties.value) {
+          field.type = ["object", "null"];
+        }
+      }
+      if (fields.educationAttained?.type === "number") {
+        fields.educationAttained.type = ["number", "null"];
+      }
       for (const name of optionalText) fields[name] = { type: ["string", "null"] };
       for (const [names, value] of [
         [optionalNumber, { type: ["integer", "null"] }],

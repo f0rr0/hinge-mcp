@@ -74,9 +74,7 @@ export async function signIn(
     const account = client.snapshot().auth?.identityId;
     if (!id.safeParse(account).success || (boundAccount && account !== boundAccount))
       throw new HingeMcpError("The sign-in does not match the expected Hinge account");
-    const { data } = await client.read("getSelfProfile");
-    if (data.userId !== account)
-      throw new HingeMcpError("The Hinge profile does not match the signed-in account");
+    // The account connection verifies the profile ID before the first tool operation.
     await persist();
   } catch (error) {
     if (error instanceof HingeHttpError && error.response.status === 412) {

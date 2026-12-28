@@ -122,6 +122,8 @@ export class Account {
     } catch (error) {
       if (error instanceof HingeMcpError) throw error;
       this.#close(connectionHalted);
+      if (!this.#client && !(error instanceof HingeHttpError))
+        throw new HingeMcpError("Could not verify the Hinge profile for the saved session.");
       throw new HingeMcpError(
         error instanceof HingeHttpError
           ? error.message
