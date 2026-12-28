@@ -52,7 +52,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "hinge-sdk": "workspace:*",
     "zod": "4.6.7"
   },
