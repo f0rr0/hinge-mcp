@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.0.2](https://github.com/f0rr0/hinge-mcp/compare/npm-v3.0.1...npm-v3.0.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **mcp:** save verified sessions before loading nullable profile traits ([#75](https://github.com/f0rr0/hinge-mcp/issues/75)) ([b883a67](https://github.com/f0rr0/hinge-mcp/commit/b883a6736d8338b8360224b5395b57d1c3b27373)), refs [#70](https://github.com/f0rr0/hinge-mcp/issues/70) [#73](https://github.com/f0rr0/hinge-mcp/issues/73)
+* **mcp:** scope pending SMS sign-ins by phone and report 401 reasons ([#76](https://github.com/f0rr0/hinge-mcp/issues/76)) ([929d1f0](https://github.com/f0rr0/hinge-mcp/commit/929d1f09e0ef76a1c94b25acc997596396940a97)), refs [#72](https://github.com/f0rr0/hinge-mcp/issues/72)
+* **sdk:** accept missing Discover flags and hidden profile traits ([#74](https://github.com/f0rr0/hinge-mcp/issues/74)) ([6edfba8](https://github.com/f0rr0/hinge-mcp/commit/6edfba873875053f9d2bb03c0e052a5376f354e7)), refs [#71](https://github.com/f0rr0/hinge-mcp/issues/71) [#73](https://github.com/f0rr0/hinge-mcp/issues/73)
+
 ## [3.0.1](https://github.com/f0rr0/hinge-mcp/compare/npm-v3.0.0...npm-v3.0.1) (2026-12-07)
 
 ### Documentation
