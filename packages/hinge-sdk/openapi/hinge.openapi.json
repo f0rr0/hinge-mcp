@@ -3347,86 +3347,104 @@
                       "type": "object",
                       "properties": {
                         "drinking": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "drugs": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "marijuana": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "smoking": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         }
                       },
-                      "required": [
-                        "drinking",
-                        "drugs",
-                        "marijuana",
-                        "smoking"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "virtues": {
                       "type": "object",
                       "properties": {
                         "datingIntentions": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "educationAttained": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "languagesSpoken": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "politics": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "relationshipTypes": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "religions": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         }
                       },
-                      "required": [
-                        "datingIntentions",
-                        "educationAttained",
-                        "languagesSpoken",
-                        "politics",
-                        "relationshipTypes",
-                        "religions"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "vitalBadges": {
@@ -3610,31 +3628,46 @@
                       "type": "object",
                       "properties": {
                         "children": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "ethnicities": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "familyPlans": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "genderIdentities": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "genderIdentityGroups": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "0": {
                               "type": "array",
@@ -3663,48 +3696,52 @@
                           "additionalProperties": true
                         },
                         "genders": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "pets": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "pronouns": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "sexualOrientations": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "zodiac": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         }
                       },
-                      "required": [
-                        "children",
-                        "ethnicities",
-                        "familyPlans",
-                        "genderIdentities",
-                        "genderIdentityGroups",
-                        "genders",
-                        "pets",
-                        "pronouns",
-                        "sexualOrientations",
-                        "zodiac"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "voicePrompts": {
@@ -3801,7 +3838,10 @@
                   "type": "object",
                   "properties": {
                     "ageRange": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "max": {
                           "type": "number"
@@ -3817,10 +3857,16 @@
                       "additionalProperties": true
                     },
                     "genderedAgeRanges": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "0": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -3836,7 +3882,10 @@
                           "additionalProperties": true
                         },
                         "1": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -3852,7 +3901,10 @@
                           "additionalProperties": true
                         },
                         "3": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -3868,18 +3920,20 @@
                           "additionalProperties": true
                         }
                       },
-                      "required": [
-                        "0",
-                        "1",
-                        "3"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "genderedHeightRanges": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "0": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -3895,7 +3949,10 @@
                           "additionalProperties": true
                         },
                         "1": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -3911,7 +3968,10 @@
                           "additionalProperties": true
                         },
                         "3": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -3927,15 +3987,14 @@
                           "additionalProperties": true
                         }
                       },
-                      "required": [
-                        "0",
-                        "1",
-                        "3"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "heightRange": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "max": {
                           "type": "number"
@@ -3951,134 +4010,160 @@
                       "additionalProperties": true
                     },
                     "maxDistance": {
-                      "type": "number"
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
                     "vices": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "drinking": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "drugs": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "marijuana": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "smoking": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         }
                       },
-                      "required": [
-                        "drinking",
-                        "drugs",
-                        "marijuana",
-                        "smoking"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "virtues": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "datingIntentions": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "educationAttained": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "politics": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "relationshipTypes": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "religions": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         }
                       },
-                      "required": [
-                        "datingIntentions",
-                        "educationAttained",
-                        "politics",
-                        "relationshipTypes",
-                        "religions"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "vitals": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "children": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "ethnicities": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "familyPlans": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         },
                         "genderPreferences": {
-                          "type": "array",
+                          "type": [
+                            "array",
+                            "null"
+                          ],
                           "items": {
                             "type": "number"
                           }
                         }
                       },
-                      "required": [
-                        "children",
-                        "ethnicities",
-                        "familyPlans",
-                        "genderPreferences"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     }
                   },
-                  "required": [
-                    "ageRange",
-                    "genderedAgeRanges",
-                    "genderedHeightRanges",
-                    "heightRange",
-                    "maxDistance",
-                    "vices",
-                    "virtues",
-                    "vitals"
-                  ],
+                  "required": [],
                   "additionalProperties": true
                 }
               }
@@ -6060,20 +6145,25 @@
                   "type": "object",
                   "properties": {
                     "isConvoStartersOptIn": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     },
                     "isDynamicContentOrderOptIn": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     },
                     "isSmartPhotoOptIn": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     }
                   },
-                  "required": [
-                    "isConvoStartersOptIn",
-                    "isDynamicContentOrderOptIn",
-                    "isSmartPhotoOptIn"
-                  ],
+                  "required": [],
                   "additionalProperties": true
                 }
               }
@@ -9854,66 +9944,87 @@
                       "type": "object",
                       "properties": {
                         "email": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "announcements": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "likes": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "matches": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "messages": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "promotions": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             }
                           },
-                          "required": [
-                            "announcements",
-                            "likes",
-                            "matches",
-                            "messages",
-                            "promotions"
-                          ],
+                          "required": [],
                           "additionalProperties": true
                         },
                         "push": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "announcements": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "likes": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "matches": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "messages": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "promotions": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             }
                           },
-                          "required": [
-                            "announcements",
-                            "likes",
-                            "matches",
-                            "messages",
-                            "promotions"
-                          ],
+                          "required": [],
                           "additionalProperties": true
                         }
                       },
-                      "required": [
-                        "email",
-                        "push"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     }
                   },
@@ -10518,157 +10629,229 @@
                   "type": "object",
                   "properties": {
                     "children": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "datingIntentions": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "dealbreakers": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "children": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "datingIntentions": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "drinking": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "drugs": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "educationAttained": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "ethnicities": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "familyPlans": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "genderedAge": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "0": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "1": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "3": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             }
                           },
-                          "required": [
-                            "0",
-                            "1",
-                            "3"
-                          ],
+                          "required": [],
                           "additionalProperties": true
                         },
                         "genderedHeight": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "0": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "1": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             },
                             "3": {
-                              "type": "boolean"
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
                             }
                           },
-                          "required": [
-                            "0",
-                            "1",
-                            "3"
-                          ],
+                          "required": [],
                           "additionalProperties": true
                         },
                         "marijuana": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "maxDistance": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "politics": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "relationshipTypes": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "religions": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "smoking": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         }
                       },
-                      "required": [
-                        "children",
-                        "datingIntentions",
-                        "drinking",
-                        "drugs",
-                        "educationAttained",
-                        "ethnicities",
-                        "familyPlans",
-                        "genderedAge",
-                        "genderedHeight",
-                        "marijuana",
-                        "maxDistance",
-                        "politics",
-                        "relationshipTypes",
-                        "religions",
-                        "smoking"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "distanceFilterType": {
-                      "type": "number"
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
                     "drinking": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "drugs": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "educationAttained": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "ethnicities": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "familyPlans": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "genderedAgeRanges": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "0": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -10684,7 +10867,10 @@
                           "additionalProperties": true
                         },
                         "1": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -10700,7 +10886,10 @@
                           "additionalProperties": true
                         },
                         "3": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -10716,18 +10905,20 @@
                           "additionalProperties": true
                         }
                       },
-                      "required": [
-                        "0",
-                        "1",
-                        "3"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "genderedHeightRanges": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "0": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -10743,7 +10934,10 @@
                           "additionalProperties": true
                         },
                         "1": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -10759,7 +10953,10 @@
                           "additionalProperties": true
                         },
                         "3": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "max": {
                               "type": "number"
@@ -10775,57 +10972,80 @@
                           "additionalProperties": true
                         }
                       },
-                      "required": [
-                        "0",
-                        "1",
-                        "3"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "genderPreferenceId": {
-                      "type": "number"
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
                     "genderPreferences": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "marijuana": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "maxDistance": {
-                      "type": "number"
+                      "type": [
+                        "number",
+                        "null"
+                      ]
                     },
                     "politics": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "relationshipTypes": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "religions": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "smoking": {
-                      "type": "array",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
                       "items": {
                         "type": "number"
                       }
                     },
                     "updated": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "ageRange": {
                       "anyOf": [
@@ -10872,28 +11092,7 @@
                       ]
                     }
                   },
-                  "required": [
-                    "children",
-                    "datingIntentions",
-                    "dealbreakers",
-                    "distanceFilterType",
-                    "drinking",
-                    "drugs",
-                    "educationAttained",
-                    "ethnicities",
-                    "familyPlans",
-                    "genderedAgeRanges",
-                    "genderedHeightRanges",
-                    "genderPreferenceId",
-                    "genderPreferences",
-                    "marijuana",
-                    "maxDistance",
-                    "politics",
-                    "relationshipTypes",
-                    "religions",
-                    "smoking",
-                    "updated"
-                  ],
+                  "required": [],
                   "additionalProperties": true
                 }
               }
@@ -13704,45 +13903,64 @@
                   "type": "object",
                   "properties": {
                     "account": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "previousAlcPriorityLikePurchaser": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "previousBoostPurchaser": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "previousDayPassPurchaser": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "previousSubscriber": {
                           "type": "boolean"
                         },
                         "previousSuperboostPurchaser": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "previousSuperlikePurchaser": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         }
                       },
                       "required": [
-                        "previousAlcPriorityLikePurchaser",
-                        "previousBoostPurchaser",
-                        "previousDayPassPurchaser",
-                        "previousSubscriber",
-                        "previousSuperboostPurchaser",
-                        "previousSuperlikePurchaser"
+                        "previousSubscriber"
                       ],
                       "additionalProperties": true
                     },
                     "subscription": {
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "properties": {
                         "autoRenew": {
                           "type": "boolean"
                         },
                         "billingCycleStart": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "end": {
                           "type": "string"
@@ -13768,7 +13986,6 @@
                       },
                       "required": [
                         "autoRenew",
-                        "billingCycleStart",
                         "end",
                         "name",
                         "provider",
@@ -13780,10 +13997,7 @@
                       "additionalProperties": true
                     }
                   },
-                  "required": [
-                    "account",
-                    "subscription"
-                  ],
+                  "required": [],
                   "additionalProperties": true
                 }
               }
@@ -15153,16 +15367,28 @@
                   "type": "object",
                   "properties": {
                     "circleOptIn": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     },
                     "created": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "lastActiveOptIn": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
                     },
                     "modified": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "paused": {
                       "type": "boolean"
@@ -15171,13 +15397,22 @@
                       "type": "object",
                       "properties": {
                         "age": {
-                          "type": "number"
+                          "type": [
+                            "number",
+                            "null"
+                          ]
                         },
                         "birthday": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "children": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -15193,7 +15428,10 @@
                           "additionalProperties": true
                         },
                         "datingIntention": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -15215,7 +15453,10 @@
                           ]
                         },
                         "drinking": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -15256,10 +15497,16 @@
                           ]
                         },
                         "educationAttained": {
-                          "type": "number"
+                          "type": [
+                            "number",
+                            "null"
+                          ]
                         },
                         "educations": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "array",
@@ -15278,13 +15525,22 @@
                           "additionalProperties": true
                         },
                         "email": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "emailVerified": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "ethnicities": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "array",
@@ -15309,7 +15565,10 @@
                           ]
                         },
                         "familyPlans": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -15325,13 +15584,22 @@
                           "additionalProperties": true
                         },
                         "firstCompletedDate": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "firstName": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "genderId": {
-                          "type": "number"
+                          "type": [
+                            "number",
+                            "null"
+                          ]
                         },
                         "genderIdentity": {
                           "type": [
@@ -15340,7 +15608,10 @@
                           ]
                         },
                         "genderIdentityId": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -15356,13 +15627,22 @@
                           "additionalProperties": true
                         },
                         "height": {
-                          "type": "number"
+                          "type": [
+                            "number",
+                            "null"
+                          ]
                         },
                         "hometown": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
-                              "type": "string"
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             },
                             "visible": {
                               "type": "boolean"
@@ -15375,10 +15655,16 @@
                           "additionalProperties": true
                         },
                         "jobTitle": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
-                              "type": "string"
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             },
                             "visible": {
                               "type": "boolean"
@@ -15419,50 +15705,73 @@
                           ]
                         },
                         "lastName": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "location": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "adminArea1Long": {
-                              "type": "string"
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             },
                             "adminArea1Short": {
-                              "type": "string"
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             },
                             "adminArea2": {
-                              "type": "string"
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             },
                             "countryShort": {
-                              "type": "string"
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             },
                             "latitude": {
-                              "type": "number"
+                              "type": [
+                                "number",
+                                "null"
+                              ]
                             },
                             "longitude": {
-                              "type": "number"
+                              "type": [
+                                "number",
+                                "null"
+                              ]
                             },
                             "metroArea": {
-                              "type": "string"
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             },
                             "metroAreaV2": {
-                              "type": "string"
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             },
                             "name": {
-                              "type": "string"
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             }
                           },
-                          "required": [
-                            "adminArea1Long",
-                            "adminArea1Short",
-                            "adminArea2",
-                            "countryShort",
-                            "latitude",
-                            "longitude",
-                            "metroArea",
-                            "metroAreaV2",
-                            "name"
-                          ],
+                          "required": [],
                           "additionalProperties": true
                         },
                         "marijuana": {
@@ -15491,7 +15800,10 @@
                           ]
                         },
                         "matchNote": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "pets": {
                           "anyOf": [
@@ -15522,10 +15834,16 @@
                           ]
                         },
                         "phone": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "politics": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -15569,7 +15887,10 @@
                           ]
                         },
                         "relationshipTypeIds": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "array",
@@ -15594,7 +15915,10 @@
                           ]
                         },
                         "religions": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "array",
@@ -15613,10 +15937,16 @@
                           "additionalProperties": true
                         },
                         "selfieVerified": {
-                          "type": "boolean"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "sexualOrientations": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "array",
@@ -15635,7 +15965,10 @@
                           "additionalProperties": true
                         },
                         "smoking": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
                               "type": "number"
@@ -15651,10 +15984,16 @@
                           "additionalProperties": true
                         },
                         "works": {
-                          "type": "object",
+                          "type": [
+                            "object",
+                            "null"
+                          ],
                           "properties": {
                             "value": {
-                              "type": "string"
+                              "type": [
+                                "string",
+                                "null"
+                              ]
                             },
                             "visible": {
                               "type": "boolean"
@@ -15692,64 +16031,22 @@
                           ]
                         }
                       },
-                      "required": [
-                        "age",
-                        "birthday",
-                        "children",
-                        "datingIntention",
-                        "datingIntentionText",
-                        "drinking",
-                        "drugs",
-                        "educationAttained",
-                        "educations",
-                        "email",
-                        "emailVerified",
-                        "ethnicities",
-                        "ethnicitiesText",
-                        "familyPlans",
-                        "firstCompletedDate",
-                        "firstName",
-                        "genderId",
-                        "genderIdentity",
-                        "genderIdentityId",
-                        "height",
-                        "hometown",
-                        "jobTitle",
-                        "languagesSpoken",
-                        "lastName",
-                        "location",
-                        "marijuana",
-                        "matchNote",
-                        "pets",
-                        "phone",
-                        "politics",
-                        "pronouns",
-                        "relationshipTypeIds",
-                        "relationshipTypesText",
-                        "religions",
-                        "selfieVerified",
-                        "sexualOrientations",
-                        "smoking",
-                        "works",
-                        "zodiac"
-                      ],
+                      "required": [],
                       "additionalProperties": true
                     },
                     "registered": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "userId": {
                       "type": "string"
                     }
                   },
                   "required": [
-                    "circleOptIn",
-                    "created",
-                    "lastActiveOptIn",
-                    "modified",
                     "paused",
                     "profile",
-                    "registered",
                     "userId"
                   ],
                   "additionalProperties": true

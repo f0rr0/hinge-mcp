@@ -273,6 +273,66 @@ function requestShape(path: string, method: string, samples: unknown[]): Schema 
   return schema;
 }
 
+function accountResponse(path: string, schema: Schema) {
+  const fields = schema.properties;
+  if (!fields) return;
+  switch (path) {
+    case "/user/v3": {
+      // PlayerResponse and PlayerApiProfileV3 both allow sparse profile data.
+      optionalFields(schema, ["userId", "profile", "paused"]);
+      optionalFields(fields.profile);
+      const profile = fields.profile?.properties;
+      optionalFields(profile?.location);
+      for (const name of ["works", "jobTitle", "hometown"]) {
+        const value = profile?.[name]?.properties?.value;
+        if (value) value.type = ["string", "null"];
+      }
+      break;
+    }
+    case "/preference/v2/selected":
+      // SelectedPreferences, DealBreakers and each gender group are sparse.
+      // A supplied range still needs both endpoints.
+      optionalFields(schema);
+      optionalFields(fields.dealbreakers);
+      optionalFields(fields.dealbreakers?.properties?.genderedAge);
+      optionalFields(fields.dealbreakers?.properties?.genderedHeight);
+      optionalFields(fields.genderedAgeRanges);
+      optionalFields(fields.genderedHeightRanges);
+      break;
+    case "/config/v3/preferences":
+      optionalFields(schema);
+      optionalFields(fields.genderedAgeRanges);
+      optionalFields(fields.genderedHeightRanges);
+      optionalFields(fields.vices);
+      optionalFields(fields.virtues);
+      optionalFields(fields.vitals);
+      break;
+    case "/config/v3":
+      optionalFields(fields.vices);
+      optionalFields(fields.virtues);
+      optionalFields(fields.vitals);
+      break;
+    case "/content/v1/settings":
+      optionalFields(schema);
+      break;
+    case "/notification/v1/settings":
+      optionalFields(fields.notification_settings);
+      optionalFields(fields.notification_settings?.properties?.email);
+      optionalFields(fields.notification_settings?.properties?.push);
+      break;
+    case "/store/v2/account":
+      optionalFields(schema);
+      optionalFields(fields.account, ["previousSubscriber"]);
+      if (fields.subscription?.properties?.billingCycleStart) {
+        fields.subscription.properties.billingCycleStart.type = ["string", "null"];
+        const required = fields.subscription.required;
+        if (required)
+          fields.subscription.required = required.filter((k) => k !== "billingCycleStart");
+      }
+      break;
+  }
+}
+
 function responseShape(path: string, method: string, samples: unknown[]): Schema {
   const schema = shape(samples);
   if (path === "/login/config" && schema.properties?.auth?.properties) {
@@ -378,6 +438,7 @@ function responseShape(path: string, method: string, samples: unknown[]): Schema
       }
     }
   }
+  if (method === "GET") accountResponse(path, schema);
   return schema;
 }
 

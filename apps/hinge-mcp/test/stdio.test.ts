@@ -57,8 +57,15 @@ test("stdio exposes reply tools by default and binds the account before native r
   }
 });
 
-test("a signed-out MCP completes the SMS and email challenges in the same client", async () => {
+test.each(["hidden traits", "malformed education", "wrong account"])(
+  "MCP saves the verified session before checking a profile with %s",
+  verifyLogin,
+);
+
+async function verifyLogin(scenario: string) {
   const phone = "+447700900123";
+  const userId = scenario === "wrong account" ? "other" : session.auth.identityId;
+  const educations = scenario === "malformed education" ? { value: [42], visible: true } : null;
   const directory = mkdtempSync(join(tmpdir(), "hinge-ts-login-"));
   const path = join(directory, "missing-session.json");
   const preload = join(directory, "auth.mjs");
@@ -71,7 +78,7 @@ test("a signed-out MCP completes the SMS and email challenges in the same client
       .map((name) => [name, visible(1)]),
   );
   const lists = Object.fromEntries(
-    ["educations", "ethnicities", "relationshipTypeIds", "religions", "sexualOrientations"]
+    ["ethnicities", "relationshipTypeIds", "religions", "sexualOrientations"]
       .map((name) => [name, visible([])]),
   );
   globalThis.fetch = async (url, init) => {
@@ -87,12 +94,13 @@ test("a signed-out MCP completes the SMS and email challenges in the same client
       case "/auth/sms/v2": return Response.json({ caseId: "case", email: "test@example.test" }, { status: 412 });
       case "/auth/device/validate": return Response.json(${JSON.stringify(session.auth)});
       case "/user/v3": return Response.json({
-        userId: "${session.auth.identityId}", circleOptIn: false, created: stamp, modified: stamp,
+        userId: "${userId}", circleOptIn: false, created: stamp, modified: stamp,
         lastActiveOptIn: false, paused: false, registered: stamp, profile: {
           age: 30, birthday: "1996-01-01", ...numeric, ...lists, datingIntentionText: null, drugs: null,
-          educationAttained: 1, email: "fixture@example.test", emailVerified: true, ethnicitiesText: null,
+          educationAttained: null, educations: ${JSON.stringify(educations)},
+          email: "fixture@example.test", emailVerified: true, ethnicitiesText: null,
           firstCompletedDate: stamp, firstName: "Fixture", lastName: "", genderId: 1, genderIdentity: null,
-          height: 170, hometown: visible(""), jobTitle: visible(""), languagesSpoken: null,
+          height: 170, hometown: null, jobTitle: null, languagesSpoken: null,
           location: { adminArea1Long: "", adminArea1Short: "", adminArea2: "", countryShort: "US",
             latitude: 0, longitude: 0, metroArea: "", metroAreaV2: "", name: "" },
           marijuana: null, matchNote: "", pets: null, phone: "${phone}", pronouns: null,
@@ -142,12 +150,20 @@ test("a signed-out MCP completes the SMS and email challenges in the same client
     expect(completed.structuredContent).toEqual({ status: "signed_in" });
     expect((await loadSession(path)).auth).toEqual(session.auth);
     const signedIn = await client.callTool({ name: "get_self_profile", arguments: {} });
-    expect(signedIn.structuredContent).toMatchObject({ account_id: session.auth.identityId });
+    if (scenario === "hidden traits") {
+      expect(signedIn.structuredContent).toMatchObject({ account_id: session.auth.identityId });
+    } else {
+      expect(signedIn.isError).toBe(true);
+      expect(signedIn.structuredContent).toEqual({
+        error: "Could not verify the Hinge profile for the saved session.",
+      });
+      expect((await loadSession(path)).auth).toEqual(session.auth);
+    }
   } finally {
     await client.close();
     rmSync(directory, { force: true, recursive: true });
   }
-});
+}
 
 test("login hides both codes and stops when device email verification is refused", async () => {
   const directory = mkdtempSync(join(tmpdir(), "hinge-ts-login-"));

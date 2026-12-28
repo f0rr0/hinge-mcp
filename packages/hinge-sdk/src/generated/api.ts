@@ -4281,20 +4281,20 @@ export interface operations {
                             readonly [key: string]: unknown;
                         };
                         readonly vices: {
-                            readonly drinking: readonly number[];
-                            readonly drugs: readonly number[];
-                            readonly marijuana: readonly number[];
-                            readonly smoking: readonly number[];
+                            readonly drinking?: readonly number[] | null;
+                            readonly drugs?: readonly number[] | null;
+                            readonly marijuana?: readonly number[] | null;
+                            readonly smoking?: readonly number[] | null;
                         } & {
                             readonly [key: string]: unknown;
                         };
                         readonly virtues: {
-                            readonly datingIntentions: readonly number[];
-                            readonly educationAttained: readonly number[];
-                            readonly languagesSpoken: readonly number[];
-                            readonly politics: readonly number[];
-                            readonly relationshipTypes: readonly number[];
-                            readonly religions: readonly number[];
+                            readonly datingIntentions?: readonly number[] | null;
+                            readonly educationAttained?: readonly number[] | null;
+                            readonly languagesSpoken?: readonly number[] | null;
+                            readonly politics?: readonly number[] | null;
+                            readonly relationshipTypes?: readonly number[] | null;
+                            readonly religions?: readonly number[] | null;
                         } & {
                             readonly [key: string]: unknown;
                         };
@@ -4368,22 +4368,22 @@ export interface operations {
                             readonly [key: string]: unknown;
                         };
                         readonly vitals: {
-                            readonly children: readonly number[];
-                            readonly ethnicities: readonly number[];
-                            readonly familyPlans: readonly number[];
-                            readonly genderIdentities: readonly number[];
-                            readonly genderIdentityGroups: {
+                            readonly children?: readonly number[] | null;
+                            readonly ethnicities?: readonly number[] | null;
+                            readonly familyPlans?: readonly number[] | null;
+                            readonly genderIdentities?: readonly number[] | null;
+                            readonly genderIdentityGroups?: ({
                                 readonly 0: readonly number[];
                                 readonly 1: readonly number[];
                                 readonly 2: readonly number[];
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly genders: readonly number[];
-                            readonly pets: readonly number[];
-                            readonly pronouns: readonly number[];
-                            readonly sexualOrientations: readonly number[];
-                            readonly zodiac: readonly number[];
+                            }) | null;
+                            readonly genders?: readonly number[] | null;
+                            readonly pets?: readonly number[] | null;
+                            readonly pronouns?: readonly number[] | null;
+                            readonly sexualOrientations?: readonly number[] | null;
+                            readonly zodiac?: readonly number[] | null;
                         } & {
                             readonly [key: string]: unknown;
                         };
@@ -4430,88 +4430,88 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": {
-                        readonly ageRange: {
+                        readonly ageRange?: ({
                             readonly max: number;
                             readonly min: number;
                         } & {
                             readonly [key: string]: unknown;
-                        };
-                        readonly genderedAgeRanges: {
-                            readonly 0: {
+                        }) | null;
+                        readonly genderedAgeRanges?: ({
+                            readonly 0?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly 1: {
+                            }) | null;
+                            readonly 1?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly 3: {
+                            }) | null;
+                            readonly 3?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
-                        readonly genderedHeightRanges: {
-                            readonly 0: {
+                        }) | null;
+                        readonly genderedHeightRanges?: ({
+                            readonly 0?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly 1: {
+                            }) | null;
+                            readonly 1?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly 3: {
+                            }) | null;
+                            readonly 3?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
-                        readonly heightRange: {
+                        }) | null;
+                        readonly heightRange?: ({
                             readonly max: number;
                             readonly min: number;
                         } & {
                             readonly [key: string]: unknown;
-                        };
-                        readonly maxDistance: number;
-                        readonly vices: {
-                            readonly drinking: readonly number[];
-                            readonly drugs: readonly number[];
-                            readonly marijuana: readonly number[];
-                            readonly smoking: readonly number[];
+                        }) | null;
+                        readonly maxDistance?: number | null;
+                        readonly vices?: ({
+                            readonly drinking?: readonly number[] | null;
+                            readonly drugs?: readonly number[] | null;
+                            readonly marijuana?: readonly number[] | null;
+                            readonly smoking?: readonly number[] | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
-                        readonly virtues: {
-                            readonly datingIntentions: readonly number[];
-                            readonly educationAttained: readonly number[];
-                            readonly politics: readonly number[];
-                            readonly relationshipTypes: readonly number[];
-                            readonly religions: readonly number[];
+                        }) | null;
+                        readonly virtues?: ({
+                            readonly datingIntentions?: readonly number[] | null;
+                            readonly educationAttained?: readonly number[] | null;
+                            readonly politics?: readonly number[] | null;
+                            readonly relationshipTypes?: readonly number[] | null;
+                            readonly religions?: readonly number[] | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
-                        readonly vitals: {
-                            readonly children: readonly number[];
-                            readonly ethnicities: readonly number[];
-                            readonly familyPlans: readonly number[];
-                            readonly genderPreferences: readonly number[];
+                        }) | null;
+                        readonly vitals?: ({
+                            readonly children?: readonly number[] | null;
+                            readonly ethnicities?: readonly number[] | null;
+                            readonly familyPlans?: readonly number[] | null;
+                            readonly genderPreferences?: readonly number[] | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
+                        }) | null;
                     } & {
                         readonly [key: string]: unknown;
                     };
@@ -5390,9 +5390,9 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": {
-                        readonly isConvoStartersOptIn: boolean;
-                        readonly isDynamicContentOrderOptIn: boolean;
-                        readonly isSmartPhotoOptIn: boolean;
+                        readonly isConvoStartersOptIn?: boolean | null;
+                        readonly isDynamicContentOrderOptIn?: boolean | null;
+                        readonly isSmartPhotoOptIn?: boolean | null;
                     } & {
                         readonly [key: string]: unknown;
                     };
@@ -7117,24 +7117,24 @@ export interface operations {
                 content: {
                     readonly "application/json": {
                         readonly notification_settings: {
-                            readonly email: {
-                                readonly announcements: boolean;
-                                readonly likes: boolean;
-                                readonly matches: boolean;
-                                readonly messages: boolean;
-                                readonly promotions: boolean;
+                            readonly email?: ({
+                                readonly announcements?: boolean | null;
+                                readonly likes?: boolean | null;
+                                readonly matches?: boolean | null;
+                                readonly messages?: boolean | null;
+                                readonly promotions?: boolean | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly push: {
-                                readonly announcements: boolean;
-                                readonly likes: boolean;
-                                readonly matches: boolean;
-                                readonly messages: boolean;
-                                readonly promotions: boolean;
+                            }) | null;
+                            readonly push?: ({
+                                readonly announcements?: boolean | null;
+                                readonly likes?: boolean | null;
+                                readonly matches?: boolean | null;
+                                readonly messages?: boolean | null;
+                                readonly promotions?: boolean | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                         } & {
                             readonly [key: string]: unknown;
                         };
@@ -7462,98 +7462,98 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": {
-                        readonly children: readonly number[];
-                        readonly datingIntentions: readonly number[];
-                        readonly dealbreakers: {
-                            readonly children: boolean;
-                            readonly datingIntentions: boolean;
-                            readonly drinking: boolean;
-                            readonly drugs: boolean;
-                            readonly educationAttained: boolean;
-                            readonly ethnicities: boolean;
-                            readonly familyPlans: boolean;
-                            readonly genderedAge: {
-                                readonly 0: boolean;
-                                readonly 1: boolean;
-                                readonly 3: boolean;
+                        readonly children?: readonly number[] | null;
+                        readonly datingIntentions?: readonly number[] | null;
+                        readonly dealbreakers?: ({
+                            readonly children?: boolean | null;
+                            readonly datingIntentions?: boolean | null;
+                            readonly drinking?: boolean | null;
+                            readonly drugs?: boolean | null;
+                            readonly educationAttained?: boolean | null;
+                            readonly ethnicities?: boolean | null;
+                            readonly familyPlans?: boolean | null;
+                            readonly genderedAge?: ({
+                                readonly 0?: boolean | null;
+                                readonly 1?: boolean | null;
+                                readonly 3?: boolean | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly genderedHeight: {
-                                readonly 0: boolean;
-                                readonly 1: boolean;
-                                readonly 3: boolean;
+                            }) | null;
+                            readonly genderedHeight?: ({
+                                readonly 0?: boolean | null;
+                                readonly 1?: boolean | null;
+                                readonly 3?: boolean | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly marijuana: boolean;
-                            readonly maxDistance: boolean;
-                            readonly politics: boolean;
-                            readonly relationshipTypes: boolean;
-                            readonly religions: boolean;
-                            readonly smoking: boolean;
+                            }) | null;
+                            readonly marijuana?: boolean | null;
+                            readonly maxDistance?: boolean | null;
+                            readonly politics?: boolean | null;
+                            readonly relationshipTypes?: boolean | null;
+                            readonly religions?: boolean | null;
+                            readonly smoking?: boolean | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
-                        readonly distanceFilterType: number;
-                        readonly drinking: readonly number[];
-                        readonly drugs: readonly number[];
-                        readonly educationAttained: readonly number[];
-                        readonly ethnicities: readonly number[];
-                        readonly familyPlans: readonly number[];
-                        readonly genderedAgeRanges: {
-                            readonly 0: {
+                        }) | null;
+                        readonly distanceFilterType?: number | null;
+                        readonly drinking?: readonly number[] | null;
+                        readonly drugs?: readonly number[] | null;
+                        readonly educationAttained?: readonly number[] | null;
+                        readonly ethnicities?: readonly number[] | null;
+                        readonly familyPlans?: readonly number[] | null;
+                        readonly genderedAgeRanges?: ({
+                            readonly 0?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly 1: {
+                            }) | null;
+                            readonly 1?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly 3: {
+                            }) | null;
+                            readonly 3?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
-                        readonly genderedHeightRanges: {
-                            readonly 0: {
+                        }) | null;
+                        readonly genderedHeightRanges?: ({
+                            readonly 0?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly 1: {
+                            }) | null;
+                            readonly 1?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly 3: {
+                            }) | null;
+                            readonly 3?: ({
                                 readonly max: number;
                                 readonly min: number;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
-                        readonly genderPreferenceId: number;
-                        readonly genderPreferences: readonly number[];
-                        readonly marijuana: readonly number[];
-                        readonly maxDistance: number;
-                        readonly politics: readonly number[];
-                        readonly relationshipTypes: readonly number[];
-                        readonly religions: readonly number[];
-                        readonly smoking: readonly number[];
-                        readonly updated: string;
+                        }) | null;
+                        readonly genderPreferenceId?: number | null;
+                        readonly genderPreferences?: readonly number[] | null;
+                        readonly marijuana?: readonly number[] | null;
+                        readonly maxDistance?: number | null;
+                        readonly politics?: readonly number[] | null;
+                        readonly relationshipTypes?: readonly number[] | null;
+                        readonly religions?: readonly number[] | null;
+                        readonly smoking?: readonly number[] | null;
+                        readonly updated?: string | null;
                         readonly ageRange?: components["schemas"]["RangeDetails"] | null;
                         readonly heightRange?: components["schemas"]["RangeDetails"] | null;
                         readonly distancePolygon?: readonly (readonly number[])[] | null;
@@ -8825,19 +8825,19 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": {
-                        readonly account: {
-                            readonly previousAlcPriorityLikePurchaser: boolean;
-                            readonly previousBoostPurchaser: boolean;
-                            readonly previousDayPassPurchaser: boolean;
+                        readonly account?: ({
+                            readonly previousAlcPriorityLikePurchaser?: boolean | null;
+                            readonly previousBoostPurchaser?: boolean | null;
+                            readonly previousDayPassPurchaser?: boolean | null;
                             readonly previousSubscriber: boolean;
-                            readonly previousSuperboostPurchaser: boolean;
-                            readonly previousSuperlikePurchaser: boolean;
+                            readonly previousSuperboostPurchaser?: boolean | null;
+                            readonly previousSuperlikePurchaser?: boolean | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
-                        readonly subscription: {
+                        }) | null;
+                        readonly subscription?: ({
                             readonly autoRenew: boolean;
-                            readonly billingCycleStart: string;
+                            readonly billingCycleStart?: string | null;
                             readonly end: string;
                             readonly name: string;
                             readonly provider: number;
@@ -8847,7 +8847,7 @@ export interface operations {
                             readonly unitType: string;
                         } & {
                             readonly [key: string]: unknown;
-                        };
+                        }) | null;
                     } & {
                         readonly [key: string]: unknown;
                     };
@@ -9555,163 +9555,163 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": {
-                        readonly circleOptIn: boolean;
-                        readonly created: string;
-                        readonly lastActiveOptIn: boolean;
-                        readonly modified: string;
+                        readonly circleOptIn?: boolean | null;
+                        readonly created?: string | null;
+                        readonly lastActiveOptIn?: boolean | null;
+                        readonly modified?: string | null;
                         readonly paused: boolean;
                         readonly profile: {
-                            readonly age: number;
-                            readonly birthday: string;
-                            readonly children: {
+                            readonly age?: number | null;
+                            readonly birthday?: string | null;
+                            readonly children?: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly datingIntention: {
+                            }) | null;
+                            readonly datingIntention?: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly datingIntentionText: null | string;
-                            readonly drinking: {
+                            }) | null;
+                            readonly datingIntentionText?: null | string;
+                            readonly drinking?: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly drugs: null | ({
+                            }) | null;
+                            readonly drugs?: null | ({
                                 readonly value?: number | null;
                                 readonly visible?: boolean | null;
                             } & {
                                 readonly [key: string]: unknown;
                             });
-                            readonly educationAttained: number;
-                            readonly educations: {
+                            readonly educationAttained?: number | null;
+                            readonly educations?: ({
                                 readonly value: readonly string[];
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly email: string;
-                            readonly emailVerified: boolean;
-                            readonly ethnicities: {
+                            }) | null;
+                            readonly email?: string | null;
+                            readonly emailVerified?: boolean | null;
+                            readonly ethnicities?: ({
                                 readonly value: readonly number[];
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly ethnicitiesText: string | null;
-                            readonly familyPlans: {
+                            }) | null;
+                            readonly ethnicitiesText?: string | null;
+                            readonly familyPlans?: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly firstCompletedDate: string;
-                            readonly firstName: string;
-                            readonly genderId: number;
-                            readonly genderIdentity: string | null;
-                            readonly genderIdentityId: {
+                            }) | null;
+                            readonly firstCompletedDate?: string | null;
+                            readonly firstName?: string | null;
+                            readonly genderId?: number | null;
+                            readonly genderIdentity?: string | null;
+                            readonly genderIdentityId?: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly height: number;
-                            readonly hometown: {
-                                readonly value: string;
+                            }) | null;
+                            readonly height?: number | null;
+                            readonly hometown?: ({
+                                readonly value: string | null;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly jobTitle: {
-                                readonly value: string;
+                            }) | null;
+                            readonly jobTitle?: ({
+                                readonly value: string | null;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly languagesSpoken: null | ({
+                            }) | null;
+                            readonly languagesSpoken?: null | ({
                                 readonly value?: readonly number[] | null;
                                 readonly visible?: boolean | null;
                             } & {
                                 readonly [key: string]: unknown;
                             });
-                            readonly lastName: string;
-                            readonly location: {
-                                readonly adminArea1Long: string;
-                                readonly adminArea1Short: string;
-                                readonly adminArea2: string;
-                                readonly countryShort: string;
-                                readonly latitude: number;
-                                readonly longitude: number;
-                                readonly metroArea: string;
-                                readonly metroAreaV2: string;
-                                readonly name: string;
+                            readonly lastName?: string | null;
+                            readonly location?: ({
+                                readonly adminArea1Long?: string | null;
+                                readonly adminArea1Short?: string | null;
+                                readonly adminArea2?: string | null;
+                                readonly countryShort?: string | null;
+                                readonly latitude?: number | null;
+                                readonly longitude?: number | null;
+                                readonly metroArea?: string | null;
+                                readonly metroAreaV2?: string | null;
+                                readonly name?: string | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly marijuana: null | ({
+                            }) | null;
+                            readonly marijuana?: null | ({
                                 readonly value?: number | null;
                                 readonly visible?: boolean | null;
                             } & {
                                 readonly [key: string]: unknown;
                             });
-                            readonly matchNote: string;
-                            readonly pets: null | ({
+                            readonly matchNote?: string | null;
+                            readonly pets?: null | ({
                                 readonly value?: readonly number[] | null;
                                 readonly visible?: boolean | null;
                             } & {
                                 readonly [key: string]: unknown;
                             });
-                            readonly phone: string;
-                            readonly politics: {
+                            readonly phone?: string | null;
+                            readonly politics?: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly pronouns: null | ({
+                            }) | null;
+                            readonly pronouns?: null | ({
                                 readonly value?: readonly number[] | null;
                                 readonly visible?: boolean | null;
                             } & {
                                 readonly [key: string]: unknown;
                             });
-                            readonly relationshipTypeIds: {
+                            readonly relationshipTypeIds?: ({
                                 readonly value: readonly number[];
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly relationshipTypesText: string | null;
-                            readonly religions: {
+                            }) | null;
+                            readonly relationshipTypesText?: string | null;
+                            readonly religions?: ({
                                 readonly value: readonly number[];
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly selfieVerified: boolean;
-                            readonly sexualOrientations: {
+                            }) | null;
+                            readonly selfieVerified?: boolean | null;
+                            readonly sexualOrientations?: ({
                                 readonly value: readonly number[];
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly smoking: {
+                            }) | null;
+                            readonly smoking?: ({
                                 readonly value: number;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly works: {
-                                readonly value: string;
+                            }) | null;
+                            readonly works?: ({
+                                readonly value: string | null;
                                 readonly visible: boolean;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly zodiac: null | ({
+                            }) | null;
+                            readonly zodiac?: null | ({
                                 readonly value?: number | null;
                                 readonly visible?: boolean | null;
                             } & {
@@ -9720,7 +9720,7 @@ export interface operations {
                         } & {
                             readonly [key: string]: unknown;
                         };
-                        readonly registered: string;
+                        readonly registered?: string | null;
                         readonly userId: string;
                     } & {
                         readonly [key: string]: unknown;
