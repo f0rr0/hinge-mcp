@@ -1,6 +1,26 @@
 import { expect, test } from "bun:test";
+import spec from "../openapi/hinge.openapi.json";
 import { HingeClient, presentPreferences } from "../src";
+import { validate } from "../src/contracts";
 import { session } from "./fixture";
+
+test("every self-profile field and preference accepts omission and explicit null", () => {
+  const profile =
+    spec.paths["/user/v3"].get.responses[200].content["application/json"].schema.properties.profile;
+  const preferences =
+    spec.paths["/preference/v2/selected"].get.responses[200].content["application/json"].schema;
+  for (const model of [
+    profile,
+    profile.properties.location,
+    preferences,
+    preferences.properties.dealbreakers,
+  ]) {
+    validate(model, {}, "empty account fields");
+    for (const name of Object.keys(model.properties)) {
+      validate(model, { [name]: null }, `nullable account field ${name}`);
+    }
+  }
+});
 
 test("self profiles allow partial attributes and locations but still bind the user", async () => {
   const base = { userId: session.auth.identityId, paused: false };

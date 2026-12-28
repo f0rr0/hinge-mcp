@@ -6,6 +6,7 @@ import { contentRoutes } from "./native-content";
 import { moderationRoutes } from "./native-moderation";
 import { appendNativeRoutes } from "./native-routes";
 import { socialRoutes } from "./native-social";
+import { optionalFields, type Schema } from "./response-fields";
 
 // Offline only. The export_corpus.py audit produces this input from HAR and mitmproxy
 // recordings. Read only structural facts here and never echo capture data.
@@ -21,23 +22,6 @@ type Capture = {
   request: Wire;
   response: Wire | null;
   is_replay: boolean;
-};
-type Schema = {
-  $ref?: string;
-  type?: string | readonly string[];
-  const?: string | number | boolean;
-  format?: string;
-  pattern?: string;
-  minimum?: number;
-  properties?: Record<string, Schema>;
-  required?: string[];
-  items?: Schema;
-  additionalProperties?: boolean | Schema;
-  anyOf?: Schema[];
-  minLength?: number;
-  minItems?: number;
-  maxItems?: number;
-  uniqueItems?: boolean;
 };
 
 const api = "prod-api.hingeaws.net";
@@ -207,18 +191,6 @@ function requestShape(path: string, method: string, samples: unknown[]): Schema 
     });
   }
   return schema;
-}
-
-// These native response models have optional fields even when a single account
-// populated every field in the capture. Retain each supplied value's schema.
-function optionalFields(model: Schema | undefined, keep: string[] = []) {
-  if (!model?.properties) return;
-  if (model.required) model.required = model.required.filter((key) => keep.includes(key));
-  for (const [name, field] of Object.entries(model.properties)) {
-    if (!keep.includes(name) && typeof field.type === "string" && field.type !== "null") {
-      field.type = [field.type, "null"];
-    }
-  }
 }
 
 function accountResponse(path: string, schema: Schema) {
