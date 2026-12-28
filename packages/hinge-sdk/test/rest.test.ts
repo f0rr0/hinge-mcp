@@ -222,7 +222,7 @@ test("a cancelled or ineligible write does not dispatch; unknown outcome stops s
 });
 
 test("SMS actions carry only the configured installation context and persist auth with cookies", async () => {
-  const signedOut = newSession();
+  const signedOut = { ...newSession(), pendingPhoneHash: "a".repeat(64) };
   const { device } = signedOut;
   const sends: Request[] = [];
   const client = new HingeClient({
@@ -289,6 +289,7 @@ test("SMS actions carry only the configured installation context and persist aut
     expect((await stat(path)).mode & 0o777).toBe(0o600);
     const restored = await loadSession(path);
     expect(restored.auth).toEqual(session.auth);
+    expect(restored.pendingPhoneHash).toBeUndefined();
     expect(restored.cookies).toHaveLength(1);
     const link = join(directory, "link.json");
     await symlink(path, link);

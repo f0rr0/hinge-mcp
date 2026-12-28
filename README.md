@@ -62,6 +62,11 @@ Restart your client after setup. In ChatGPT Desktop, start a local chat.
 Start a chat in your client, ask **“Sign in to Hinge”**, and follow the prompts.
 To enter your codes in the terminal, run `hinge-mcp login`.
 
+If Hinge rejects SMS verification with HTTP 401, check the number and the latest
+SMS for that sign-in. An email code is only needed when Hinge requests one.
+If the problem continues, check the Hinge app. Keep your number, verification
+codes and session file private when reporting the error.
+
 If a chat is unavailable, you can ask for feedback using a redacted excerpt.
 Drafts stay unsent until you ask to send specific text to a specific match.
 Hinge MCP rechecks the conversation before sending.
