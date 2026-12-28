@@ -137,7 +137,6 @@ test.each([undefined, "Where was that hike?"])(
                   lastName: "",
                   height: 170,
                   location: { name: "Example neighborhood" },
-                  screenshotProtected: false,
                 },
               },
             ]);
@@ -185,6 +184,7 @@ test.each([undefined, "Where was that hike?"])(
           confirm: true,
         };
         expect((await call("get_discover_profile")).structuredContent).toMatchObject({
+          profile: { id: peer, name: "Alex" },
           photos: [{ photo_id: photo.contentId }],
         });
         expect((await call("send_photo_like", { ...target, photo_id: "elsewhere" })).isError).toBe(

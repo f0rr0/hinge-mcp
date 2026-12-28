@@ -365,6 +365,34 @@ test("device email verification uses only the case and device from the current l
   }
 });
 
+test("public profiles can omit screenshotProtected and hide traits without losing validation", async () => {
+  const profile = {
+    firstName: "Alex",
+    lastName: "",
+    age: 30,
+    height: 178,
+    location: { name: "Example" },
+  };
+  const input = { body: { ids: ["peer"], viewToken: "view" } };
+  let fields: Record<string, unknown> = {};
+  const client = new HingeClient({
+    session,
+    fetch: async () => Response.json([{ userId: "peer", profile: { ...profile, ...fields } }]),
+  });
+  try {
+    const read = () => client.read("getPublicProfiles", input);
+    expect((await read()).data[0]?.profile).toEqual(profile);
+    fields = { screenshotProtected: true, educations: null, hometown: null, drinking: null };
+    expect((await read()).data[0]?.profile).toMatchObject(fields);
+    fields = { screenshotProtected: "false" };
+    await expect(read()).rejects.toThrow("/0/profile/screenshotProtected");
+    fields = { educations: [42] };
+    await expect(read()).rejects.toThrow("/0/profile/educations");
+  } finally {
+    client.close();
+  }
+});
+
 test("profile presentation uses verified enum labels and leaves unknown IDs numeric", () => {
   expect(label("Drinking", 1)).toBe("Yes");
   expect(label("Drinking", 3)).toBe("No");

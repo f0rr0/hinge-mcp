@@ -9855,23 +9855,23 @@ export interface operations {
                     readonly "application/json": readonly ({
                         readonly profile: {
                             readonly age: number;
-                            readonly children?: number;
+                            readonly children?: number | null;
                             readonly circleMember?: boolean;
-                            readonly datingIntention?: number;
-                            readonly datingIntentionText?: string;
+                            readonly datingIntention?: number | null;
+                            readonly datingIntentionText?: string | null;
                             readonly didjustJoin?: boolean;
-                            readonly drinking?: number;
-                            readonly drugs?: number;
-                            readonly educations?: readonly string[];
-                            readonly ethnicities?: readonly number[];
-                            readonly ethnicitiesText?: string;
-                            readonly familyPlans?: number;
+                            readonly drinking?: number | null;
+                            readonly drugs?: number | null;
+                            readonly educations?: readonly string[] | null;
+                            readonly ethnicities?: readonly number[] | null;
+                            readonly ethnicitiesText?: string | null;
+                            readonly familyPlans?: number | null;
                             readonly firstName: string;
-                            readonly genderIdentityId?: number;
+                            readonly genderIdentityId?: number | null;
                             readonly height: number;
-                            readonly hometown?: string;
-                            readonly jobTitle?: string;
-                            readonly languagesSpoken?: readonly number[];
+                            readonly hometown?: string | null;
+                            readonly jobTitle?: string | null;
+                            readonly languagesSpoken?: readonly number[] | null;
                             readonly lastActiveStatusId?: number;
                             readonly lastName: string;
                             readonly location: {
@@ -9879,19 +9879,19 @@ export interface operations {
                             } & {
                                 readonly [key: string]: unknown;
                             };
-                            readonly marijuana?: number;
-                            readonly pets?: readonly number[];
-                            readonly politics?: number;
-                            readonly pronouns?: readonly number[];
-                            readonly relationshipTypeIds?: readonly number[];
-                            readonly relationshipTypesText?: string;
-                            readonly religions?: readonly number[];
-                            readonly screenshotProtected: boolean;
+                            readonly marijuana?: number | null;
+                            readonly pets?: readonly number[] | null;
+                            readonly politics?: number | null;
+                            readonly pronouns?: readonly number[] | null;
+                            readonly relationshipTypeIds?: readonly number[] | null;
+                            readonly relationshipTypesText?: string | null;
+                            readonly religions?: readonly number[] | null;
+                            readonly screenshotProtected?: boolean;
                             readonly selfieVerified?: boolean;
-                            readonly sexualOrientations?: readonly number[];
-                            readonly smoking?: number;
-                            readonly works?: string;
-                            readonly zodiac?: number;
+                            readonly sexualOrientations?: readonly number[] | null;
+                            readonly smoking?: number | null;
+                            readonly works?: string | null;
+                            readonly zodiac?: number | null;
                             readonly educationAttained?: number | null;
                         } & {
                             readonly [key: string]: unknown;

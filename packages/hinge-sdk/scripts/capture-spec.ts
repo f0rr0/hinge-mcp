@@ -232,8 +232,19 @@ function responseShape(path: string, method: string, samples: unknown[]): Schema
   ) {
     schema.properties.limit = { $ref: "#/components/schemas/RatingLimit" };
   }
-  if (path === "/user/v3/public" && schema.items?.properties?.profile?.properties) {
-    schema.items.properties.profile.properties.educationAttained = { type: ["integer", "null"] };
+  const profile = schema.items?.properties?.profile;
+  if (path === "/user/v3/public" && profile?.properties) {
+    profile.properties.educationAttained = { type: ["integer", "null"] };
+    if (profile.required) {
+      profile.required = profile.required.filter((key) => key !== "screenshotProtected");
+    }
+    // Hidden traits can be omitted or explicitly null. Keep flags and required fields strict.
+    for (const [name, field] of Object.entries(profile.properties)) {
+      if (profile.required?.includes(name) || name === "lastActiveStatusId") continue;
+      if (field.type === "number" || field.type === "string" || field.type === "array") {
+        field.type = [field.type, "null"];
+      }
+    }
   }
   if (path === "/preference/v2/selected" && method === "GET" && schema.properties) {
     const range: Schema = { $ref: "#/components/schemas/RangeDetails" };
