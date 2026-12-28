@@ -58,12 +58,12 @@ test("match videos can omit the prompt ID and top-left x coordinate", async () =
         ? Response.json({ connections: [match], viewToken: "fixture", yourTurnMatchLimit: 8 })
         : Response.json(match),
   });
-  expect((await client.read("listConnections")).data.connections[0]?.sentContent[0]?.video).toEqual(
-    video,
-  );
   expect(
-    (await client.read("getConnectionDetail", { path: { subjectId: "peer" } })).data.sentContent[0]
-      ?.video,
+    (await client.read("listConnections")).data.connections[0]?.sentContent?.[0]?.video,
+  ).toEqual(video);
+  expect(
+    (await client.read("getConnectionDetail", { path: { subjectId: "peer" } })).data
+      .sentContent?.[0]?.video,
   ).toEqual(video);
 });
 
@@ -397,6 +397,34 @@ test("device email verification uses only the case and device from the current l
         body: { ...body, caseId: "fixture-case" },
       }),
     ).rejects.toThrow("challenge issued");
+  } finally {
+    client.close();
+  }
+});
+
+test("public profiles can omit screenshotProtected and hide traits without losing validation", async () => {
+  const profile = {
+    firstName: "Alex",
+    lastName: "",
+    age: 30,
+    height: 178,
+    location: { name: "Example" },
+  };
+  const input = { body: { ids: ["peer"], viewToken: "view" } };
+  let fields: Record<string, unknown> = {};
+  const client = new HingeClient({
+    session,
+    fetch: async () => Response.json([{ userId: "peer", profile: { ...profile, ...fields } }]),
+  });
+  try {
+    const read = () => client.read("getPublicProfiles", input);
+    expect((await read()).data[0]?.profile).toEqual(profile);
+    fields = { screenshotProtected: true, educations: null, hometown: null, drinking: null };
+    expect((await read()).data[0]?.profile).toMatchObject(fields);
+    fields = { screenshotProtected: "false" };
+    await expect(read()).rejects.toThrow("/0/profile/screenshotProtected");
+    fields = { educations: [42] };
+    await expect(read()).rejects.toThrow("/0/profile/educations");
   } finally {
     client.close();
   }

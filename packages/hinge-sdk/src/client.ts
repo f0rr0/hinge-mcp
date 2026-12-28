@@ -663,7 +663,7 @@ export class HingeClient {
       if (limit?.skipUndos !== undefined) this.#skipUndosLeft = limit.skipUndos;
     }
     if (operation === "getLikeLimit" || operation === "consumeSkipUndo") {
-      this.#skipUndosLeft = (data as ResponseData<"getLikeLimit">).skipUndosLeft;
+      this.#skipUndosLeft = (data as ResponseData<"getLikeLimit">).skipUndosLeft ?? undefined;
     }
     if (operation === "getStoreBoost") {
       const { remaining } = data as ResponseData<"getStoreBoost">;

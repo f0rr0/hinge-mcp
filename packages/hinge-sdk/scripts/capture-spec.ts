@@ -6,6 +6,7 @@ import { contentRoutes } from "./native-content";
 import { moderationRoutes } from "./native-moderation";
 import { appendNativeRoutes } from "./native-routes";
 import { socialRoutes } from "./native-social";
+import { optionalFields, type Schema } from "./response-fields";
 
 // Offline only. The export_corpus.py audit produces this input from HAR and mitmproxy
 // recordings. Read only structural facts here and never echo capture data.
@@ -21,23 +22,6 @@ type Capture = {
   request: Wire;
   response: Wire | null;
   is_replay: boolean;
-};
-type Schema = {
-  $ref?: string;
-  type?: string | readonly string[];
-  const?: string | number | boolean;
-  format?: string;
-  pattern?: string;
-  minimum?: number;
-  properties?: Record<string, Schema>;
-  required?: string[];
-  items?: Schema;
-  additionalProperties?: boolean | Schema;
-  anyOf?: Schema[];
-  minLength?: number;
-  minItems?: number;
-  maxItems?: number;
-  uniqueItems?: boolean;
 };
 
 const api = "prod-api.hingeaws.net";
@@ -123,6 +107,86 @@ function shape(values: unknown[], request = false): Schema {
     }
   }
   return variants.length === 1 && variants[0] ? variants[0] : { anyOf: variants };
+}
+
+// Photo and answer metadata varies across public profiles, prompts and matches.
+// Keep the identity of each response and any data used to authorize writes strict.
+function socialResponse(path: string, method: string, schema: Schema) {
+  const fields = schema.properties;
+  const entry = schema.items?.properties;
+  if (path === "/user/v3/public" && entry?.profile?.properties) {
+    entry.profile.properties.educationAttained = { type: ["integer", "null"] };
+    optionalFields(entry.profile);
+    optionalFields(entry.profile.properties.location);
+  }
+  if (path === "/content/v2/public" || (path === "/content/v2" && method === "GET")) {
+    const wrapper = path === "/content/v2/public" ? schema.items : schema;
+    optionalFields(wrapper, ["userId"]);
+    const content = wrapper?.properties?.content;
+    optionalFields(content);
+    const media = content?.properties;
+    optionalFields(media?.photos?.items, ["url"]);
+    const answer = media?.answers?.items;
+    optionalFields(answer);
+    optionalFields(answer?.properties?.feedback);
+    optionalFields(answer?.properties?.transcriptionMetadata);
+    optionalFields(media?.endorsements?.items, [
+      "contentId",
+      "contentType",
+      "endorserName",
+      "promptId",
+      "relationship",
+    ]);
+    optionalFields(media?.endorsements?.items?.properties?.transcriptionMetadata);
+    optionalFields(media?.dateIdea);
+    optionalFields(media?.promptPoll);
+    optionalFields(media?.videoPrompt);
+  }
+  if (path === "/rec/v2" && fields) {
+    const feed = fields.feeds?.items;
+    optionalFields(feed, ["id", "origin", "permission", "subjects"]);
+    optionalFields(fields.activePills?.items, ["id", "pillType"]);
+    const subject = feed?.properties?.subjects?.items;
+    optionalFields(subject, ["subjectId", "ratingToken"]);
+    if (subject?.properties) {
+      // The original sample only contained null enhancements and placeholder pairing keys.
+      subject.properties.enhancements = { type: ["object", "null"], additionalProperties: true };
+      const pairing = subject.properties.pairing?.anyOf?.find((part) => part.type === "object");
+      optionalFields(pairing);
+      optionalFields(pairing?.properties?.sender);
+      optionalFields(pairing?.properties?.unused3);
+    }
+    if (schema.required) schema.required = schema.required.filter((key) => key !== "cacheControl");
+  }
+  if (path === "/standouts/v3") {
+    optionalFields(schema, ["status"]);
+    const item = fields?.standouts?.items;
+    optionalFields(item, ["subjectId", "ratingToken"]);
+    optionalFields(item?.properties?.content);
+  }
+  if (path === "/likelimit" || path === "/likelimit/consume") {
+    optionalFields(schema, ["likesLeft", "freeSuperlikesLeft", "superlikesLeft"]);
+  }
+  if (path === "/like/v2" || path === "/like/subject/{subjectId}") {
+    if (path === "/like/v2")
+      optionalFields(schema, ["likes", "hiddenLikes", "sorts", "sortedLikes"]);
+    const like = path === "/like/v2" ? fields?.likes?.items : schema;
+    optionalFields(like, ["subjectId", "playerId"]);
+    optionalFields(like?.properties?.rating);
+    optionalLikedContent(like?.properties?.rating?.properties?.content?.items);
+  }
+  if (path === "/connection/v2" || path === "/connection/subject/{subjectId}") {
+    if (path === "/connection/v2") optionalFields(schema, ["connections", "yourTurnMatchLimit"]);
+    const match = path === "/connection/v2" ? fields?.connections?.items : schema;
+    optionalFields(match, ["subjectId", "chatEnded", "chatEndedByMe", "isHidden", "showLaneNudge"]);
+    optionalLikedContent(match?.properties?.sentContent?.items);
+  }
+}
+
+function optionalLikedContent(item: Schema | undefined) {
+  // ApiLikedContent is a union. The captured Like detail happened to contain a photo.
+  optionalFields(item);
+  for (const name of ["photo", "video", "prompt"]) optionalFields(item?.properties?.[name]);
 }
 
 const nativePatches = {
@@ -234,7 +298,10 @@ function responseShape(path: string, method: string, samples: unknown[]): Schema
     schema.properties.returningUser = { type: ["boolean", "null"] };
   }
   if (path === "/rec/v2" && schema.properties?.feeds?.items?.properties?.preview) {
-    schema.properties.feeds.items.properties.preview = { type: ["object", "null"] };
+    schema.properties.feeds.items.properties.preview = {
+      type: ["object", "null"],
+      additionalProperties: true,
+    };
   }
   if (path === "/connection/v2" || path === "/connection/subject/{subjectId}") {
     const connection = path === "/connection/v2" ? schema.properties?.connections?.items : schema;
@@ -254,9 +321,7 @@ function responseShape(path: string, method: string, samples: unknown[]): Schema
   ) {
     schema.properties.limit = { $ref: "#/components/schemas/RatingLimit" };
   }
-  if (path === "/user/v3/public" && schema.items?.properties?.profile?.properties) {
-    schema.items.properties.profile.properties.educationAttained = { type: ["integer", "null"] };
-  }
+  socialResponse(path, method, schema);
   if (path === "/preference/v2/selected" && method === "GET" && schema.properties) {
     const range: Schema = { $ref: "#/components/schemas/RangeDetails" };
     Object.assign(schema.properties, {
