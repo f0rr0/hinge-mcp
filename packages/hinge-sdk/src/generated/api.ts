@@ -4631,14 +4631,14 @@ export interface operations {
                     readonly "application/json": {
                         readonly chatEnded: boolean;
                         readonly chatEndedByMe: boolean;
-                        readonly initiatedWith: string;
-                        readonly initiatorId: string;
+                        readonly initiatedWith?: string | null;
+                        readonly initiatorId?: string | null;
                         readonly isHidden: boolean;
-                        readonly originatedFromPriorityLike: boolean;
-                        readonly receivedTime: string;
-                        readonly sentContent: readonly ({
-                            readonly photo?: {
-                                readonly boundingBox: {
+                        readonly originatedFromPriorityLike?: boolean | null;
+                        readonly receivedTime?: string | null;
+                        readonly sentContent?: readonly ({
+                            readonly photo?: ({
+                                readonly boundingBox?: ({
                                     readonly bottomRight: {
                                         readonly x: number;
                                         readonly y: number;
@@ -4652,15 +4652,15 @@ export interface operations {
                                     };
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly cdnId?: string;
-                                readonly contentId?: string;
-                                readonly url: string;
+                                }) | null;
+                                readonly cdnId?: string | null;
+                                readonly contentId?: string | null;
+                                readonly url?: string | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly video?: {
-                                readonly boundingBox: {
+                            }) | null;
+                            readonly video?: ({
+                                readonly boundingBox?: ({
                                     readonly bottomRight: {
                                         readonly x: number;
                                         readonly y: number;
@@ -4674,24 +4674,24 @@ export interface operations {
                                     };
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly cdnId: string;
-                                readonly contentId: string;
-                                readonly promptId?: string;
-                                readonly thumbnail: string;
-                                readonly url: string;
+                                }) | null;
+                                readonly cdnId?: string | null;
+                                readonly contentId?: string | null;
+                                readonly promptId?: string | null;
+                                readonly thumbnail?: string | null;
+                                readonly url?: string | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                         } & {
                             readonly [key: string]: unknown;
-                        })[];
-                        readonly sentTime: string;
-                        readonly showLaneButtons: boolean;
+                        })[] | null;
+                        readonly sentTime?: string | null;
+                        readonly showLaneButtons?: boolean | null;
                         readonly showLaneNudge: boolean;
-                        readonly source: string;
+                        readonly source?: string | null;
                         readonly subjectId: string;
-                        readonly viewToken: string;
+                        readonly viewToken?: string | null;
                     } & {
                         readonly [key: string]: unknown;
                     };
@@ -4773,16 +4773,16 @@ export interface operations {
                         readonly connections: readonly ({
                             readonly chatEnded: boolean;
                             readonly chatEndedByMe: boolean;
-                            readonly initiatedWith: string;
-                            readonly initiatorId: string;
+                            readonly initiatedWith?: string | null;
+                            readonly initiatorId?: string | null;
                             readonly isHidden: boolean;
-                            readonly lastReplied?: number;
-                            readonly originatedFromPriorityLike: boolean;
-                            readonly receivedTime: string;
-                            readonly sentContent: readonly ({
-                                readonly comment?: string;
-                                readonly photo?: {
-                                    readonly boundingBox: {
+                            readonly lastReplied?: number | null;
+                            readonly originatedFromPriorityLike?: boolean | null;
+                            readonly receivedTime?: string | null;
+                            readonly sentContent?: readonly ({
+                                readonly comment?: string | null;
+                                readonly photo?: ({
+                                    readonly boundingBox?: ({
                                         readonly bottomRight: {
                                             readonly x: number;
                                             readonly y: number;
@@ -4796,22 +4796,22 @@ export interface operations {
                                         };
                                     } & {
                                         readonly [key: string]: unknown;
-                                    };
-                                    readonly cdnId?: string;
-                                    readonly contentId?: string;
-                                    readonly url: string;
+                                    }) | null;
+                                    readonly cdnId?: string | null;
+                                    readonly contentId?: string | null;
+                                    readonly url?: string | null;
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly prompt?: {
-                                    readonly answer: string;
-                                    readonly contentId: string;
-                                    readonly question: string;
+                                }) | null;
+                                readonly prompt?: ({
+                                    readonly answer?: string | null;
+                                    readonly contentId?: string | null;
+                                    readonly question?: string | null;
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly video?: {
-                                    readonly boundingBox: {
+                                }) | null;
+                                readonly video?: ({
+                                    readonly boundingBox?: ({
                                         readonly bottomRight: {
                                             readonly x: number;
                                             readonly y: number;
@@ -4825,27 +4825,27 @@ export interface operations {
                                         };
                                     } & {
                                         readonly [key: string]: unknown;
-                                    };
-                                    readonly cdnId: string;
-                                    readonly contentId: string;
-                                    readonly promptId?: string;
-                                    readonly thumbnail: string;
-                                    readonly url: string;
+                                    }) | null;
+                                    readonly cdnId?: string | null;
+                                    readonly contentId?: string | null;
+                                    readonly promptId?: string | null;
+                                    readonly thumbnail?: string | null;
+                                    readonly url?: string | null;
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
+                                }) | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            })[];
-                            readonly sentTime: string;
-                            readonly showLaneButtons: boolean;
+                            })[] | null;
+                            readonly sentTime?: string | null;
+                            readonly showLaneButtons?: boolean | null;
                             readonly showLaneNudge: boolean;
-                            readonly source: string;
+                            readonly source?: string | null;
                             readonly subjectId: string;
                         } & {
                             readonly [key: string]: unknown;
                         })[];
-                        readonly viewToken: string;
+                        readonly viewToken?: string | null;
                         readonly yourTurnMatchLimit: number;
                     } & {
                         readonly [key: string]: unknown;
@@ -5494,46 +5494,46 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": {
-                        readonly content: {
-                            readonly answers: readonly ({
-                                readonly contentId: string;
-                                readonly feedback: {
-                                    readonly detail: string;
-                                    readonly evaluation: string;
-                                    readonly feedbackToken: string;
+                        readonly content?: ({
+                            readonly answers?: readonly ({
+                                readonly contentId?: string | null;
+                                readonly feedback?: ({
+                                    readonly detail?: string | null;
+                                    readonly evaluation?: string | null;
+                                    readonly feedbackToken?: string | null;
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly position: number;
-                                readonly questionId: string;
-                                readonly response: string;
-                                readonly transcriptionMetadata: {
+                                }) | null;
+                                readonly position?: number | null;
+                                readonly questionId?: string | null;
+                                readonly response?: string | null;
+                                readonly transcriptionMetadata?: {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly type: string;
+                                } | null;
+                                readonly type?: string | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            })[];
+                            })[] | null;
                             readonly endorsements?: readonly ({
-                                readonly cdnId: string;
-                                readonly cdnUrl: string;
+                                readonly cdnId?: string | null;
+                                readonly cdnUrl?: string | null;
                                 readonly contentId: string;
                                 readonly contentType: number;
-                                readonly createdAt: string;
+                                readonly createdAt?: string | null;
                                 readonly endorserName: string;
-                                readonly height: number;
+                                readonly height?: number | null;
                                 readonly promptId: string;
                                 readonly relationship: string;
-                                readonly status: number;
-                                readonly transcriptionMetadata: {
+                                readonly status?: number | null;
+                                readonly transcriptionMetadata?: {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly width: number;
+                                } | null;
+                                readonly width?: number | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            })[];
-                            readonly photos: readonly ({
-                                readonly boundingBox: {
+                            })[] | null;
+                            readonly photos?: readonly ({
+                                readonly boundingBox?: ({
                                     readonly bottomRight: {
                                         readonly x: number;
                                         readonly y: number;
@@ -5548,24 +5548,24 @@ export interface operations {
                                     };
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly caption: string;
-                                readonly cdnId: string;
-                                readonly contentId: string;
-                                readonly height: number;
-                                readonly location: string;
-                                readonly pHash: string;
-                                readonly selfieVerified: boolean;
-                                readonly source: string;
-                                readonly sourceId: string;
+                                }) | null;
+                                readonly caption?: string | null;
+                                readonly cdnId?: string | null;
+                                readonly contentId?: string | null;
+                                readonly height?: number | null;
+                                readonly location?: string | null;
+                                readonly pHash?: string | null;
+                                readonly selfieVerified?: boolean | null;
+                                readonly source?: string | null;
+                                readonly sourceId?: string | null;
                                 readonly url: string;
-                                readonly width: number;
+                                readonly width?: number | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            })[];
+                            })[] | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
+                        }) | null;
                     } & {
                         readonly [key: string]: unknown;
                     };
@@ -5603,57 +5603,57 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": readonly ({
-                        readonly content: {
-                            readonly answers: readonly ({
-                                readonly cdnId?: string;
-                                readonly contentId: string;
-                                readonly position: number;
-                                readonly questionId: string;
-                                readonly response?: string;
-                                readonly transcription?: string;
-                                readonly transcriptionMetadata: {
-                                    readonly languageCode?: string;
-                                    readonly status?: string;
+                        readonly content?: ({
+                            readonly answers?: readonly ({
+                                readonly cdnId?: string | null;
+                                readonly contentId?: string | null;
+                                readonly position?: number | null;
+                                readonly questionId?: string | null;
+                                readonly response?: string | null;
+                                readonly transcription?: string | null;
+                                readonly transcriptionMetadata?: ({
+                                    readonly languageCode?: string | null;
+                                    readonly status?: string | null;
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly type: string;
-                                readonly url?: string;
-                                readonly waveform?: string;
+                                }) | null;
+                                readonly type?: string | null;
+                                readonly url?: string | null;
+                                readonly waveform?: string | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            })[];
-                            readonly dateIdea?: {
-                                readonly contentId: string;
-                                readonly options: readonly string[];
-                                readonly timeOptions: readonly string[];
+                            })[] | null;
+                            readonly dateIdea?: ({
+                                readonly contentId?: string | null;
+                                readonly options?: readonly string[] | null;
+                                readonly timeOptions?: readonly string[] | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly endorsements?: readonly ({
-                                readonly cdnId?: string;
-                                readonly cdnUrl?: string;
+                                readonly cdnId?: string | null;
+                                readonly cdnUrl?: string | null;
                                 readonly contentId: string;
                                 readonly contentType: number;
                                 readonly endorserName: string;
-                                readonly lengthSeconds?: number;
-                                readonly position: number;
+                                readonly lengthSeconds?: number | null;
+                                readonly position?: number | null;
                                 readonly promptId: string;
                                 readonly relationship: string;
-                                readonly textContent?: string;
-                                readonly transcription?: string;
-                                readonly transcriptionMetadata: {
-                                    readonly languageCode?: string;
-                                    readonly status?: string;
+                                readonly textContent?: string | null;
+                                readonly transcription?: string | null;
+                                readonly transcriptionMetadata?: ({
+                                    readonly languageCode?: string | null;
+                                    readonly status?: string | null;
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly waveform?: string;
+                                }) | null;
+                                readonly waveform?: string | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            })[];
-                            readonly photos: readonly ({
-                                readonly boundingBox: {
+                            })[] | null;
+                            readonly photos?: readonly ({
+                                readonly boundingBox?: ({
                                     readonly bottomRight: {
                                         readonly x: number;
                                         readonly y: number;
@@ -5668,32 +5668,32 @@ export interface operations {
                                     };
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly caption: string;
-                                readonly cdnId: string;
-                                readonly contentId: string;
-                                readonly height: number;
-                                readonly location: string;
-                                readonly pHash: string;
-                                readonly promptId?: string;
-                                readonly selfieVerified: boolean;
-                                readonly source: string;
-                                readonly sourceId: string;
+                                }) | null;
+                                readonly caption?: string | null;
+                                readonly cdnId?: string | null;
+                                readonly contentId?: string | null;
+                                readonly height?: number | null;
+                                readonly location?: string | null;
+                                readonly pHash?: string | null;
+                                readonly promptId?: string | null;
+                                readonly selfieVerified?: boolean | null;
+                                readonly source?: string | null;
+                                readonly sourceId?: string | null;
                                 readonly url: string;
-                                readonly videoUrl?: string;
-                                readonly width: number;
+                                readonly videoUrl?: string | null;
+                                readonly width?: number | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            })[];
-                            readonly promptPoll?: {
-                                readonly contentId: string;
-                                readonly options: readonly string[];
-                                readonly questionId: string;
+                            })[] | null;
+                            readonly promptPoll?: ({
+                                readonly contentId?: string | null;
+                                readonly options?: readonly string[] | null;
+                                readonly questionId?: string | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly videoPrompt?: {
-                                readonly boundingBox: {
+                            }) | null;
+                            readonly videoPrompt?: ({
+                                readonly boundingBox?: ({
                                     readonly bottomRight: {
                                         readonly x: number;
                                         readonly y: number;
@@ -5708,18 +5708,18 @@ export interface operations {
                                     };
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly cdnId: string;
-                                readonly contentId: string;
-                                readonly questionId: string;
-                                readonly thumbnailUrl: string;
-                                readonly videoUrl: string;
+                                }) | null;
+                                readonly cdnId?: string | null;
+                                readonly contentId?: string | null;
+                                readonly questionId?: string | null;
+                                readonly thumbnailUrl?: string | null;
+                                readonly videoUrl?: string | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
+                        }) | null;
                         readonly userId: string;
                     } & {
                         readonly [key: string]: unknown;
@@ -6500,13 +6500,13 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": {
-                        readonly created: string;
-                        readonly initiatedWith: string;
+                        readonly created?: string | null;
+                        readonly initiatedWith?: string | null;
                         readonly playerId: string;
-                        readonly rating: {
-                            readonly content: readonly ({
-                                readonly photo: {
-                                    readonly boundingBox: {
+                        readonly rating?: ({
+                            readonly content?: readonly ({
+                                readonly photo?: ({
+                                    readonly boundingBox?: ({
                                         readonly bottomRight: {
                                             readonly x: number;
                                             readonly y: number;
@@ -6521,22 +6521,22 @@ export interface operations {
                                         };
                                     } & {
                                         readonly [key: string]: unknown;
-                                    };
-                                    readonly cdnId: string;
-                                    readonly contentId: string;
-                                    readonly url: string;
+                                    }) | null;
+                                    readonly cdnId?: string | null;
+                                    readonly contentId?: string | null;
+                                    readonly url?: string | null;
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
+                                }) | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            })[];
+                            })[] | null;
                         } & {
                             readonly [key: string]: unknown;
-                        };
-                        readonly source: string;
+                        }) | null;
+                        readonly source?: string | null;
                         readonly subjectId: string;
-                        readonly viewToken: string;
+                        readonly viewToken?: string | null;
                     } & {
                         readonly [key: string]: unknown;
                     };
@@ -6569,14 +6569,14 @@ export interface operations {
                     readonly "application/json": {
                         readonly hiddenLikes: readonly unknown[];
                         readonly likes: readonly ({
-                            readonly created: string;
-                            readonly initiatedWith: string;
+                            readonly created?: string | null;
+                            readonly initiatedWith?: string | null;
                             readonly playerId: string;
-                            readonly rating: {
-                                readonly content: readonly ({
-                                    readonly comment?: string;
-                                    readonly photo?: {
-                                        readonly boundingBox: {
+                            readonly rating?: ({
+                                readonly content?: readonly ({
+                                    readonly comment?: string | null;
+                                    readonly photo?: ({
+                                        readonly boundingBox?: ({
                                             readonly bottomRight: {
                                                 readonly x: number;
                                                 readonly y: number;
@@ -6591,28 +6591,28 @@ export interface operations {
                                             };
                                         } & {
                                             readonly [key: string]: unknown;
-                                        };
-                                        readonly cdnId: string;
-                                        readonly contentId: string;
-                                        readonly url: string;
+                                        }) | null;
+                                        readonly cdnId?: string | null;
+                                        readonly contentId?: string | null;
+                                        readonly url?: string | null;
                                     } & {
                                         readonly [key: string]: unknown;
-                                    };
-                                    readonly prompt?: {
-                                        readonly answer: string;
-                                        readonly contentId: string;
-                                        readonly question: string;
+                                    }) | null;
+                                    readonly prompt?: ({
+                                        readonly answer?: string | null;
+                                        readonly contentId?: string | null;
+                                        readonly question?: string | null;
                                     } & {
                                         readonly [key: string]: unknown;
-                                    };
+                                    }) | null;
                                 } & {
                                     readonly [key: string]: unknown;
-                                })[];
+                                })[] | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
-                            readonly showMatchNote?: boolean;
-                            readonly source: string;
+                            }) | null;
+                            readonly showMatchNote?: boolean | null;
+                            readonly source?: string | null;
                             readonly subjectId: string;
                         } & {
                             readonly [key: string]: unknown;
@@ -6633,7 +6633,7 @@ export interface operations {
                         } & {
                             readonly [key: string]: unknown;
                         })[];
-                        readonly viewToken: string;
+                        readonly viewToken?: string | null;
                     } & {
                         readonly [key: string]: unknown;
                     };
@@ -6689,11 +6689,11 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": {
-                        readonly freeSuperlikeExpiration: string;
+                        readonly freeSuperlikeExpiration?: string | null;
                         readonly freeSuperlikesLeft: number;
                         readonly likesLeft: number;
-                        readonly skipUndosLeft: number;
-                        readonly snoozesLeft: number;
+                        readonly skipUndosLeft?: number | null;
+                        readonly snoozesLeft?: number | null;
                         readonly superlikesLeft: number;
                     } & {
                         readonly [key: string]: unknown;
@@ -6732,11 +6732,11 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": {
-                        readonly freeSuperlikeExpiration: string;
+                        readonly freeSuperlikeExpiration?: string | null;
                         readonly freeSuperlikesLeft: number;
                         readonly likesLeft: number;
-                        readonly skipUndosLeft: number;
-                        readonly snoozesLeft: number;
+                        readonly skipUndosLeft?: number | null;
+                        readonly snoozesLeft?: number | null;
                         readonly superlikesLeft: number;
                     } & {
                         readonly [key: string]: unknown;
@@ -8078,47 +8078,51 @@ export interface operations {
                 content: {
                     readonly "application/json": {
                         readonly activePills: readonly ({
-                            readonly displayOrder: number;
+                            readonly displayOrder?: number | null;
                             readonly id: string;
-                            readonly permission: string;
+                            readonly permission?: string | null;
                             readonly pillType: string;
                         } & {
                             readonly [key: string]: unknown;
                         })[];
-                        readonly cacheControl: null;
+                        readonly cacheControl?: null;
                         readonly feeds: readonly ({
                             readonly id: number;
                             readonly origin: string;
                             readonly permission: string;
-                            readonly preview: Record<string, never> | null;
+                            readonly preview?: {
+                                readonly [key: string]: unknown;
+                            } | null;
                             readonly subjects: readonly ({
-                                readonly enhancements: null;
-                                readonly pairing: null | ({
-                                    readonly sender: {
-                                        readonly name: string;
-                                        readonly unused1: string;
+                                readonly enhancements?: {
+                                    readonly [key: string]: unknown;
+                                } | null;
+                                readonly pairing?: null | ({
+                                    readonly sender?: ({
+                                        readonly name?: string | null;
+                                        readonly unused1?: string | null;
                                     } & {
                                         readonly [key: string]: unknown;
-                                    };
-                                    readonly unused1: string;
-                                    readonly unused2: string;
-                                    readonly unused3: {
-                                        readonly unused1: string;
-                                        readonly unused2: string;
+                                    }) | null;
+                                    readonly unused1?: string | null;
+                                    readonly unused2?: string | null;
+                                    readonly unused3?: ({
+                                        readonly unused1?: string | null;
+                                        readonly unused2?: string | null;
                                     } & {
                                         readonly [key: string]: unknown;
-                                    };
-                                    readonly unused4: string;
+                                    }) | null;
+                                    readonly unused4?: string | null;
                                 } & {
                                     readonly [key: string]: unknown;
                                 });
                                 readonly ratingToken: string;
-                                readonly recId: string;
+                                readonly recId?: string | null;
                                 readonly subjectId: string;
                             } & {
                                 readonly [key: string]: unknown;
                             })[];
-                            readonly viewToken: string;
+                            readonly viewToken?: string | null;
                         } & {
                             readonly [key: string]: unknown;
                         })[];
@@ -8563,29 +8567,29 @@ export interface operations {
                 };
                 content: {
                     readonly "application/json": {
-                        readonly expiration: string;
-                        readonly standouts: readonly ({
-                            readonly content: {
-                                readonly photo: {
+                        readonly expiration?: string | null;
+                        readonly standouts?: readonly ({
+                            readonly content?: ({
+                                readonly photo?: ({
                                     readonly contentId: string;
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
-                                readonly prompt: {
+                                }) | null;
+                                readonly prompt?: ({
                                     readonly contentId: string;
                                 } & {
                                     readonly [key: string]: unknown;
-                                };
+                                }) | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly ratingToken: string;
                             readonly subjectId: string;
                         } & {
                             readonly [key: string]: unknown;
-                        })[];
+                        })[] | null;
                         readonly status: string;
-                        readonly viewToken: string;
+                        readonly viewToken?: string | null;
                     } & {
                         readonly [key: string]: unknown;
                     };
@@ -9854,31 +9858,31 @@ export interface operations {
                 content: {
                     readonly "application/json": readonly ({
                         readonly profile: {
-                            readonly age: number;
+                            readonly age?: number | null;
                             readonly children?: number | null;
-                            readonly circleMember?: boolean;
+                            readonly circleMember?: boolean | null;
                             readonly datingIntention?: number | null;
                             readonly datingIntentionText?: string | null;
-                            readonly didjustJoin?: boolean;
+                            readonly didjustJoin?: boolean | null;
                             readonly drinking?: number | null;
                             readonly drugs?: number | null;
                             readonly educations?: readonly string[] | null;
                             readonly ethnicities?: readonly number[] | null;
                             readonly ethnicitiesText?: string | null;
                             readonly familyPlans?: number | null;
-                            readonly firstName: string;
+                            readonly firstName?: string | null;
                             readonly genderIdentityId?: number | null;
-                            readonly height: number;
+                            readonly height?: number | null;
                             readonly hometown?: string | null;
                             readonly jobTitle?: string | null;
                             readonly languagesSpoken?: readonly number[] | null;
-                            readonly lastActiveStatusId?: number;
-                            readonly lastName: string;
-                            readonly location: {
-                                readonly name: string;
+                            readonly lastActiveStatusId?: number | null;
+                            readonly lastName?: string | null;
+                            readonly location?: ({
+                                readonly name?: string | null;
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                             readonly marijuana?: number | null;
                             readonly pets?: readonly number[] | null;
                             readonly politics?: number | null;
@@ -9886,8 +9890,8 @@ export interface operations {
                             readonly relationshipTypeIds?: readonly number[] | null;
                             readonly relationshipTypesText?: string | null;
                             readonly religions?: readonly number[] | null;
-                            readonly screenshotProtected?: boolean;
-                            readonly selfieVerified?: boolean;
+                            readonly screenshotProtected?: boolean | null;
+                            readonly selfieVerified?: boolean | null;
                             readonly sexualOrientations?: readonly number[] | null;
                             readonly smoking?: number | null;
                             readonly works?: string | null;

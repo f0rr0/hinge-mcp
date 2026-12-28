@@ -15,8 +15,8 @@ export function presentProfile(user: PublicUser, content?: PublicContent) {
   if (content && user.userId !== content.userId)
     throw new Error("Profile and content belong to different users");
   const profile = user.profile;
-  const poll = content?.content.promptPoll;
-  const dateIdea = content?.content.dateIdea;
+  const poll = content?.content?.promptPoll;
+  const dateIdea = content?.content?.dateIdea;
   const names = [profile.firstName, profile.lastName].filter(Boolean);
   const traits = {
     "Dating intention":
@@ -58,15 +58,15 @@ export function presentProfile(user: PublicUser, content?: PublicContent) {
       relationshipType: profile.relationshipTypesText,
       ethnicity: profile.ethnicitiesText,
     },
-    answers: content?.content.answers?.map((answer) => ({
+    answers: content?.content?.answers?.map((answer) => ({
       id: answer.contentId,
       questionId: answer.questionId,
       answer: answer.response,
       type: answer.type,
       transcript: answer.transcription,
-      transcriptionStatus: answer.transcriptionMetadata.status,
+      transcriptionStatus: answer.transcriptionMetadata?.status,
     })),
-    gallery: content?.content.photos.map((photo) => ({
+    gallery: content?.content?.photos?.map((photo) => ({
       id: photo.contentId,
       kind: photo.videoUrl ? ("video" as const) : ("photo" as const),
       caption: photo.caption,
@@ -78,7 +78,7 @@ export function presentProfile(user: PublicUser, content?: PublicContent) {
       options: dateIdea.options,
       timeOptions: dateIdea.timeOptions,
     },
-    videoPrompt: content?.content.videoPrompt && {
+    videoPrompt: content?.content?.videoPrompt && {
       id: content.content.videoPrompt.contentId,
       questionId: content.content.videoPrompt.questionId,
     },

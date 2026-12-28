@@ -113,6 +113,90 @@ test("the connector replaces one exact prompt and preserves the rest of the prof
   );
 });
 
+test("a sparse answer can be read without allowing an incomplete profile rewrite", async () => {
+  let writes = 0;
+  await withConnector(
+    async (_url, options) => {
+      if (options?.method !== "GET") writes++;
+      return Response.json({
+        content: {
+          answers: [
+            { ...answer(0, "Original answer"), feedback: null },
+            { contentId: "voice", type: "voice", response: null },
+          ],
+        },
+      });
+    },
+    async (call) => {
+      expect((await call("list_profile_prompts")).structuredContent).toMatchObject({
+        prompts: [{ prompt_id: "answer_0" }, { prompt_id: "voice" }],
+      });
+      const result = await call("update_profile_prompt", {
+        prompt_id: "answer_0",
+        current_answer: "Original answer",
+        answer: "New answer",
+        confirm: true,
+      });
+      expect(result.structuredContent).toMatchObject({
+        error: expect.stringContaining("preserve"),
+      });
+      expect(writes).toBe(0);
+    },
+  );
+});
+
+test("a Discover photo without Like metadata can be listed but cannot be sent", async () => {
+  const paths: string[] = [];
+  await withConnector(
+    async (url) => {
+      const path = new URL(String(url)).pathname;
+      paths.push(path);
+      if (path === "/rec/v2") return feed(peer);
+      if (path === "/content/v2/public")
+        return Response.json([
+          {
+            userId: peer,
+            content: {
+              photos: [
+                { url: photo.url, contentId: photo.contentId, caption: null },
+                { url: photo.url },
+              ],
+              answers: [{ response: "Hello", transcriptionMetadata: null }],
+            },
+          },
+        ]);
+      if (path === "/user/v3/public")
+        return Response.json([
+          {
+            userId: peer,
+            profile: {
+              firstName: "Alex",
+              lastName: null,
+              location: { name: null },
+              screenshotProtected: null,
+            },
+          },
+        ]);
+      throw new Error("Unexpected request");
+    },
+    async (call) => {
+      expect((await call("get_discover_profile")).structuredContent).toMatchObject({
+        profile: { name: "Alex", answers: [{ answer: "Hello" }] },
+        photos: [{ photo_id: photo.contentId }],
+      });
+      const result = await call("send_photo_like", {
+        profile_id: peer,
+        photo_id: photo.contentId,
+        confirm: true,
+      });
+      expect(result.structuredContent).toMatchObject({
+        error: expect.stringContaining("missing details"),
+      });
+      expect(paths).toEqual(["/rec/v2", "/content/v2/public", "/user/v3/public"]);
+    },
+  );
+});
+
 test.each([undefined, "Where was that hike?"])(
   "the connector sends one Like on the selected photo with comment %s",
   async (comment) => {

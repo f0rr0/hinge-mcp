@@ -58,12 +58,12 @@ test("match videos can omit the prompt ID and top-left x coordinate", async () =
         ? Response.json({ connections: [match], viewToken: "fixture", yourTurnMatchLimit: 8 })
         : Response.json(match),
   });
-  expect((await client.read("listConnections")).data.connections[0]?.sentContent[0]?.video).toEqual(
-    video,
-  );
   expect(
-    (await client.read("getConnectionDetail", { path: { subjectId: "peer" } })).data.sentContent[0]
-      ?.video,
+    (await client.read("listConnections")).data.connections[0]?.sentContent?.[0]?.video,
+  ).toEqual(video);
+  expect(
+    (await client.read("getConnectionDetail", { path: { subjectId: "peer" } })).data
+      .sentContent?.[0]?.video,
   ).toEqual(video);
 });
 
