@@ -13,6 +13,8 @@ export interface Session {
   readonly version: 1;
   readonly device: Device;
   readonly installed: boolean;
+  /** Installation-specific phone digest for an unfinished SMS sign-in. */
+  readonly pendingPhoneHash?: string;
   readonly auth: Credentials | null;
   readonly cookies: readonly SerializedCookie[];
 }
@@ -44,6 +46,9 @@ export function validateSession(value: unknown): Session {
     !session.device ||
     !deviceKeys.every((key) => headerValue(session.device?.[key])) ||
     typeof session.installed !== "boolean" ||
+    (session.pendingPhoneHash !== undefined &&
+      (typeof session.pendingPhoneHash !== "string" ||
+        !/^[0-9a-f]{64}$/.test(session.pendingPhoneHash))) ||
     !Array.isArray(session.cookies) ||
     (session.auth !== null &&
       (!session.installed ||
@@ -69,6 +74,9 @@ export function validateSession(value: unknown): Session {
       deviceKeys.map((key) => [key, session.device?.[key]]),
     ) as unknown as Device,
     installed: session.installed,
+    ...(!session.auth && session.pendingPhoneHash
+      ? { pendingPhoneHash: session.pendingPhoneHash }
+      : {}),
     auth: session.auth
       ? {
           identityId: session.auth.identityId,

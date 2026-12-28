@@ -103,7 +103,7 @@ jobs:
   desktop:
     needs: package
     if: needs.package.outputs.desktop == 'true'
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v6
         with:

@@ -275,6 +275,28 @@ function requestShape(path: string, method: string, samples: unknown[]): Schema 
 
 function responseShape(path: string, method: string, samples: unknown[]): Schema {
   const schema = shape(samples);
+  if (path === "/login/config" && schema.properties?.auth?.properties) {
+    // iOS AuthMethod.detail is optional. Android requires the method name.
+    schema.required = ["auth"];
+    const auth = schema.properties.auth;
+    auth.required = ["signIn"];
+    const signUp = auth.properties?.signUp;
+    if (signUp) signUp.type = ["object", "null"];
+    if (schema.properties.treatments) schema.properties.treatments.type = ["array", "null"];
+    for (const group of [auth.properties?.signIn, signUp]) {
+      const item = group?.properties?.methods?.items;
+      if (item?.properties) {
+        item.required = ["name"];
+        item.properties.detail = { type: ["string", "null"] };
+      }
+    }
+  }
+  if (path === "/auth/sms/v2" && method === "POST" && schema.properties?.token) {
+    // The direct SMS response and device challenge share NewAuthResponse.
+    schema.required = ["expires", "identityId", "token"];
+    schema.properties.migratedUser = { type: ["boolean", "null"] };
+    schema.properties.returningUser = { type: ["boolean", "null"] };
+  }
   if (path === "/rec/v2" && schema.properties?.feeds?.items?.properties?.preview) {
     schema.properties.feeds.items.properties.preview = {
       type: ["object", "null"],

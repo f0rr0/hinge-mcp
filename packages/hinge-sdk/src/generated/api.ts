@@ -3636,8 +3636,8 @@ export interface operations {
                     readonly "application/json": {
                         readonly expires: string;
                         readonly identityId: string;
-                        readonly migratedUser: boolean;
-                        readonly returningUser: boolean;
+                        readonly migratedUser?: boolean | null;
+                        readonly returningUser?: boolean | null;
                         readonly token: string;
                     } & {
                         readonly [key: string]: unknown;
@@ -6771,7 +6771,7 @@ export interface operations {
                         readonly auth: {
                             readonly signIn: {
                                 readonly methods: readonly ({
-                                    readonly detail: string;
+                                    readonly detail?: string | null;
                                     readonly name: string;
                                 } & {
                                     readonly [key: string]: unknown;
@@ -6779,20 +6779,20 @@ export interface operations {
                             } & {
                                 readonly [key: string]: unknown;
                             };
-                            readonly signUp: {
+                            readonly signUp?: ({
                                 readonly methods: readonly ({
-                                    readonly detail: string;
+                                    readonly detail?: string | null;
                                     readonly name: string;
                                 } & {
                                     readonly [key: string]: unknown;
                                 })[];
                             } & {
                                 readonly [key: string]: unknown;
-                            };
+                            }) | null;
                         } & {
                             readonly [key: string]: unknown;
                         };
-                        readonly treatments: readonly string[];
+                        readonly treatments?: readonly string[] | null;
                     } & {
                         readonly [key: string]: unknown;
                     };

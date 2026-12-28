@@ -39,7 +39,10 @@ export class HingeHttpError extends Error {
   readonly retryAfter: string | null;
   readonly authState: string | null;
 
-  constructor(operation: Operation, response: RawResponse<unknown>) {
+  constructor(
+    readonly operation: Operation,
+    response: RawResponse<unknown>,
+  ) {
     super(`Hinge ${operation} returned HTTP ${response.status}`);
     this.name = "HingeHttpError";
     this.retryAfter = response.headers.get("retry-after");
